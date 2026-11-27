@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Valley Rally — Alpine Kart Racer</title>
+<style>
+  :root{
+    --accent:#ffb347;
+  }
+  html,body{
+    margin:0; padding:0; width:100%; height:100%; overflow:hidden;
+    background:#0a0e14; font-family:'Trebuchet MS', Arial, sans-serif;
+    -webkit-user-select:none; user-select:none;
+  }
+  #gameCanvas{ position:fixed; inset:0; display:block; width:100%; height:100%; outline:none; }
+
+  #hud{ position:fixed; inset:0; pointer-events:none; z-index:10; }
+  #hud *{ box-sizing:border-box; }
+
+  /* ---- debug/profiler bar ---- */
+  #debugBar{
+    position:absolute; top:0; left:50%; transform:translateX(-50%);
+    background:rgba(60,30,90,0.45); color:#eae2ff; font-size:12px;
+    padding:3px 14px; border-radius:0 0 8px 8px; letter-spacing:.3px;
+    font-family:monospace; white-space:nowrap;
+  }
+
+  /* ---- driver avatar ---- */
+  #avatarWrap{
+    position:absolute; top:6px; left:10px; width:40px; height:40px;
+    border-radius:50%; overflow:hidden; border:2px solid rgba(255,255,255,.75);
+    box-shadow:0 2px 6px rgba(0,0,0,.5); background:#5b3b7a;
+  }
+  #avatarWrap canvas{ width:100%; height:100%; display:block; }
+
+  /* ---- waypoint arrow ---- */
+  #arrowWrap{
+    position:absolute; top:14px; left:50%; transform:translate(-50%,0);
+    width:64px; height:64px; filter:drop-shadow(0 2px 4px rgba(0,0,0,.6));
+  }
+
+  /* ---- timer + lap ---- */
+  #timer{
+    position:absolute; top:6px; right:14px; color:#fff; font-size:30px; font-weight:800;
+    text-shadow:0 2px 6px rgba(0,0,0,.85); letter-spacing:1px; font-variant-numeric: tabular-nums;
+  }
+  #lapRow{
+    position:absolute; top:46px; right:14px; color:#fff; font-size:20px; font-weight:700;
+    text-shadow:0 2px 5px rgba(0,0,0,.85); display:flex; align-items:center; gap:4px;
+  }
+  #lapRow svg{ width:18px; height:18px; margin-left:2px; }
+
+  /* ---- minimap ---- */
+  #minimapWrap{
+    position:absolute; bottom:14px; left:14px; width:168px; height:168px;
+  }
+  #minimapWrap canvas{ width:100%; height:100%; display:block; }
+
+  /* ---- speed / position gauge ---- */
+  #gaugeWrap{
+    position:absolute; bottom:10px; right:10px; width:176px; height:176px;
+  }
+  #gaugeWrap canvas{ width:100%; height:100%; display:block; }
+
+  /* ---- now playing ---- */
+  #nowPlaying{
+    position:absolute; bottom:18px; left:50%; transform:translateX(-50%);
+    color:#ffcf7a; font-size:14px; text-align:center; text-shadow:0 2px 5px rgba(0,0,0,.9);
+    line-height:1.25; display:flex; gap:7px; align-items:center;
+  }
+  #nowPlaying .note{ font-size:18px; }
+
+  /* ---- countdown ---- */
+  #countdownText{
+    position:absolute; top:40%; left:50%; transform:translate(-50%,-50%);
+    color:#ffb347; font-size:52px; font-weight:800; text-shadow:0 3px 10px rgba(0,0,0,.85);
+    opacity:0; transition:opacity .25s ease; text-align:center; white-space:nowrap;
+  }
+  #countdownText.show{ opacity:1; }
+
+  /* ---- controls legend ---- */
+  #legend{
+    position:absolute; top:52px; left:10px; color:#fff; font-size:11px; line-height:1.5;
+    background:rgba(10,10,20,.4); padding:8px 10px; border-radius:8px; max-width:190px;
+    text-shadow:0 1px 2px rgba(0,0,0,.8);
+  }
+  #legend b{ color:var(--accent); }
+
+  /* ---- hit flash ---- */
+  #hitFlash{
+    position:absolute; inset:0; background:radial-gradient(circle at 50% 55%, rgba(255,255,255,.95), rgba(255,160,40,.35) 45%, transparent 75%);
+    opacity:0; pointer-events:none;
+  }
+
+  /* ---- finish overlay ---- */
+  #finishScreen{
+    position:absolute; inset:0; display:none; align-items:center; justify-content:center;
+    background:rgba(5,8,16,.72); pointer-events:auto; flex-direction:column; color:#fff; text-align:center;
+  }
+  #finishScreen.show{ display:flex; }
+  #finishScreen h1{ font-size:46px; margin:0 0 8px; color:#ffcf7a; text-shadow:0 3px 10px rgba(0,0,0,.8); }
+  #finishScreen .stat{ font-size:20px; margin:4px 0; }
+  #finishScreen .hint{ margin-top:18px; font-size:15px; opacity:.85; }
+  #finishScreen .hint b{ color:var(--accent); }
+
+  /* ---- mute hint ---- */
+  #audioHint{
+    position:absolute; bottom:14px; right:190px; color:#fff; font-size:11px; opacity:.75;
+    text-shadow:0 1px 3px rgba(0,0,0,.85);
+  }
+</style>
+</head>
+<body>
+<canvas id="gameCanvas"></canvas>
+
+<div id="hud">
+  <div id="debugBar">FPS: --/--/-- &ndash; 0 Tsd. Dreiecke, Ping: 0 ms</div>
+
+  <div id="avatarWrap"><canvas id="avatarCanvas" width="80" height="80"></canvas></div>
+
+  <div id="arrowWrap"><canvas id="arrowCanvas" width="128" height="128"></canvas></div>
+
+  <div id="timer">00:00.000</div>
+  <div id="lapRow">
+    <span id="lapCur">1</span><span style="opacity:.7">/</span><span id="lapTotal">1</span>
+    <svg viewBox="0 0 16 16"><rect width="16" height="16" fill="#000"/>
+      <rect x="0" y="0" width="4" height="4" fill="#fff"/><rect x="8" y="0" width="4" height="4" fill="#fff"/>
+      <rect x="4" y="4" width="4" height="4" fill="#fff"/><rect x="12" y="4" width="4" height="4" fill="#fff"/>
+      <rect x="0" y="8" width="4" height="4" fill="#fff"/><rect x="8" y="8" width="4" height="4" fill="#fff"/>
+      <rect x="4" y="12" width="4" height="4" fill="#fff"/><rect x="12" y="12" width="4" height="4" fill="#fff"/>
+    </svg>
+  </div>
+
+  <div id="minimapWrap"><canvas id="minimapCanvas" width="168" height="168"></canvas></div>
+
+  <div id="gaugeWrap"><canvas id="gaugeCanvas" width="176" height="176"></canvas></div>
+
+  <div id="nowPlaying"><span class="note">&#9835;</span><span>&bdquo;<span id="trackName">Valley</span>&ldquo;<br/>von <span id="trackArtist">DJ Helium</span></span></div>
+
+  <div id="audioHint">M: mute music</div>
+
+  <div id="countdownText"></div>
+
+  <div id="legend">
+    <div><b>W/&uarr;</b> accelerate &nbsp; <b>S/&darr;</b> brake/reverse</div>
+    <div><b>A/D</b> or <b>&larr;/&rarr;</b> steer</div>
+    <div><b>SHIFT</b> drift (hold in turns)</div>
+    <div><b>SPACE</b> nitro boost</div>
+    <div><b>R</b> reset kart to track</div>
+  </div>
+
+  <div id="hitFlash"></div>
+
+  <div id="finishScreen">
+    <h1 id="finishTitle">Finished!</h1>
+    <div class="stat">Race Time: <b id="finishTime">00:00.000</b></div>
+    <div class="stat">Final Position: <b id="finishPos">1st</b></div>
+    <div class="hint">Press <b>R</b> or <b>ENTER</b> to race again</div>
+  </div>
+</div>
+
+<script type="module" src="./main.js"></script>
+</body>
+</html>

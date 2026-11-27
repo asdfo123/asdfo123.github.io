@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Maple Valley Kart</title>
+<style>
+  html,body{margin:0;height:100%;overflow:hidden;background:#000;font-family:"Segoe UI","Ubuntu","DejaVu Sans",Arial,sans-serif;user-select:none}
+  canvas#gl{display:block;width:100vw;height:100vh}
+  #hud{position:fixed;inset:0;pointer-events:none;color:#fff}
+  .outline{text-shadow:-2px -2px 0 #111,2px -2px 0 #111,-2px 2px 0 #111,2px 2px 0 #111,0 3px 4px rgba(0,0,0,.6)}
+  #fpsbar{position:absolute;top:0;left:33%;width:34%;height:20px;background:rgba(110,80,220,.72);font-size:13px;line-height:20px;text-align:center;color:#eee;white-space:nowrap;overflow:hidden}
+  #timer{position:absolute;top:12px;right:22px;font-size:34px;font-weight:900;letter-spacing:1px;font-variant-numeric:tabular-nums}
+  #lap{position:absolute;top:84px;right:20px;font-size:26px;font-weight:900;display:flex;align-items:center;gap:8px}
+  #lap canvas{width:26px;height:26px}
+  #racers{position:absolute;top:12px;left:12px;display:flex;flex-direction:column;gap:6px}
+  .racer{display:flex;align-items:center;gap:6px;font-size:14px;font-weight:800;opacity:.92}
+  .racer .face{width:30px;height:30px;border-radius:50%;border:2px solid #fff;box-shadow:0 0 4px #000;display:flex;align-items:center;justify-content:center;font-size:14px;color:#fff}
+  .racer.me .face{border-color:#ffd23a;box-shadow:0 0 8px #ffd23a}
+  .racer .gap{font-size:12px;color:#ddd}
+  #arrowWrap{position:absolute;top:34px;left:50%;transform:translateX(-50%);width:100px;height:80px;text-align:center}
+  #arrow{width:100px;height:70px}
+  #wrongway{position:absolute;top:118px;left:50%;transform:translateX(-50%);font-size:34px;font-weight:900;color:#ff4a3a;display:none}
+  #itemBox{position:absolute;top:30px;left:calc(50% - 170px);width:72px;height:72px;border-radius:14px;border:3px solid rgba(255,255,255,.85);background:rgba(20,20,40,.45);display:flex;align-items:center;justify-content:center}
+  #itemBox canvas{width:60px;height:60px}
+  #itemLbl{position:absolute;top:106px;left:calc(50% - 178px);width:88px;text-align:center;font-size:12px;font-weight:700}
+  #minimap{position:absolute;left:8px;bottom:8px;width:300px;height:250px}
+  #gauge{position:absolute;right:8px;bottom:4px;width:260px;height:260px}
+  #center{position:absolute;top:30%;left:0;right:0;text-align:center;font-size:40px;font-weight:800;color:#ffb020}
+  #msg{position:absolute;top:44%;left:0;right:0;text-align:center;font-size:32px;font-weight:900;color:#fff;opacity:0;transition:opacity .25s}
+  #music{position:absolute;bottom:22px;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:12px;font-size:17px;transition:opacity 1s}
+  #music .note{font-size:46px;color:#ff9a1a}
+  #music .t{text-align:center;line-height:1.25}
+  #hint{position:absolute;bottom:4px;left:50%;transform:translateX(-50%);font-size:12px;color:#eee;opacity:.8;white-space:nowrap}
+  .panel{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);background:rgba(18,14,40,.82);border:2px solid rgba(255,190,80,.8);border-radius:16px;padding:22px 34px;min-width:420px;pointer-events:auto;display:none}
+  .panel h1{margin:0 0 12px;color:#ffb020;font-size:34px;text-align:center}
+  .panel table{width:100%;border-collapse:collapse;font-size:18px}
+  .panel td{padding:5px 8px;border-bottom:1px solid rgba(255,255,255,.15)}
+  .panel tr.me td{color:#ffd23a;font-weight:800}
+  .panel p{text-align:center;margin:14px 0 0;color:#ddd}
+  .keys{font-size:15px;line-height:1.7}
+  .keys b{display:inline-block;min-width:110px;color:#ffd23a}
+  #flash{position:absolute;inset:0;background:#fff;opacity:0;transition:opacity .3s}
+</style>
+</head>
+<body>
+<canvas id="gl"></canvas>
+<div id="hud">
+  <div id="flash"></div>
+  <div id="fpsbar">FPS: --</div>
+  <div id="racers"></div>
+  <div id="itemBox"><canvas id="itemCv" width="120" height="120"></canvas></div>
+  <div id="itemLbl" class="outline"></div>
+  <div id="arrowWrap"><canvas id="arrow" width="200" height="140"></canvas></div>
+  <div id="wrongway" class="outline">WRONG WAY!</div>
+  <div id="timer" class="outline">00:00.000</div>
+  <div id="lap" class="outline"><span id="lapTxt">1/3</span><canvas id="flag" width="52" height="52"></canvas></div>
+  <canvas id="minimap" width="600" height="500"></canvas>
+  <canvas id="gauge" width="520" height="520"></canvas>
+  <div id="center" class="outline"></div>
+  <div id="msg" class="outline"></div>
+  <div id="music" class="outline"><span class="note">&#9835;</span><div class="t">&bdquo;Maple Hollow&ldquo;<br>by the Procedural Synth Club</div></div>
+  <div id="hint" class="outline">W/&uarr; accelerate · S/&darr; brake · A D/&larr;&rarr; steer · Space drift · Shift nitro · E/Ctrl item · C look back · R rescue · P pause · M music</div>
+  <div id="pause" class="panel"><h1>Paused</h1>
+    <div class="keys">
+      <div><b>W / &uarr;</b> accelerate</div><div><b>S / &darr;</b> brake / reverse</div>
+      <div><b>A D / &larr; &rarr;</b> steer</div><div><b>Space</b> hop &amp; drift (hold, release for mini-turbo)</div>
+      <div><b>Shift</b> burn nitro (collect blue canisters)</div><div><b>E / Ctrl</b> use item (green gift boxes)</div>
+      <div><b>C</b> look back</div><div><b>R</b> rescue (respawn on track) · restart after finish</div>
+      <div><b>M</b> music on/off</div><div><b>P / Esc</b> pause / resume</div>
+    </div><p>Press P to resume</p></div>
+  <div id="results" class="panel"><h1 id="resTitle">Race finished!</h1><table id="resTable"></table><p>Press <b>Enter</b> or <b>R</b> to race again</p></div>
+</div>
+<script type="module" src="./game.js"></script>
+</body>
+</html>

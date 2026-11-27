@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Valley • Forest Kart</title><link rel="icon" href="data:,"><link rel="stylesheet" href="style.css"></head>
+<body><main id="game" aria-label="Valley 3D kart time trial"></main>
+<div id="hud">
+<div id="portrait"><span class="bird">◉</span><span id="name">PIDGIN</span></div>
+<div id="performance"></div>
+<div id="navigation"><svg viewBox="0 0 80 90"><defs><linearGradient id="arrow" x2="0" y2="1"><stop stop-color="#ff6b00"/><stop offset=".58" stop-color="#ffe400"/><stop offset="1" stop-color="#fffbb5"/></linearGradient></defs><path d="M40 6L74 77 40 56 6 77Z" fill="url(#arrow)" stroke="#302429" stroke-width="3"/></svg><div id="wrong"></div></div>
+<div id="timing"><div id="timer">00:00.000</div><div id="lap">1 / 1 <span>⚑</span></div><div id="best"></div></div>
+<div id="message"></div>
+<canvas id="map" width="290" height="260"></canvas>
+<div id="speedometer"><canvas id="gauge" width="240" height="240"></canvas><div id="place">1</div><div id="velocity">0 <small>km/h</small></div><div id="nitroLabel">NITRO <span id="nitroValue">35%</span></div><div id="nitroTrack"><i id="nitroFill"></i></div></div>
+<div id="song"><span>♫</span><div>“Valley”<small>Forest time trial</small></div></div>
+<div id="controls"><span><b>W A S D</b> / <b>↑ ← ↓ →</b> Drive</span><span><b>SHIFT</b> Nitro</span><span><b>SPACE</b> Drift</span><span><b>R</b> Rescue</span><span><b>P</b> Pause</span><span><b>M</b> Sound</span><button id="restart">Restart</button><button id="help">?</button></div>
+<div id="hint">ONE LAP. THE WHOLE VALLEY.<small>Hold W or ↑ to accelerate · Follow the golden arrow</small></div>
+</div>
+<section id="overlay" hidden><div class="card"><div class="eyebrow">VALLEY · TIME TRIAL</div><h1 id="overlayTitle">Paused</h1><p id="overlayText"></p><div id="result"></div><button id="resume">Back to race</button><button id="again">Race again</button></div></section>
+<div id="touch"><button data-key="KeyA">◀</button><button data-key="KeyD">▶</button><button data-key="ShiftLeft">⚡</button><button data-key="KeyW">▲</button><button data-key="KeyS">▼</button></div>
+<script type="module" src="game.js"></script></body></html>

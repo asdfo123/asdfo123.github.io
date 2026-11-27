@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Valley</title>
+<style>
+  html, body {
+    margin: 0;
+    height: 100%;
+    overflow: hidden;
+    background: #8ec4ef;
+    user-select: none;
+    -webkit-user-select: none;
+  }
+  body:focus { outline: none; }
+  canvas.view {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    display: block;
+    z-index: 0;
+  }
+  #stage {
+    position: fixed;
+    left: 50%;
+    top: 50%;
+    width: 1280px;
+    height: 720px;
+    transform-origin: center center;
+    pointer-events: none;
+    z-index: 2;
+    font-family: "Arial Black", "Arial Bold", Impact, Arial, sans-serif;
+  }
+  .outline {
+    color: #fff;
+    text-shadow:
+      0 2px 0 #000, 2px 0 0 #000, -2px 0 0 #000, 0 -2px 0 #000,
+      2px 2px 0 #000, -2px 2px 0 #000, 2px -2px 0 #000, -2px -2px 0 #000;
+  }
+  #fps {
+    position: absolute;
+    top: 8px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: rgba(98, 72, 214, 0.62);
+    color: #fff;
+    font: 600 13px/1.35 Arial, Helvetica, sans-serif;
+    padding: 2px 12px 3px;
+    border-radius: 3px;
+    letter-spacing: 0.2px;
+    white-space: nowrap;
+  }
+  #portrait {
+    position: absolute;
+    top: 14px;
+    left: 14px;
+    width: 46px;
+    height: 46px;
+    border-radius: 50%;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.45);
+  }
+  #timer {
+    position: absolute;
+    top: 16px;
+    right: 22px;
+    font-size: 34px;
+    letter-spacing: 0.5px;
+  }
+  #rankline {
+    position: absolute;
+    top: 56px;
+    right: 22px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 40px;
+    line-height: 1;
+  }
+  #flagc {
+    width: 46px;
+    height: 36px;
+    display: block;
+  }
+  #centerMsg {
+    position: absolute;
+    left: 50%;
+    top: 33%;
+    transform: translate(-50%, -50%);
+    font-size: 58px;
+    color: #ffd000;
+    letter-spacing: 0.5px;
+    white-space: nowrap;
+    text-shadow:
+      0 3px 0 #000, 3px 0 0 #000, -3px 0 0 #000, 0 -3px 0 #000,
+      3px 3px 0 #000, -3px 3px 0 #000, 3px -3px 0 #000, -3px -3px 0 #000;
+  }
+  #centerMsg.bad { color: #ff3a32; }
+  #centerMsg.off { visibility: hidden; }
+  #arrow {
+    position: absolute;
+    left: 50%;
+    top: 70px;
+    width: 112px;
+    height: 112px;
+    margin-left: -56px;
+  }
+  #minimap {
+    position: absolute;
+    left: 10px;
+    bottom: 8px;
+    width: 230px;
+    height: 186px;
+  }
+  #speedo {
+    position: absolute;
+    right: 16px;
+    bottom: 10px;
+    width: 176px;
+    height: 176px;
+  }
+  #music {
+    position: absolute;
+    left: 50%;
+    bottom: 26px;
+    transform: translateX(-50%);
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: #fff;
+    text-shadow: 0 2px 2px #000, 0 0 4px #000;
+  }
+  #music .note {
+    width: 42px;
+    height: 42px;
+  }
+  #music .t {
+    font-family: Arial, Helvetica, sans-serif;
+    font-weight: 800;
+    font-size: 18px;
+    line-height: 1.15;
+    text-align: left;
+  }
+  #music .t b { font-size: 20px; }
+  #music.off { display: none; }
+  #item {
+    position: absolute;
+    left: 236px;
+    bottom: 156px;
+    width: 58px;
+    height: 58px;
+    border-radius: 50%;
+    background: rgba(0,0,0,0.5);
+    border: 3px solid rgba(255,255,255,0.9);
+    box-sizing: border-box;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  #item canvas { width: 46px; height: 46px; }
+  #item.off { visibility: hidden; }
+  #hint {
+    position: absolute;
+    left: 16px;
+    top: 68px;
+    font: 700 13px/1.35 Arial, Helvetica, sans-serif;
+    color: #fff;
+    text-shadow: 0 1px 2px #000, 0 0 4px #000;
+    text-align: left;
+    max-width: 230px;
+  }
+  #finish {
+    position: absolute;
+    left: 50%;
+    top: 44%;
+    transform: translate(-50%, -50%);
+    background: rgba(6, 14, 28, 0.78);
+    border: 4px solid #ffd000;
+    border-radius: 18px;
+    padding: 18px 46px 20px;
+    text-align: center;
+    color: #fff;
+    min-width: 340px;
+    text-shadow: none;
+  }
+  #finish h1 {
+    margin: 0 0 6px;
+    font-size: 68px;
+    color: #ffd000;
+    letter-spacing: 2px;
+    text-shadow: 0 3px 0 #000;
+  }
+  #finish .sub {
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 28px;
+    font-weight: 800;
+    margin: 2px 0;
+  }
+  #finish .sub b { color: #ffd000; }
+  #finish .key {
+    margin-top: 12px;
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 16px;
+    font-weight: 700;
+    opacity: 0.9;
+  }
+  #finish.off { display: none; }
+  .hud-off { visibility: hidden; }
+</style>
+</head>
+<body tabindex="0">
+  <div id="stage">
+    <div id="fps">FPS: -/-/- – 0 Tsd. Dreiecke, Ping: 0 ms</div>
+    <canvas id="portrait" width="92" height="92"></canvas>
+    <div id="timer" class="outline hud-off">00:00.000</div>
+    <div id="rankline" class="outline hud-off">
+      <span id="pos">1</span>
+      <span id="lap">1</span>
+      <canvas id="flagc" width="92" height="72"></canvas>
+    </div>
+    <div id="centerMsg">Auf die Plätze!</div>
+    <canvas id="arrow" class="hud-off" width="256" height="256"></canvas>
+    <canvas id="minimap" width="460" height="372"></canvas>
+    <canvas id="speedo" class="hud-off" width="360" height="360"></canvas>
+    <div id="item" class="off"><canvas id="itemcv" width="96" height="96"></canvas></div>
+    <div id="music" class="off">
+      <canvas class="note" id="notecv" width="84" height="84"></canvas>
+      <div class="t"><b>„Valley“</b><br>von DJ Helium</div>
+    </div>
+    <div id="hint">W/↑ Gas · S/↓ Bremse<br>A/D oder ←/→ Lenken<br>Shift Drift · Space Item/Hop<br>N Nitro · R Retten</div>
+    <div id="finish" class="off">
+      <h1>ZIEL!</h1>
+      <div class="sub" id="finishPos">1. Platz</div>
+      <div class="sub">Zeit <b id="finishTime">00:00.000</b></div>
+      <div class="key">R — Nochmal</div>
+    </div>
+  </div>
+  <script type="module" src="./game.js"></script>
+</body>
+</html>

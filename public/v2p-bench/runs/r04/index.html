@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#172822">
+  <title>Alder Pass · Alpine Time Trial</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <main id="game" aria-label="Alder Pass alpine kart racing game">
+    <div id="viewport"></div>
+    <div class="vignette"></div>
+    <header class="brand">
+      <canvas id="driver" width="96" height="96" aria-hidden="true"></canvas>
+      <div><span class="kicker">ALPINE TIME TRIAL</span><h1>Alder Pass</h1></div>
+    </header>
+    <div id="telemetry" class="telemetry" hidden></div>
+    <div id="guide" class="guide" hidden>
+      <svg viewBox="0 0 72 62" aria-hidden="true">
+        <path class="needle-shell" d="M36 3 69 53 36 40 3 53Z"/>
+        <path class="needle-left" d="M36 9 36 34 13 45Z"/>
+        <path class="needle-right" d="M36 9 59 45 36 34Z"/>
+      </svg>
+    </div>
+    <section id="race-info" class="race-info" aria-label="Race information" hidden>
+      <div class="time-label"><span>ELAPSED</span><span id="best"></span></div>
+      <div id="clock" class="clock">00:00.000</div>
+      <div class="lap-line"><span class="flag" aria-hidden="true"></span><span id="lap">LAP 1 / 1</span></div>
+    </section>
+    <section class="route" aria-label="Course map">
+      <div class="map-label"><span class="route-symbol" aria-hidden="true"></span><span id="section">ALDER GROVE</span></div>
+      <canvas id="map" width="500" height="430" aria-label="Live minimap"></canvas>
+    </section>
+    <section id="instruments" class="instruments" aria-label="Speed and boost" hidden>
+      <canvas id="dial" width="460" height="440" aria-hidden="true"></canvas>
+      <div class="speed"><strong id="speed">0</strong><span>KM/H</span></div>
+      <div class="charge"><span class="charge-icon" aria-hidden="true">↯</span><div class="charge-track"><div id="charge"></div></div><span id="charge-value">0%</span></div>
+    </section>
+    <div id="callout" class="callout" role="status">
+      <span id="signal-word" class="signal-word">ON YOUR MARK</span>
+      <span id="signal-note" class="signal-note">One lap through Alder Pass</span>
+    </div>
+    <div id="notification" class="notification" role="status"></div>
+    <footer id="controls" class="controls">
+      <span><kbd>WASD</kbd> / <kbd>↑←↓→</kbd> Drive</span><span><kbd>SPACE</kbd> Drift</span><span><kbd>SHIFT</kbd> Boost</span><span><kbd>E</kbd> Recover</span><span><kbd>R</kbd> Restart</span><span><kbd>M</kbd> Sound</span>
+    </footer>
+    <div id="audio-status" class="audio-status" hidden><b>♫</b><span>Alder Run<br><small>Procedural soundtrack</small></span></div>
+    <section id="result" class="result" aria-labelledby="result-title" hidden>
+      <div class="result-card">
+        <span class="kicker">ALDER PASS · TIME TRIAL</span>
+        <h2 id="result-title">Lap complete</h2>
+        <div id="finish-time" class="finish-time"></div>
+        <p id="finish-detail"></p>
+        <button id="replay" type="button">Race again <kbd>R</kbd></button>
+      </div>
+    </section>
+    <noscript>This game requires JavaScript and WebGL.</noscript>
+  </main>
+  <script type="module" src="./game.js"></script>
+</body>
+</html>

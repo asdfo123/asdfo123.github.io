@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Valley Run — Forest Kart Time Trial</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<div id="game"></div>
+<div id="hud">
+  <canvas id="portrait" width="80" height="90" aria-label="Purple pigeon driver"></canvas>
+  <div id="performance"></div>
+  <div id="raceStats"><div id="timer">00:00.000</div><div id="lap">1 / 1 <span class="flag" aria-label="Finish flag"></span></div><div id="best"></div></div>
+  <svg id="direction" viewBox="0 0 100 100" aria-label="Upcoming turn"><defs><linearGradient id="arrowFill" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#ff4312"/><stop offset=".46" stop-color="#ffb517"/><stop offset="1" stop-color="#ffff6a"/></linearGradient></defs><path d="M50 7 91 87 50 62 9 87Z" fill="url(#arrowFill)" stroke="#28354b" stroke-width="3"/></svg>
+  <div id="message" aria-live="polite"></div>
+  <canvas id="map" width="540" height="490" aria-label="Live circuit map"></canvas>
+  <canvas id="gauge" width="420" height="420" aria-label="Speed and nitro"></canvas>
+  <div id="music"><span>♫</span><div>“Valley”<small>Forest time trial</small></div></div>
+  <div id="notice"></div>
+  <div id="controls"><b>↑ / W</b> accelerate <b>← → / A D</b> steer <b>↓ / S</b> brake<br><b>SPACE</b> hop / drift <b>SHIFT</b> nitro <b>R</b> restart <b>BACKSPACE</b> rescue <b>P</b> pause <b>M</b> sound</div>
+  <button id="help" title="Show controls (H)">H · controls</button>
+  <button id="sound" title="Toggle sound (M)">♪ ON</button>
+</div>
+<div id="panel" class="hidden"><div class="panel-inner"><div class="eyebrow" id="panelEyebrow">VALLEY RUN</div><h1 id="panelTitle">Paused</h1><p id="panelText"></p><div id="results"></div><button id="primary">Continue <span>↵</span></button><button id="restart">Restart race <span>R</span></button><div class="panel-foot">FOREST CIRCUIT · SOLO TIME TRIAL</div></div></div>
+<script type="module" src="./game.js"></script>
+</body>
+</html>

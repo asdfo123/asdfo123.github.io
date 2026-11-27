@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#302019">
+<link rel="icon" href="data:,">
+<title>Temple of the Sun</title>
+<style>
+  :root { color-scheme:dark; font-family:system-ui,sans-serif; color:#fff2d9; }
+  * { box-sizing:border-box; }
+  html, body { width:100%; height:100%; margin:0; overflow:hidden; background:#2b190f; }
+  #world { position:absolute; inset:0; display:block; width:100%; height:100%; touch-action:none; }
+  #shade { position:absolute; inset:0; pointer-events:none; background:radial-gradient(ellipse at 50% 49%,transparent 42%,#210b064e 100%),linear-gradient(#170c063d,transparent 19%,transparent 84%,#170c0659); }
+  .hud { position:absolute; inset:0; pointer-events:none; text-shadow:0 2px 10px #180a03,0 1px 3px #180a03; }
+  .brand { position:absolute; top:28px; left:30px; display:flex; align-items:center; gap:13px; }
+  .brand i { font-style:normal; color:#f1c780; font-size:31px; line-height:1; }
+  h1 { font:normal 21px Georgia,serif; letter-spacing:.10em; margin:0; }
+  .quest { position:absolute; top:29px; right:31px; text-align:right; }
+  .eyebrow { color:#efcb94; font-size:10px; font-weight:700; letter-spacing:.26em; text-transform:uppercase; }
+  #objective { font:normal 17px Georgia,serif; margin:5px 0 8px; }
+  .steps { display:flex; gap:7px; justify-content:flex-end; height:8px; }
+  .steps span { width:17px; height:2px; background:#fff0cf50; }
+  .steps span.done { background:#ffcf70; box-shadow:0 0 9px #ffbc4c9c; }
+  #reticle { position:absolute; left:50%; top:50%; width:4px; height:4px; transform:translate(-50%,-50%); border-radius:50%; background:#fff4d8; box-shadow:0 0 5px #2a1206; opacity:.66; transition:width .15s,height .15s,background .15s; }
+  #reticle.ready { width:13px; height:13px; background:transparent; border:1px solid #ffe5a9; opacity:1; }
+  #prompt { position:absolute; left:50%; top:calc(50% + 23px); transform:translateX(-50%); margin:0; display:flex; align-items:center; gap:9px; white-space:nowrap; font-size:13px; font-weight:600; }
+  #prompt[hidden] { display:none; }
+  kbd { display:inline-block; min-width:23px; padding:2px 5px 3px; text-align:center; border:1px solid #fff0ce58; border-radius:3px; background:#21140e83; font:600 11px system-ui,sans-serif; color:#fff1d4; text-shadow:none; }
+  .controls { position:absolute; bottom:23px; left:50%; transform:translateX(-50%); display:flex; gap:19px; align-items:center; white-space:nowrap; font-size:11px; letter-spacing:.035em; color:#f6e1c4; }
+  .controls span { display:flex; gap:7px; align-items:center; }
+  #notice { position:absolute; left:50%; bottom:80px; transform:translateX(-50%); width:max-content; max-width:85vw; text-align:center; font:italic 17px Georgia,serif; color:#fff1cc; opacity:0; transition:opacity .35s; }
+  #notice.show { opacity:1; }
+  #flash { position:absolute; inset:0; pointer-events:none; opacity:0; background:radial-gradient(ellipse at 50% 48%,#d3ecff,#767bff78 42%,transparent 84%); mix-blend-mode:screen; }
+  #ending { position:absolute; inset:0; display:grid; place-items:center; text-align:center; background:#25160d99; opacity:0; visibility:hidden; transition:opacity 1s,visibility 1s; }
+  #ending.show { opacity:1; visibility:visible; }
+  #ending h2 { font:normal clamp(36px,7vw,79px)/1 Georgia,serif; margin:13px 12px; color:#fff1d1; }
+  #ending p { margin:0 10px 24px; color:#f1dac1; font:normal 17px Georgia,serif; }
+  #ending button { pointer-events:auto; cursor:pointer; background:#20150ec9; color:#fff1d1; border:1px solid #e2b57189; padding:9px 17px; border-radius:3px; font:600 12px system-ui,sans-serif; }
+  #ending button:hover,#ending button:focus-visible { background:#674321; }
+  #fallback { position:absolute; inset:0; margin:0; display:grid; place-items:center; text-align:center; padding:2em; }
+  #fallback[hidden] { display:none; }
+  @media (max-width:600px) {
+    .brand { left:13px; top:15px; gap:6px; }
+    .brand i { font-size:21px; }
+    h1 { font-size:14px; letter-spacing:.035em; }
+    .quest { right:13px; top:15px; }
+    #objective { font-size:13px; }
+    .controls { gap:10px; bottom:14px; }
+    .controls span { gap:4px; }
+    kbd { font-size:10px; }
+  }
+</style>
+</head>
+<body>
+<canvas id="world" aria-label="First-person view inside the sandstone temple"></canvas>
+<div id="shade"></div><div id="flash"></div>
+<div class="hud">
+  <header class="brand"><i aria-hidden="true">☼</i><h1>Temple of the Sun</h1></header>
+  <div class="quest"><div class="eyebrow" id="chapter">Objective · 01 / 03</div><p id="objective" aria-live="polite">Take the sun flame</p><div class="steps" aria-hidden="true"><span></span><span></span><span></span></div></div>
+  <div id="reticle" aria-hidden="true"></div>
+  <p id="prompt" hidden><kbd>E</kbd><span></span></p>
+  <div id="notice" role="status"></div>
+  <footer class="controls"><span><kbd>W A S D</kbd> Move</span><span><kbd>← ↑ ↓ →</kbd> Look</span><span><kbd>E</kbd> Interact</span></footer>
+</div>
+<section id="ending" aria-hidden="true"><div><div class="eyebrow">☼ &nbsp; Passage found</div><h2>The Sun Awakens</h2><p>You carried the flame through the inner gate.</p><button type="button" id="replay">Explore again <kbd>R</kbd></button></div></section>
+<p id="fallback" hidden>This temple requires a browser with WebGL 2.</p>
+<script type="module" src="./temple.js"></script>
+</body>
+</html>
