@@ -1,0 +1,1550 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<title>4D-Previs-Patch Bench · 面向基模 Coding Agent 的 4D 版 SWE-bench</title>
+<style>
+:root {
+  --bg: #f7f5f0;
+  --surface: #ffffff;
+  --surface-2: #fbfaf7;
+  --ink: #16181d;
+  --ink-2: #3b414d;
+  --muted: #6b7280;
+  --line: #e5e1d8;
+  --line-strong: #d3cdc1;
+  --accent: #c25732;
+  --accent-soft: #fdf1ec;
+  --accent-border: #efc5b4;
+  --teal: #0f766e;
+  --teal-soft: #ecfdf5;
+  --teal-border: #a7f3d0;
+  --blue: #2563eb;
+  --blue-soft: #eff6ff;
+  --blue-border: #bfdbfe;
+  --amber: #b45309;
+  --amber-soft: #fffbeb;
+  --amber-border: #fde68a;
+  --rose: #be123c;
+  --rose-soft: #fff1f2;
+  --rose-border: #fecdd3;
+  --violet: #6d28d9;
+  --violet-soft: #f5f3ff;
+  --violet-border: #ddd6fe;
+  --radius: 16px;
+  --shadow: 0 8px 30px rgba(22, 24, 29, 0.06);
+  --shadow-sm: 0 2px 8px rgba(22, 24, 29, 0.04);
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font: 15px/1.6 -apple-system, BlinkMacSystemFont, "Inter", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+a { color: var(--blue); text-decoration: none; }
+a:hover { text-decoration: underline; }
+code {
+  font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.88em;
+  background: #f1eee7;
+  padding: 2px 6px;
+  border-radius: 6px;
+  color: var(--ink);
+}
+
+/* Sticky minimal nav */
+.nav {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: rgba(247, 245, 240, 0.88);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--line);
+}
+.nav-inner {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 11px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  font-weight: 800;
+  font-size: 15px;
+  letter-spacing: -0.3px;
+  color: var(--ink);
+}
+.brand-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 0 4px rgba(194, 87, 50, 0.18);
+  animation: pulseDot 2.4s ease-in-out infinite;
+}
+@keyframes pulseDot {
+  0%, 100% { box-shadow: 0 0 0 3px rgba(194, 87, 50, 0.16); }
+  50% { box-shadow: 0 0 0 7px rgba(194, 87, 50, 0.04); }
+}
+.nav-links {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.nav-links a {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--muted);
+  padding: 5px 10px;
+  border-radius: 8px;
+  transition: all 0.15s;
+}
+.nav-links a:hover {
+  color: var(--ink);
+  background: rgba(22, 24, 29, 0.05);
+  text-decoration: none;
+}
+
+/* Main container */
+.wrap {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 28px 20px 80px;
+}
+
+/* Scroll reveal */
+.reveal {
+  opacity: 0;
+  transform: translateY(18px);
+  transition: opacity 0.55s cubic-bezier(.22,1,.36,1), transform 0.55s cubic-bezier(.22,1,.36,1);
+}
+.reveal.in {
+  opacity: 1;
+  transform: none;
+}
+
+/* Hero */
+.hero {
+  background: linear-gradient(155deg, #ffffff 0%, #fcf6f2 100%);
+  border: 1px solid var(--accent-border);
+  border-radius: 22px;
+  padding: 32px 32px 28px;
+  box-shadow: var(--shadow);
+  margin-bottom: 28px;
+}
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.4px;
+  color: var(--accent);
+  background: var(--accent-soft);
+  border: 1px solid var(--accent-border);
+  padding: 4px 12px;
+  border-radius: 99px;
+  margin-bottom: 14px;
+}
+.hero h1 {
+  font-size: clamp(26px, 4vw, 38px);
+  line-height: 1.18;
+  letter-spacing: -0.8px;
+  margin: 0 0 12px;
+}
+.hero h1 span { color: var(--accent); }
+.hero-sub {
+  font-size: 16px;
+  color: var(--ink-2);
+  max-width: 780px;
+  margin: 0 0 22px;
+}
+.kpi-row {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+  margin-bottom: 24px;
+}
+.kpi {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 13px;
+  padding: 12px 14px;
+}
+.kpi b {
+  display: block;
+  font-size: 21px;
+  font-weight: 800;
+  letter-spacing: -0.5px;
+  color: var(--ink);
+}
+.kpi span {
+  font-size: 12px;
+  color: var(--muted);
+}
+
+/* Hero Interactive Live Stage */
+.stage-card {
+  background: #14171f;
+  color: #edf0f7;
+  border-radius: 16px;
+  padding: 18px 20px;
+  border: 1px solid #262c3a;
+}
+.stage-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 14px;
+}
+.stage-title {
+  font-size: 13.5px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.stage-pill-group {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.mode-btn {
+  cursor: pointer;
+  border: 1px solid #323a4c;
+  background: #1d222e;
+  color: #b7c0d3;
+  font: inherit;
+  font-size: 12.5px;
+  font-weight: 700;
+  padding: 6px 12px;
+  border-radius: 99px;
+  transition: all 0.18s;
+}
+.mode-btn:hover { border-color: #60a5fa; color: #fff; }
+.mode-btn.active[data-mode="orig"] { background: #334155; border-color: #94a3b8; color: #fff; }
+.mode-btn.active[data-mode="bad"] { background: rgba(225, 29, 72, 0.22); border-color: #fb7185; color: #fecdd3; }
+.mode-btn.active[data-mode="good"] { background: rgba(16, 185, 129, 0.22); border-color: #34d399; color: #d1fae5; }
+
+.stage-body {
+  display: grid;
+  grid-template-columns: 1.35fr 0.85fr;
+  gap: 16px;
+  align-items: center;
+}
+.stage-svg-wrap {
+  background: #0d1016;
+  border: 1px solid #252b39;
+  border-radius: 12px;
+  padding: 10px;
+  position: relative;
+}
+.stage-hud {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+.hud-note {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid #2a3142;
+  border-radius: 10px;
+  padding: 10px 12px;
+  font-size: 13px;
+  line-height: 1.5;
+  color: #dce2ee;
+}
+.hud-note strong { color: #fff; }
+.hud-checks {
+  display: grid;
+  gap: 6px;
+}
+.chk {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 7px 11px;
+  border-radius: 9px;
+  font-size: 12.5px;
+  font-weight: 600;
+  background: #1a1f2b;
+  border: 1px solid #293142;
+  transition: all 0.25s;
+}
+.chk.pass { border-color: rgba(52, 211, 153, 0.45); background: rgba(16, 185, 129, 0.12); color: #a7f3d0; }
+.chk.fail { border-color: rgba(251, 113, 133, 0.5); background: rgba(225, 29, 72, 0.14); color: #fecdd3; }
+.chk.neutral { color: #cbd5e1; }
+.timeline-bar {
+  margin-top: 10px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 12px;
+  color: #94a3b8;
+}
+.t-track {
+  flex: 1;
+  height: 6px;
+  background: #232938;
+  border-radius: 99px;
+  overflow: hidden;
+  position: relative;
+}
+.t-fill {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, #60a5fa, #f59e0b);
+  border-radius: 99px;
+}
+.play-btn {
+  cursor: pointer;
+  border: 1px solid #353f54;
+  background: #1d2331;
+  color: #e2e8f0;
+  border-radius: 7px;
+  padding: 3px 9px;
+  font-size: 11.5px;
+  font-weight: 700;
+}
+
+/* Section cards */
+.sec {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  padding: 26px 28px;
+  margin-bottom: 24px;
+  box-shadow: var(--shadow-sm);
+  scroll-margin-top: 66px;
+}
+.sec-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 18px;
+}
+.sec-tag {
+  font-size: 11.5px;
+  font-weight: 800;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+.sec h2 {
+  font-size: 22px;
+  letter-spacing: -0.4px;
+  margin: 2px 0 0;
+}
+.sec-sub {
+  font-size: 14px;
+  color: var(--muted);
+  margin: 4px 0 0;
+}
+
+/* Badges */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 11.5px;
+  font-weight: 700;
+  padding: 3px 9px;
+  border-radius: 99px;
+  white-space: nowrap;
+}
+.b-accent { background: var(--accent-soft); color: var(--accent); border: 1px solid var(--accent-border); }
+.b-teal { background: var(--teal-soft); color: var(--teal); border: 1px solid var(--teal-border); }
+.b-blue { background: var(--blue-soft); color: var(--blue); border: 1px solid var(--blue-border); }
+.b-amber { background: var(--amber-soft); color: var(--amber); border: 1px solid var(--amber-border); }
+.b-rose { background: var(--rose-soft); color: var(--rose); border: 1px solid var(--rose-border); }
+.b-violet { background: var(--violet-soft); color: var(--violet); border: 1px solid var(--violet-border); }
+
+/* News alert strip for ProxyGenBench */
+.fresh-strip {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  gap: 14px;
+  align-items: center;
+  background: linear-gradient(90deg, var(--blue-soft), #f7f4ff);
+  border: 1px solid var(--blue-border);
+  border-radius: 14px;
+  padding: 14px 18px;
+  margin-bottom: 18px;
+}
+.fresh-strip strong { font-size: 14.5px; }
+.fresh-strip p { margin: 2px 0 0; font-size: 13.3px; color: var(--ink-2); }
+
+/* 2D Landscape Quadrant + Inspector */
+.map-grid {
+  display: grid;
+  grid-template-columns: 1.2fr 0.8fr;
+  gap: 18px;
+  align-items: stretch;
+  margin-bottom: 18px;
+}
+.quad-wrap {
+  background: var(--surface-2);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 14px;
+}
+.quad-info {
+  background: var(--surface-2);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 12px;
+}
+.quad-node {
+  cursor: pointer;
+  transition: transform 0.2s;
+}
+.quad-node:hover circle { stroke-width: 3; }
+@keyframes haloPulse {
+  0%, 100% { r: 17; opacity: 0.28; }
+  50% { r: 24; opacity: 0.06; }
+}
+.ours-halo { animation: haloPulse 2.2s ease-in-out infinite; }
+
+/* Filter pills & compact table */
+.filter-row {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  margin-bottom: 12px;
+}
+.f-btn {
+  cursor: pointer;
+  font: inherit;
+  font-size: 12.5px;
+  font-weight: 700;
+  padding: 5px 12px;
+  border-radius: 99px;
+  border: 1px solid var(--line-strong);
+  background: var(--surface);
+  color: var(--muted);
+  transition: all 0.15s;
+}
+.f-btn.active {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: #fff;
+}
+.table-wrap {
+  overflow-x: auto;
+  border: 1px solid var(--line);
+  border-radius: 13px;
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+  background: var(--surface);
+}
+th, td {
+  padding: 9px 11px;
+  border-bottom: 1px solid var(--line);
+  text-align: left;
+  vertical-align: middle;
+}
+th {
+  background: #f4f1ea;
+  font-size: 12px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+tr:last-child td { border-bottom: none; }
+tr.ours-row td { background: var(--accent-soft); font-weight: 600; }
+.c { text-align: center; }
+
+/* 8-Task Interactive Explorer */
+.tier-bar {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+  margin-bottom: 14px;
+}
+.task-grid-btns {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 9px;
+  margin-bottom: 16px;
+}
+.t-btn {
+  cursor: pointer;
+  text-align: left;
+  font: inherit;
+  padding: 11px 13px;
+  border-radius: 12px;
+  border: 1px solid var(--line);
+  background: var(--surface-2);
+  color: var(--ink);
+  transition: all 0.16s;
+}
+.t-btn:hover { border-color: var(--accent); transform: translateY(-1px); }
+.t-btn.active {
+  background: var(--accent-soft);
+  border: 2px solid var(--accent);
+}
+.t-btn .t-code {
+  display: flex;
+  justify-content: space-between;
+  font-size: 11px;
+  font-weight: 800;
+  color: var(--accent);
+}
+.t-btn .t-name {
+  display: block;
+  font-size: 13.5px;
+  font-weight: 700;
+  margin-top: 3px;
+}
+.t-btn .t-mini {
+  display: block;
+  font-size: 11.5px;
+  color: var(--muted);
+  margin-top: 2px;
+}
+
+.task-stage {
+  background: var(--surface-2);
+  border: 1px solid var(--line-strong);
+  border-radius: 15px;
+  padding: 20px;
+  display: grid;
+  grid-template-columns: 1.05fr 0.95fr;
+  gap: 20px;
+  align-items: center;
+}
+.task-visual {
+  background: #14171f;
+  border-radius: 12px;
+  padding: 12px;
+  border: 1px solid #262c3a;
+}
+.task-meta h3 {
+  margin: 6px 0 8px;
+  font-size: 18px;
+}
+.quote-box {
+  background: var(--surface);
+  border-left: 3.5px solid var(--accent);
+  border-radius: 8px;
+  padding: 10px 13px;
+  font-size: 13.5px;
+  color: var(--ink);
+  margin: 10px 0 12px;
+}
+.check-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 10px;
+}
+
+/* 4+1 Layer SWE Evaluation */
+.eval-grid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 10px;
+}
+.eval-card {
+  background: var(--surface-2);
+  border: 1px solid var(--line);
+  border-top: 3.5px solid var(--accent);
+  border-radius: 13px;
+  padding: 14px;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+.eval-card:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-sm);
+}
+.eval-card .e-num {
+  font-size: 11px;
+  font-weight: 800;
+  color: var(--muted);
+  letter-spacing: 0.6px;
+}
+.eval-card h4 {
+  margin: 4px 0 6px;
+  font-size: 14.5px;
+}
+.eval-card p {
+  margin: 0;
+  font-size: 12.6px;
+  color: var(--ink-2);
+}
+
+/* Pipeline flow */
+.pipe-flow {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+  margin-top: 12px;
+}
+.pipe-step {
+  background: var(--surface-2);
+  border: 1px solid var(--line);
+  border-radius: 13px;
+  padding: 15px;
+  position: relative;
+}
+.pipe-step .p-no {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: var(--ink);
+  color: #fff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+  font-weight: 800;
+  margin-bottom: 8px;
+}
+.pipe-step h4 { margin: 0 0 5px; font-size: 14.5px; }
+.pipe-step p { margin: 0; font-size: 12.8px; color: var(--ink-2); }
+
+/* Accordion details for power users */
+details.deep {
+  margin-top: 14px;
+  background: var(--surface-2);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 10px 16px;
+}
+details.deep summary {
+  cursor: pointer;
+  font-size: 13.5px;
+  font-weight: 700;
+  color: var(--ink);
+  list-style: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+details.deep summary::after {
+  content: "+ 展开细节";
+  font-size: 12px;
+  color: var(--accent);
+}
+details.deep[open] summary::after { content: "− 收起"; }
+details.deep .deep-body {
+  margin-top: 10px;
+  padding-top: 10px;
+  border-top: 1px solid var(--line);
+  font-size: 13.2px;
+  color: var(--ink-2);
+}
+
+/* SVG subtle keyframe animations inside task previews */
+@keyframes dashFlow {
+  to { stroke-dashoffset: -28; }
+}
+.dash-anim { stroke-dasharray: 6 5; animation: dashFlow 1.4s linear infinite; }
+@keyframes floatPulse {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-4px); }
+}
+.float-anim { animation: floatPulse 2s ease-in-out infinite; }
+
+footer {
+  text-align: center;
+  color: var(--muted);
+  font-size: 12.5px;
+  padding: 10px 20px 44px;
+}
+
+@media (max-width: 960px) {
+  .kpi-row, .task-grid-btns, .pipe-flow { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .eval-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .stage-body, .map-grid, .task-stage { grid-template-columns: 1fr; }
+  .fresh-strip { grid-template-columns: 1fr; }
+}
+@media (max-width: 600px) {
+  .hero, .sec { padding: 20px 16px; }
+  .kpi-row, .task-grid-btns, .eval-grid, .pipe-flow { grid-template-columns: 1fr; }
+  .nav-links { display: none; }
+}
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="nav-inner">
+    <div class="brand"><span class="brand-dot"></span>4D-Previs-Patch Bench</div>
+    <nav class="nav-links">
+      <a href="#demo">动效演示</a>
+      <a href="#landscape">2026.11 进展</a>
+      <a href="#tasks">8 类返工题</a>
+      <a href="#eval">SWE 评测</a>
+      <a href="#build">造题与路线</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <!-- HERO + LIVE ANIMATED DEMO -->
+  <section class="hero reveal in" id="demo">
+    <div class="eyebrow">4D 版 SWE-BENCH · 面向基模 CODING AGENT 的 PRE-RENDER 评测基准</div>
+    <h1>从零搭 4D 场景已经卷完，<br>真正的硬骨头是<span>「导演局部返工」</span></h1>
+    <p class="hero-sub">
+      不考空白画布 0→1，直接给一份可运行的 4D 白模预演工程（Blender Python）+ 导演修改单，考前沿基模 Agent（GPT-6 / Opus 5 / Gemini 3.8 / Kimi K3）能不能<strong>精准改对目标、联动修好因果链、且零误伤其它角色与镜头</strong>。
+    </p>
+
+    <div class="kpi-row">
+      <div class="kpi"><b>40 → 280 题</b><span>40 个母工程派生 8 大类返工</span></div>
+      <div class="kpi"><b>15+ 基模可测</b><span>通用多模态 Coding Agent 全进场</span></div>
+      <div class="kpi"><b>100% 客观单测</b><span>FAIL_TO_PASS + PASS_TO_PASS</span></div>
+      <div class="kpi"><b>纯 CPU 30s 出分</b><span>主榜零渲染器耦合 · 抽样视频背书</span></div>
+    </div>
+
+    <!-- Interactive Animated 4D Patch Visualizer -->
+    <div class="stage-card">
+      <div class="stage-top">
+        <div class="stage-title">
+          <span style="display:inline-block;width:8px;height:8px;border-radius:50%;background:#34d399"></span>
+          现场演示（T5 因果连锁题）：导演说「把桌子往右挪 1.2 米」
+        </div>
+        <div class="stage-pill-group" id="hero-modes">
+          <button type="button" class="mode-btn" data-mode="orig">① 原始 4D 工程</button>
+          <button type="button" class="mode-btn" data-mode="bad">② 弱 Agent（表面改坐标）</button>
+          <button type="button" class="mode-btn active" data-mode="good">③ 强 Agent（因果连锁 Patch）</button>
+        </div>
+      </div>
+
+      <div class="stage-body">
+        <div class="stage-svg-wrap">
+          <svg id="stage-svg" viewBox="0 0 540 280" width="100%" aria-label="4D Previs Patch Live Simulation">
+            <defs>
+              <pattern id="grid" width="30" height="30" patternUnits="userSpaceOnUse">
+                <path d="M 30 0 L 0 0 0 30" fill="none" stroke="#1b2130" stroke-width="1"/>
+              </pattern>
+            </defs>
+            <rect width="540" height="280" fill="url(#grid)" rx="8"/>
+            <!-- Room frame -->
+            <rect x="24" y="22" width="492" height="236" rx="8" fill="none" stroke="#2d3648" stroke-width="1.5" stroke-dasharray="6 4"/>
+            <text x="36" y="40" font-size="10.5" fill="#64748b" font-weight="700">4D SCENE TOP-DOWN (10s @ 24fps · 2 Actors · 2 Shots)</text>
+
+            <!-- Ghost old table outline -->
+            <g id="ghost-table" opacity="0.35">
+              <rect x="195" y="74" width="84" height="46" rx="6" fill="none" stroke="#94a3b8" stroke-width="1.4" stroke-dasharray="4 3"/>
+              <text x="237" y="68" text-anchor="middle" font-size="9.5" fill="#94a3b8">原桌位</text>
+            </g>
+
+            <!-- Active Table -->
+            <g id="el-table">
+              <rect x="315" y="74" width="84" height="46" rx="6" fill="#3b2f26" stroke="#d97706" stroke-width="2"/>
+              <text x="357" y="101" text-anchor="middle" font-size="11" fill="#fde68a" font-weight="700">Table</text>
+            </g>
+
+            <!-- Cup -->
+            <g id="el-cup">
+              <circle cx="344" cy="112" r="7" fill="#38bdf8" stroke="#fff" stroke-width="1.5"/>
+              <text x="344" y="131" text-anchor="middle" font-size="9.5" fill="#7dd3fc" font-weight="700">Cup</text>
+            </g>
+
+            <!-- P01 Path -->
+            <path id="path-p1" d="M 95 210 Q 210 190 340 132" fill="none" stroke="#34d399" stroke-width="2.2" stroke-dasharray="6 4" opacity="0.8"/>
+            <!-- P02 Path (should NEVER drift) -->
+            <path id="path-p2-ref" d="M 465 220 L 465 55" fill="none" stroke="#64748b" stroke-width="1.5" stroke-dasharray="3 3" opacity="0.5"/>
+            <path id="path-p2" d="M 465 220 L 465 55" fill="none" stroke="#a78bfa" stroke-width="2.2" opacity="0.85"/>
+
+            <!-- Camera Cone -->
+            <g id="el-cam">
+              <polygon id="cam-cone" points="165,232 300,72 405,120" fill="#60a5fa" fill-opacity="0.12" stroke="#60a5fa" stroke-width="1" stroke-dasharray="3 3"/>
+              <rect x="153" y="222" width="24" height="16" rx="4" fill="#2563eb" stroke="#bfdbfe" stroke-width="1.3"/>
+              <text x="165" y="251" text-anchor="middle" font-size="9.5" fill="#93c5fd" font-weight="700">Shot2 Cam</text>
+            </g>
+
+            <!-- Actor P01 -->
+            <g id="el-p1">
+              <circle cx="95" cy="210" r="12" fill="#10b981" stroke="#fff" stroke-width="2"/>
+              <text x="95" y="214" text-anchor="middle" font-size="10" fill="#fff" font-weight="800">P01</text>
+            </g>
+            <!-- Actor P02 -->
+            <g id="el-p2">
+              <circle cx="465" cy="220" r="11" fill="#8b5cf6" stroke="#fff" stroke-width="2"/>
+              <text x="465" y="224" text-anchor="middle" font-size="10" fill="#fff" font-weight="800">P02</text>
+            </g>
+
+            <!-- Dynamic Warning / Success Callout Badge inside SVG -->
+            <g id="svg-badge" opacity="0">
+              <rect id="svg-badge-bg" x="176" y="138" width="166" height="24" rx="12" fill="#be123c"/>
+              <text id="svg-badge-txt" x="259" y="154" text-anchor="middle" font-size="10.5" fill="#fff" font-weight="700">⚠ 4.0s 伸手抓空！茶杯悬空</text>
+            </g>
+          </svg>
+          <div class="timeline-bar">
+            <button type="button" class="play-btn" id="play-toggle">⏸ 暂停</button>
+            <div class="t-track"><div class="t-fill" id="t-fill"></div></div>
+            <span id="t-label" style="font-variant-numeric:tabular-nums;min-width:56px;text-align:right">0.0s / 8s</span>
+          </div>
+        </div>
+
+        <div class="stage-hud">
+          <div class="hud-note" id="hud-desc"></div>
+          <div class="hud-checks" id="hud-checks"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 2: LATEST 2026.11 LANDSCAPE (INCLUDING PROXYGENBENCH) -->
+  <section class="sec reveal" id="landscape">
+    <div class="sec-head">
+      <div>
+        <div class="sec-tag">01 · LATEST LANDSCAPE (截至 2026.11.27)</div>
+        <h2>最新进展一览：为什么必须押注「Pre-Render 局部返工」？</h2>
+        <p class="sec-sub">最近 60 天密集爆发了 14 篇相关基准——Post-Render 已被三重占满，Pre-Render 全都在卷“从零盲开”或“静态 3D”</p>
+      </div>
+      <span class="badge b-blue">已含 11/25 新出 ProxyGenBench</span>
+    </div>
+
+    <!-- Fresh ProxyGenBench callout -->
+    <div class="fresh-strip">
+      <span class="badge b-rose">NEW · 2026.11.25</span>
+      <div>
+        <strong><a href="https://arxiv.org/abs/2611.34457" target="_blank" rel="noopener">ProxyGenBench (arXiv:2611.34457)</a> 刚发布——进一步锁死 Post-Render 赛道！</strong>
+        <p>
+          312 题（60 场景，含 <code>Pr0 块状 / Pr1 人偶 / Pr2 精细</code> 三档代理），按 <strong>Preserve · Complete · Bind</strong> 32 项细粒度清单测 5 个视频模型。核心发现与 <code>WorldDraft (2611.16217)</code> 完全共振：<strong>代理变细虽提升结构遵循，却让全部 5 个模型的补全分（Complete）下滑，且结构准 ≠ 属性绑定对</strong>。
+        </p>
+      </div>
+      <span class="badge b-teal">印证前端切口更蓝海</span>
+    </div>
+
+    <!-- Visual 2D Positioning Map -->
+    <div class="map-grid">
+      <div class="quad-wrap">
+        <div style="font-size:12.5px;font-weight:700;color:var(--muted);margin-bottom:6px">点击任意圆点查看竞品速览（右上角 4D 返工区目前 0 竞品）：</div>
+        <svg id="quad-svg" viewBox="0 0 540 330" width="100%" aria-label="2026.11 Benchmark Positioning Map">
+          <!-- Quadrant backgrounds -->
+          <rect x="46" y="16" width="234" height="136" fill="#eff6ff" opacity="0.55" rx="8"/>
+          <rect x="286" y="16" width="238" height="136" fill="#fdf1ec" opacity="0.9" rx="8" stroke="#efc5b4" stroke-width="1.5" stroke-dasharray="5 3"/>
+          <rect x="46" y="158" width="234" height="130" fill="#f1f5f9" opacity="0.65" rx="8"/>
+          <rect x="286" y="158" width="238" height="130" fill="#f5f3ff" opacity="0.55" rx="8"/>
+
+          <!-- Quadrant labels -->
+          <text x="58" y="34" font-size="11" font-weight="800" fill="#1d4ed8">左上：Pre-Render · 4D 从零/重建（已卷满）</text>
+          <text x="298" y="34" font-size="11" font-weight="800" fill="#c25732">右上：Pre-Render · 4D 局部返工（空白无人区 ★）</text>
+          <text x="58" y="276" font-size="11" font-weight="800" fill="#475569">左下：Post-Render · 测视频渲染器（三重拥挤）</text>
+          <text x="298" y="276" font-size="11" font-weight="800" fill="#6d28d9">右下：静态 3D 编辑 / 无工程视频修补</text>
+
+          <!-- Axes -->
+          <line x1="283" y1="12" x2="283" y2="294" stroke="#94a3b8" stroke-width="1.2"/>
+          <line x1="42" y1="155" x2="528" y2="155" stroke="#94a3b8" stroke-width="1.2"/>
+          <text x="283" y="314" text-anchor="middle" font-size="11.5" font-weight="700" fill="#3b414d">← 从零构建 / 静态给定代理　　　　　　面向已有工程做迭代 Patch / 局部修改 →</text>
+          <text x="18" y="155" text-anchor="middle" font-size="11.5" font-weight="700" fill="#3b414d" transform="rotate(-90 18,155)">Post-Render　↔　Pre-Render</text>
+
+          <!-- Dynamic nodes injected by JS -->
+          <g id="quad-nodes"></g>
+        </svg>
+      </div>
+
+      <div class="quad-info" id="quad-info"></div>
+    </div>
+
+    <!-- Filterable compact comparison table -->
+    <div class="filter-row" id="comp-filters">
+      <button type="button" class="f-btn active" data-f="all">全部 (12)</button>
+      <button type="button" class="f-btn" data-f="pre">送进 Render 前 · Pre-Render</button>
+      <button type="button" class="f-btn" data-f="post">送进 Render 后 · Post-Render</button>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Benchmark（时间）</th>
+            <th>测谁？</th>
+            <th>一句话干啥</th>
+            <th class="c">4D 动态</th>
+            <th class="c">改旧工程</th>
+            <th class="c">零漂移回归</th>
+            <th class="c">因果连锁</th>
+          </tr>
+        </thead>
+        <tbody id="comp-tbody"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- SECTION 3: 8 TASK TYPES INTERACTIVE EXPLORER -->
+  <section class="sec reveal" id="tasks">
+    <div class="sec-head">
+      <div>
+        <div class="sec-tag">02 · 8 TASK FAMILIES × 4 DIFFICULTY TIERS</div>
+        <h2>8 大类导演返工题（点击切换动效图解）</h2>
+        <p class="sec-sub">围绕 4D 预演四条咬合轴：时间轴 · 多实体 · 多镜头 · 物理因果，由浅入深全面压测基模 Coding Agent</p>
+      </div>
+      <span class="badge b-accent">每类均配确定性单测</span>
+    </div>
+
+    <div class="task-grid-btns" id="task-btns"></div>
+    <div class="task-stage" id="task-stage"></div>
+  </section>
+
+  <!-- SECTION 4: 4+1 SWE EVALUATION & ISOLATION -->
+  <section class="sec reveal" id="eval">
+    <div class="sec-head">
+      <div>
+        <div class="sec-tag">03 · SWE-STYLE OBJECTIVE EVALUATION</div>
+        <h2>怎么打分？4+1 层确定性裁判，彻底隔离前后端</h2>
+        <p class="sec-sub">主榜 100% 跑在 CPU Headless Blender，零主观扯皮；外挂冻结渲染器抽样背书，不混淆渲染器画质</p>
+      </div>
+      <span class="badge b-teal">单题 10–30s 全自动判分</span>
+    </div>
+
+    <div class="eval-grid">
+      <div class="eval-card" style="border-top-color:var(--accent)">
+        <div class="e-num">LAYER 01 · 核心主分</div>
+        <h4>FAIL_TO_PASS</h4>
+        <p>重放修改后代码导出逐帧 3D 状态，查目标实体、时段、机位与因果连锁断言是否全部命中。</p>
+      </div>
+      <div class="eval-card" style="border-top-color:var(--blue)">
+        <div class="e-num">LAYER 02 · 一票降权</div>
+        <h4>PASS_TO_PASS</h4>
+        <p>逐帧比对原工程：非目标角色/时段/镜头位移 &lt;2cm、转角 &lt;2°。<strong>专杀删脚本重写！</strong></p>
+      </div>
+      <div class="eval-card" style="border-top-color:var(--teal)">
+        <div class="e-num">LAYER 03 · 物理门禁</div>
+        <h4>CAUSAL_PHYSICS</h4>
+        <p>自动检出穿模、悬空、接缝瞬移跳帧、镜头穿墙与 180° 跳轴，杜绝 1 帧硬跳作弊。</p>
+      </div>
+      <div class="eval-card" style="border-top-color:var(--amber)">
+        <div class="e-num">LAYER 04 · 盲看门禁</div>
+        <h4>SCREEN_CHECK</h4>
+        <p>仅对规则通过项，由盲测 VLM 看灰盒渲染确认改动清晰可见、没缩成像素点或被遮挡。</p>
+      </div>
+      <div class="eval-card" style="border-top-color:var(--violet)">
+        <div class="e-num">+1 · 闭环背书子集</div>
+        <h4>RENDER_PROBE</h4>
+        <p>抽 40 题同种子送冻结 <code>SolarRenderer</code> / <code>CWM 2.0</code> / <code>Wan-VACE</code>，实证零漂移的成片收益。</p>
+      </div>
+    </div>
+
+    <details class="deep">
+      <summary>审稿人必问：前端 Patch 怎么证明不是后端 Renderer 的功劳或锅？</summary>
+      <div class="deep-body">
+        <strong>三道隔离护城河：</strong><br>
+        1. <strong>主榜 0% 渲染器参与</strong>：Layer 1–4 完全在确定性 Blender 4D 状态与灰盒预览上完成，任何基模 Coding Agent 的主分波动 100% 归因于代码修改与时空推理。<br>
+        2. <strong>下游抽检只算同种子相对差值 Δ</strong>：固定外观参考图与随机种子 ξ，比对 <code>R(P_patched)</code> 与 <code>R(P_orig)</code>——测“目标区域是否生效 + 非目标像素是否稳住”，抵消渲染器自身画质差异。<br>
+        3. <strong>三架构探针交叉验秩</strong>：同时在参考通道派（<code>SolarRenderer 4-step</code>）、多粒度流式派（<code>CWM 2.0 / Invoker-Render</code>）、适配器派（<code>Wan-VACE</code>）验证排名一致性（Spearman ρ）。
+      </div>
+    </details>
+  </section>
+
+  <!-- SECTION 5: CONSTRUCTION & ROADMAP -->
+  <section class="sec reveal" id="build">
+    <div class="sec-head">
+      <div>
+        <div class="sec-tag">04 · BUILDABLE PIPELINE & ROADMAP</div>
+        <h2>怎么低成本高质量造出来？（4 步落地）</h2>
+        <p class="sec-sub">直接复用团队现成 <code>SolarRenderer</code> CC0 Blender 场景资产与多模型评测管线，4 周跑出完整榜单</p>
+      </div>
+      <span class="badge b-violet">Public 120 + Private 160 防刷榜</span>
+    </div>
+
+    <div class="pipe-flow">
+      <div class="pipe-step">
+        <span class="p-no">1</span>
+        <h4>建 40 个模块化母工程</h4>
+        <p>复用 CC0 资产，拆成 <code>layout / motion / camera / physics</code> 4 文件，10–30s、2–4 人、2–4 镜头，带稳定 <code>entity_id</code>。</p>
+      </div>
+      <div class="pipe-step">
+        <span class="p-no">2</span>
+        <h4>双轨生成 280 返工题</h4>
+        <p><strong>正向金标 Diff</strong> 自动锁定 <code>PASS_TO_PASS</code>；<strong>逆向因果扰动</strong> 自动生成 T5/T6 依赖链断言；双盲审查去歧义。</p>
+      </div>
+      <div class="pipe-step">
+        <span class="p-no">3</span>
+        <h4>横评 12–15 个基模 Agent</h4>
+        <p>统一 Docker + Blender 沙箱跑 GPT-6 / Opus 5 / Gemini 3.8 / Kimi K3 / Qwen / DeepSeek / Video-Coder，输出分题型诊断榜。</p>
+      </div>
+      <div class="pipe-step">
+        <span class="p-no">4</span>
+        <h4>顺手长出强基线 Method</h4>
+        <p>配一个 <strong>Dependency-Graph Patch Agent</strong>（先解析 4D 依赖子图再局部改代码 + 本地回归自检），Bench + Method 双杀顶会。</p>
+      </div>
+    </div>
+
+    <details class="deep">
+      <summary>查看 4 周落地排期与预期核心 Paper Findings</summary>
+      <div class="deep-body">
+        <strong>4 周最小可行排期：</strong><br>
+        • <strong>Week 1</strong>：搭 Headless Blender 沙箱 + <code>scene_state.json</code> 导出器 + <code>FAIL_TO_PASS / PASS_TO_PASS</code> 评测引擎 + 5 个母工程 MVP 跑通；<br>
+        • <strong>Week 2</strong>：扩至 40 个母工程（6–8 类布景）+ 批量构造 T1–T8 共 280 题（Public 120 / Private 160）与双盲质检；<br>
+        • <strong>Week 3</strong>：全量跑完 12+ 前沿基模 Coding Agent + 40 题 <code>SolarRenderer / CWM 2.0 / Wan-VACE</code> 下游视频验证；<br>
+        • <strong>Week 4</strong>：错误归因剖析 + Dependency-Graph Patch Agent 强基线 + 榜单网页与论文成稿。<br><br>
+        <strong>可预见的爆点 Findings：</strong>① 单轴改稿普遍出现“偷懒重写全脚本导致无关镜头漂移”；② 因果传播题（T5）暴露“只改桌子坐标忘了改 4 秒后伸手”的时空断链；③ 多轮改稿（T8）到第 3–4 轮代码腐烂与旧需求回退；④ 4D 代码里一个未锁定变量直接毁掉下游生成视频的镜头一致性。
+      </div>
+    </details>
+  </section>
+
+</main>
+
+<footer>
+  4D-Previs-Patch Bench · Research Blueprint · Updated 2026-11-27 · Pre-Render SWE-like Benchmark for Foundation Coding Agents
+</footer>
+
+<script>
+// ============ 1. SCROLL REVEAL ============
+const io = new IntersectionObserver(entries => {
+  entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('in'); });
+}, { threshold: 0.08 });
+document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+// ============ 2. HERO INTERACTIVE 4D ANIMATION ============
+let heroMode = 'good';
+let heroPlaying = true;
+let heroT = 0; // 0..1 loop (8s)
+let lastTs = performance.now();
+
+const HERO_INFO = {
+  orig: {
+    desc: '<strong>原始工程基准态：</strong>桌子在左侧，茶杯在桌上。<code>P01</code> 在 0→4s 走到桌边伸手端杯，<code>Shot2</code> 聚焦茶杯；<code>P02</code> 沿右侧走廊直行。',
+    checks: [
+      ['目标：原剧本基准态', 'BASE', 'neutral'],
+      ['P01 接触茶杯 @ 4.0s', '✓ 距离 0.02m', 'pass'],
+      ['P02 非目标轨迹', '✓ 基准路径', 'neutral'],
+      ['Shot2 镜头对焦', '✓ 目标居中', 'pass']
+    ]
+  },
+  bad: {
+    desc: '<strong>❌ 弱 Agent 典型翻车：</strong>只把 <code>table.x += 1.2</code>，忘了茶杯没绑父级、<code>P01</code> 仍走向旧坐标抓空气、镜头还对着空地，甚至顺手把 <code>P02</code> 路径撞偏！',
+    checks: [
+      ['FAIL_TO_PASS · 桌子右移 1.2m', '✓ 表面通过', 'pass'],
+      ['FAIL_TO_PASS · 因果连锁 (杯+手+镜头)', '✗ 抓空气 / 脱焦', 'fail'],
+      ['PASS_TO_PASS · P02 零漂移回归', '✗ 误伤偏移 0.42m', 'fail'],
+      ['CAUSAL_PHYSICS · 支撑/零悬空', '✗ 茶杯悬空穿帮', 'fail']
+    ]
+  },
+  good: {
+    desc: '<strong>✅ 强 Agent 外科级 Patch：</strong>读懂 4D 依赖图！挪桌的同时自动联动 <strong>Cup → P01 寻路与伸手终点 → Shot2 对焦点</strong>，且非目标角色 <code>P02</code> 逐帧 0.00m 零漂移。',
+    checks: [
+      ['FAIL_TO_PASS · 桌子右移 1.2m', '✓ 精确 1.20m', 'pass'],
+      ['FAIL_TO_PASS · 因果连锁 (杯+手+镜头)', '✓ 全链同步修对', 'pass'],
+      ['PASS_TO_PASS · P02 零漂移回归', '✓ 0.00m 零误伤', 'pass'],
+      ['CAUSAL_PHYSICS · 支撑/平滑/无穿模', '✓ 全部通过', 'pass']
+    ]
+  }
+};
+
+function renderHeroMeta() {
+  const info = HERO_INFO[heroMode];
+  document.getElementById('hud-desc').innerHTML = info.desc;
+  document.getElementById('hud-checks').innerHTML = info.checks.map(([k, v, cls]) =>
+    `<div class="chk ${cls}"><span>${k}</span><span>${v}</span></div>`
+  ).join('');
+}
+
+function updateHeroFrame(p) {
+  // p in [0, 1] -> 0..8s
+  const sec = (p * 8).toFixed(1);
+  document.getElementById('t-fill').style.width = `${(p * 100).toFixed(1)}%`;
+  document.getElementById('t-label').textContent = `${sec}s / 8s`;
+
+  const elTable = document.getElementById('el-table');
+  const elCup = document.getElementById('el-cup');
+  const elP1 = document.getElementById('el-p1');
+  const elP2 = document.getElementById('el-p2');
+  const pathP1 = document.getElementById('path-p1');
+  const pathP2 = document.getElementById('path-p2');
+  const camCone = document.getElementById('cam-cone');
+  const ghost = document.getElementById('ghost-table');
+  const badge = document.getElementById('svg-badge');
+  const badgeBg = document.getElementById('svg-badge-bg');
+  const badgeTxt = document.getElementById('svg-badge-txt');
+
+  // Walk phase 0..0.55 (0..4.4s), hold/grasp 0.55..1
+  const wp = Math.min(1, p / 0.55);
+  const ease = wp < 0.5 ? 2*wp*wp : 1 - Math.pow(-2*wp+2, 2)/2;
+
+  let tx = 315, cupX = 344, p1EndX = 340, p1EndY = 132, p2X = 465, conePts = '165,232 300,72 405,120';
+  if (heroMode === 'orig') {
+    ghost.setAttribute('opacity', '0');
+    tx = 195; cupX = 224; p1EndX = 220; p1EndY = 132; p2X = 465;
+    conePts = '165,232 180,72 285,120';
+    pathP1.setAttribute('d', 'M 95 210 Q 155 188 220 132');
+    pathP1.setAttribute('stroke', '#34d399');
+    pathP2.setAttribute('d', 'M 465 220 L 465 55');
+    pathP2.setAttribute('stroke', '#a78bfa');
+  } else if (heroMode === 'bad') {
+    ghost.setAttribute('opacity', '0.45');
+    tx = 315; cupX = 224; p1EndX = 220; p1EndY = 132; p2X = 432;
+    conePts = '165,232 180,72 285,120';
+    pathP1.setAttribute('d', 'M 95 210 Q 155 188 220 132');
+    pathP1.setAttribute('stroke', '#fb7185');
+    pathP2.setAttribute('d', 'M 465 220 Q 432 140 432 55');
+    pathP2.setAttribute('stroke', '#fb7185');
+  } else {
+    ghost.setAttribute('opacity', '0.45');
+    tx = 315; cupX = 344; p1EndX = 340; p1EndY = 132; p2X = 465;
+    conePts = '165,232 300,72 405,120';
+    pathP1.setAttribute('d', 'M 95 210 Q 210 190 340 132');
+    pathP1.setAttribute('stroke', '#34d399');
+    pathP2.setAttribute('d', 'M 465 220 L 465 55');
+    pathP2.setAttribute('stroke', '#a78bfa');
+  }
+
+  // Table & Cup transforms
+  elTable.setAttribute('transform', `translate(${tx - 315}, 0)`);
+  // If grasped after 4.4s (p > 0.55) in orig/good, cup lifts slightly with P01
+  const cupLift = (p > 0.55 && heroMode !== 'bad') ? Math.sin(Math.min(1, (p - 0.55) / 0.2) * Math.PI * 0.5) * 14 : 0;
+  elCup.setAttribute('transform', `translate(${cupX - 344}, ${cupLift})`);
+
+  // P01 quadratic bezier
+  const cx = heroMode === 'good' ? 210 : 155, cy = heroMode === 'good' ? 190 : 188;
+  const x1 = (1-ease)*(1-ease)*95 + 2*(1-ease)*ease*cx + ease*ease*p1EndX;
+  const y1 = (1-ease)*(1-ease)*210 + 2*(1-ease)*ease*cy + ease*ease*p1EndY;
+  elP1.setAttribute('transform', `translate(${x1 - 95}, ${y1 - 210})`);
+
+  // P02 linear/drifted
+  const y2 = 220 - p * 165;
+  const x2 = heroMode === 'bad' ? 465 - Math.sin(p * Math.PI * 0.7) * 33 : 465;
+  elP2.setAttribute('transform', `translate(${x2 - 465}, ${y2 - 220})`);
+
+  // Cam cone
+  camCone.setAttribute('points', conePts);
+  camCone.setAttribute('fill', heroMode === 'bad' ? '#fb7185' : '#60a5fa');
+  camCone.setAttribute('stroke', heroMode === 'bad' ? '#fb7185' : '#60a5fa');
+
+  // Callout badge around grasp moment
+  if (p > 0.52 && heroMode === 'bad') {
+    badge.setAttribute('opacity', '1');
+    badgeBg.setAttribute('fill', '#be123c');
+    badgeTxt.textContent = '⚠ 4.4s 伸手抓空！茶杯悬空';
+  } else if (p > 0.52 && heroMode === 'good') {
+    badge.setAttribute('opacity', '1');
+    badgeBg.setAttribute('fill', '#0f766e');
+    badgeTxt.textContent = '✓ 因果连锁同步 · P02 0.00m';
+  } else {
+    badge.setAttribute('opacity', '0');
+  }
+}
+
+function tick(now) {
+  const dt = Math.min(0.05, (now - lastTs) / 1000);
+  lastTs = now;
+  if (heroPlaying) {
+    heroT = (heroT + dt / 6.5) % 1;
+    updateHeroFrame(heroT);
+  }
+  requestAnimationFrame(tick);
+}
+
+document.querySelectorAll('#hero-modes .mode-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('#hero-modes .mode-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    heroMode = btn.dataset.mode;
+    heroT = 0.05;
+    renderHeroMeta();
+    updateHeroFrame(heroT);
+  });
+});
+document.getElementById('play-toggle').addEventListener('click', e => {
+  heroPlaying = !heroPlaying;
+  e.target.textContent = heroPlaying ? '⏸ 暂停' : '▶ 播放';
+});
+renderHeroMeta();
+updateHeroFrame(0);
+requestAnimationFrame(tick);
+
+// ============ 3. 2026.11 LANDSCAPE MAP & TABLE ============
+const PAPERS = [
+  {
+    id: 'ours', name: '4D-Previs-Patch (Ours)', date: '提案', side: 'pre',
+    x: 410, y: 84, color: '#c25732', isOurs: true,
+    target: '基模 Coding Agent',
+    one: '已有 4D Previs 工程的导演局部返工（8类任务 + 零漂移回归 + 因果连锁）',
+    d4: '✓', edit: '✓', reg: '✓', causal: '✓',
+    detail: '唯一同时占据「Pre-Render × 4D 多镜头动态 × 非破坏性局部 Patch × 物理因果传播」四重交集。纯 CPU 确定性评测，抽样挂冻结渲染器背书。',
+    url: ''
+  },
+  {
+    id: 'proxygen', name: 'ProxyGenBench', date: '2611.34457 · 11/25', side: 'post',
+    x: 195, y: 205, color: '#be123c',
+    target: '视频生成渲染器',
+    one: '312 题（Pr0/Pr1/Pr2 三档代理），测 Preserve / Complete / Bind 32 项清单',
+    d4: '✓', edit: '×', reg: '×', causal: '△',
+    detail: '2026.11.25 刚发！测 5 个视频模型，证明代理越细反而让全部模型 Complete 分下滑，且结构准 ≠ 属性绑定对。与 WorldDraft、PROWBench 一起把 Post-Render 彻底填满。',
+    url: 'https://arxiv.org/abs/2611.34457'
+  },
+  {
+    id: 'worlddraft', name: 'WorldDraft', date: '2611.16217 · 11/12', side: 'post',
+    x: 135, y: 235, color: '#64748b',
+    target: '视频生成渲染器',
+    one: '48 个 4D 世界 × 3 档草图粒度 × 3 档冲突外观 = 432 严格配对',
+    d4: '✓', edit: '×', reg: '×', causal: '×',
+    detail: '定量实证 9/10 开源模型更细草图反而伤外观绑定，冲突源颜色泄漏高达 64%。纯测后端渲染器。',
+    url: 'https://arxiv.org/abs/2611.16217'
+  },
+  {
+    id: 'prow', name: 'PROWBench', date: '2610.02205 · 10/01', side: 'post',
+    x: 84, y: 198, color: '#64748b',
+    target: '视频生成渲染器',
+    one: '170 回合 600 条程序代理视频，测实体 IoU、时间线 LRA 与交互 ISR',
+    d4: '✓', edit: '×', reg: '×', causal: '△',
+    detail: 'AlayaLab 推出，奠定程序引擎真值评测视频渲染器的标杆，但代理预先录死，不测前端改稿。',
+    url: 'https://arxiv.org/abs/2610.02205'
+  },
+  {
+    id: 'vibeprevis', name: 'VibePrevisBench', date: '2611.15789 · 11/11', side: 'pre',
+    x: 198, y: 66, color: '#2563eb',
+    target: '基模 Coding Agent',
+    one: '242 题 Blender 4D 灰盒从零搭建（剧本/图/视频），规则+屏幕双检',
+    d4: '✓', edit: '×', reg: '×', causal: '×',
+    detail: '最直接的前传竞品（Kling+天大）：只考从空白画布 0→1 生成，不考对已有 4D 工程做局部返工与回归零误伤；论文也坦言 Agent 看完预览根本改不对错。',
+    url: 'https://arxiv.org/abs/2611.15789'
+  },
+  {
+    id: 'cinerecon', name: 'CineRecon', date: '2610.16577 · 10/12', side: 'pre',
+    x: 112, y: 62, color: '#2563eb',
+    target: '基模 Coding Agent',
+    one: '50 条参考视频 → Proxy/Simplified/Detailed 三档 4D 场景逆向重建',
+    d4: '✓', edit: '×', reg: '×', causal: '×',
+    detail: '考“照着已有视频逆向抄回 Blender”，证明强迫 Agent 捏精细网格反而伤相机与动态准确率。',
+    url: 'https://arxiv.org/abs/2610.16577'
+  },
+  {
+    id: 'physcode', name: 'PhysCodeGym', date: '2610.17288 · 10/13', side: 'pre',
+    x: 146, y: 102, color: '#2563eb',
+    target: '基模 Coding Agent',
+    one: '156 题物理视频逆向 4D 仿真代码重建（含反事实物理检验）',
+    d4: '✓', edit: '×', reg: '×', causal: '△',
+    detail: '纯逆向物理仿真重建（刚体/流体/风力），没有导演级多镜头局部返工与非目标保护。',
+    url: 'https://arxiv.org/abs/2610.17288'
+  },
+  {
+    id: 'bvb', name: 'BVB / 4DCodeBench', date: '2609/2610', side: 'pre',
+    x: 78, y: 118, color: '#2563eb',
+    target: '基模 Coding Agent',
+    one: '288 题真实视频逆向重建为 Blender / Taichi 动画代码',
+    d4: '✓', edit: '×', reg: '×', causal: '×',
+    detail: '均属于 Video-to-Code 逆图形学，不涉及已有 4D 工程的迭代编辑。',
+    url: 'https://arxiv.org/abs/2609.15478'
+  },
+  {
+    id: 'code2video', name: 'Code2Video-Compass', date: '2610.28416 · 10/20', side: 'pre',
+    x: 230, y: 120, color: '#2563eb',
+    target: '基模 Coding Agent',
+    one: '2,104 题 Three.js / Canvas 代码直接生成视频（T2V/I2V/V2V）',
+    d4: '✓', edit: '×', reg: '×', causal: '×',
+    detail: '海量 0→1 一次性代码出片评测，不考已有复杂 4D 工程的局部修改与零误伤。',
+    url: 'https://arxiv.org/abs/2610.28416'
+  },
+  {
+    id: 'code4scene', name: 'Code4Scene', date: '2609.36777 · 09/28', side: 'pre',
+    x: 376, y: 200, color: '#6d28d9',
+    target: '基模 Coding Agent',
+    one: '170 题 UE 静态 3D 场景构建与编辑（最佳 Repair F1 仅 0.562）',
+    d4: '×', edit: '✓', reg: '✓', causal: '×',
+    detail: '静态 3D 编辑的强力先导证据：即使静态单帧，34.2% 的成功修改仍误伤无关物体！但它完全没有时间轴、人物动画、多镜头和因果链。',
+    url: 'https://arxiv.org/abs/2609.36777'
+  },
+  {
+    id: '3dcodeedit', name: '3DCodeEdit', date: '2610.38231 · 10/28', side: 'pre',
+    x: 454, y: 232, color: '#6d28d9',
+    target: '基模 Coding Agent',
+    one: '2,592 题 Blender 静态单体代码修改（平均通过率仅 37%）',
+    d4: '×', edit: '✓', reg: '△', causal: '×',
+    detail: '只改单个静态 3D 物体（如拉高椅背），无多主体交互、无动画时间轴、无镜头剪辑。',
+    url: 'https://arxiv.org/abs/2610.38231'
+  },
+  {
+    id: 'physloop', name: 'PhysLoop-Repair', date: '2611.16748 · 11/12', side: 'pre',
+    x: 342, y: 245, color: '#6d28d9',
+    target: 'Agent + 仿真 + 渲染器',
+    one: '50 题物理穿帮视频片段替换修复（UE 仿真 + Seedance 2.5）',
+    d4: '✓', edit: '△', reg: '×', causal: '△',
+    detail: '修的是成品视频里的纯物理错误（丢掉工程重仿一段拼接），不维护可复用的 4D 代码工程，也靠人工投票。',
+    url: 'https://arxiv.org/abs/2611.16748'
+  }
+];
+
+let selectedPaper = 'ours';
+function renderQuad() {
+  const g = document.getElementById('quad-nodes');
+  g.innerHTML = PAPERS.map(p => {
+    const isSel = p.id === selectedPaper;
+    const r = p.isOurs ? 11 : (p.id === 'proxygen' || p.id === 'vibeprevis' || p.id === 'code4scene' ? 7.5 : 6);
+    const halo = p.isOurs ? `<circle cx="${p.x}" cy="${p.y}" r="18" fill="${p.color}" class="ours-halo"/>` : '';
+    const ring = isSel ? `<circle cx="${p.x}" cy="${p.y}" r="${r + 4.5}" fill="none" stroke="${p.color}" stroke-width="2" stroke-dasharray="3 2"/>` : '';
+    const labelY = p.isOurs ? p.y + 26 : p.y - 11;
+    return `
+      <g class="quad-node" data-pid="${p.id}">
+        ${halo}${ring}
+        <circle cx="${p.x}" cy="${p.y}" r="${r}" fill="${p.color}" stroke="#fff" stroke-width="2"/>
+        <text x="${p.x}" y="${labelY}" text-anchor="middle" font-size="${p.isOurs ? 12 : 10.2}" font-weight="${p.isOurs ? 800 : 700}" fill="${p.isOurs ? '#c25732' : '#1e293b'}">${p.name}</text>
+      </g>
+    `;
+  }).join('');
+
+  g.querySelectorAll('.quad-node').forEach(n => {
+    n.addEventListener('click', () => {
+      selectedPaper = n.dataset.pid;
+      renderQuad();
+    });
+  });
+
+  const p = PAPERS.find(x => x.id === selectedPaper);
+  document.getElementById('quad-info').innerHTML = `
+    <div>
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px">
+        <span class="badge ${p.isOurs ? 'b-accent' : (p.side === 'post' ? 'b-rose' : 'b-blue')}">${p.side === 'post' ? 'Post-Render · 测视频模型' : 'Pre-Render · 测前端/Agent'}</span>
+        <span style="font-size:12px;color:var(--muted);font-weight:600">${p.date}</span>
+      </div>
+      <h3 style="margin:4px 0 8px;font-size:19px">${p.name}</h3>
+      <p style="margin:0 0 10px;font-size:13.8px;color:var(--ink)"><strong>定位：</strong>${p.one}</p>
+      <p style="margin:0;font-size:13.2px;color:var(--ink-2);line-height:1.6">${p.detail}</p>
+    </div>
+    <div style="display:flex;justify-content:space-between;align-items:center;padding-top:10px;border-top:1px solid var(--line);font-size:12.5px">
+      <span>评测对象：<strong>${p.target}</strong></span>
+      ${p.url ? `<a href="${p.url}" target="_blank" rel="noopener">查看 arXiv ↗</a>` : `<span class="badge b-accent">★ 目标无人区</span>`}
+    </div>
+  `;
+}
+
+function renderCompTable(filter) {
+  const rows = PAPERS.filter(p => filter === 'all' || p.side === filter);
+  const badgeFor = v => v === '✓'
+    ? '<span class="badge b-teal">✓</span>'
+    : (v === '△' ? '<span class="badge b-amber">△</span>' : '<span style="color:#cbd5e1;font-weight:700">×</span>');
+  document.getElementById('comp-tbody').innerHTML = rows.map(p => `
+    <tr class="${p.isOurs ? 'ours-row' : ''}">
+      <td><strong>${p.url ? `<a href="${p.url}" target="_blank" rel="noopener">${p.name}</a>` : p.name}</strong><br><small style="color:var(--muted)">${p.date}</small></td>
+      <td><span class="badge ${p.side === 'post' ? 'b-rose' : 'b-blue'}">${p.target}</span></td>
+      <td>${p.one}</td>
+      <td class="c">${badgeFor(p.d4)}</td>
+      <td class="c">${badgeFor(p.edit)}</td>
+      <td class="c">${badgeFor(p.reg)}</td>
+      <td class="c">${badgeFor(p.causal)}</td>
+    </tr>
+  `).join('');
+}
+
+document.querySelectorAll('#comp-filters .f-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('#comp-filters .f-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    renderCompTable(btn.dataset.f);
+  });
+});
+renderQuad();
+renderCompTable('all');
+
+// ============ 4. 8 TASK TYPES EXPLORER ============
+const TASKS = [
+  {
+    code: 'T1', tier: 'Tier 1 · 单轴外科', name: '局部时段节奏修改', mini: '只改中间 1.5s，前后零漂移',
+    quote: '「第 3.0–4.5s 主角从慢走改快跑并提前挥手；0–3s 入场与 4.5s 后落点 1 毫米都不许动。」',
+    trap: '弱 Agent 常把整条 F-Curve 拉伸变形，或在 3.0s / 4.5s 接缝帧出现瞬移速度尖峰。',
+    checks: ['FAIL_TO_PASS: [3.0,4.5s] 速度与挥手达标', 'PASS_TO_PASS: 其余时段 3D 坐标误差 <2cm', 'PHYSICS: 接缝帧加速度连续'],
+    svg: `
+      <svg viewBox="0 0 420 180" width="100%">
+        <text x="16" y="24" font-size="11" fill="#94a3b8" font-weight="700">TIMELINE PATCH · 只动橙色窗，锁定灰区</text>
+        <rect x="20" y="48" width="120" height="36" rx="7" fill="#1e293b" stroke="#475569"/>
+        <text x="80" y="70" text-anchor="middle" font-size="11" fill="#cbd5e1">0–3s 🔒 锁定不变</text>
+        <rect x="148" y="44" width="124" height="44" rx="7" fill="#c25732" fill-opacity="0.25" stroke="#f97316" stroke-width="2"/>
+        <text x="210" y="64" text-anchor="middle" font-size="11.5" fill="#fed7aa" font-weight="800">3.0–4.5s 改快跑</text>
+        <text x="210" y="79" text-anchor="middle" font-size="9.5" fill="#fdba74">平滑加速 · 提前挥手</text>
+        <rect x="280" y="48" width="120" height="36" rx="7" fill="#1e293b" stroke="#475569"/>
+        <text x="340" y="70" text-anchor="middle" font-size="11" fill="#cbd5e1">4.5–8s 🔒 锁定不变</text>
+        <path d="M 24 142 L 144 142 C 165 142, 178 104, 210 104 C 242 104, 255 142, 276 142 L 396 142" fill="none" stroke="#34d399" stroke-width="2.6" class="dash-anim"/>
+        <text x="210" y="166" text-anchor="middle" font-size="10.5" fill="#6ee7b7">✓ 速度曲线平滑衔接（无 1 帧硬跳）</text>
+      </svg>`
+  },
+  {
+    code: 'T2', tier: 'Tier 1 · 单轴外科', name: '单角色解耦修改', mini: '3 人同屏只改 1 人，自动避障',
+    quote: '「咖啡馆 3 人同时在动，只让 P02 起身去吧台拿杯；P01、P03 和相机完全不能受影响，且不能穿模。」',
+    trap: 'Code4Scene 在静态 3D 里已有 34.2% 误伤率，到了 4D 动态避障场景，误伤和穿模更严重。',
+    checks: ['FAIL_TO_PASS: P02 抵达吧台并取杯', 'PASS_TO_PASS: P01/P03/Cam 0 漂移', 'PHYSICS: P02 绕桌避人零穿透'],
+    svg: `
+      <svg viewBox="0 0 420 180" width="100%">
+        <text x="16" y="24" font-size="11" fill="#94a3b8" font-weight="700">ENTITY ISOLATION · 改 P02，零误伤 P01/P03</text>
+        <rect x="175" y="72" width="70" height="38" rx="6" fill="#292524" stroke="#78716c"/>
+        <text x="210" y="95" text-anchor="middle" font-size="10" fill="#d6d3d1">Obstacle</text>
+        <circle cx="80" cy="68" r="14" fill="#334155" stroke="#94a3b8" stroke-width="1.5"/>
+        <text x="80" y="72" text-anchor="middle" font-size="10" fill="#e2e8f0">P01🔒</text>
+        <circle cx="80" cy="136" r="14" fill="#334155" stroke="#94a3b8" stroke-width="1.5"/>
+        <text x="80" y="140" text-anchor="middle" font-size="10" fill="#e2e8f0">P03🔒</text>
+        <path d="M 140 144 Q 210 154 275 112 T 346 58" fill="none" stroke="#34d399" stroke-width="2.5" class="dash-anim"/>
+        <circle cx="140" cy="144" r="13" fill="#0f766e" stroke="#fff" stroke-width="2"/>
+        <text x="140" y="148" text-anchor="middle" font-size="10" fill="#fff" font-weight="700">P02</text>
+        <rect x="325" y="36" width="66" height="30" rx="6" fill="#1d4ed8" fill-opacity="0.3" stroke="#60a5fa"/>
+        <text x="358" y="55" text-anchor="middle" font-size="10" fill="#bfdbfe">吧台目标</text>
+      </svg>`
+  },
+  {
+    code: 'T3', tier: 'Tier 2 · 镜头剪辑', name: '锁表演多镜头重剪', mini: '世界 0 改动，单镜拆 3 镜',
+    quote: '「世界里所有人动作 1 毫米别动！把 12s 一镜到底改成：过肩中景 → 低角度手部特写 → 拉远全景，绝不跳轴。」',
+    trap: 'VibePrevisBench 实测低角度仰拍失败率高达 66%；改机位还容易把相机插进墙里或被柱子挡住。',
+    checks: ['PASS_TO_PASS: 全部角色/道具 0.00m 漂移', 'FAIL_TO_PASS: 3 个切点与俯仰角达标', 'PHYSICS: 遵守 180° 轴线且无遮挡'],
+    svg: `
+      <svg viewBox="0 0 420 180" width="100%">
+        <text x="16" y="24" font-size="11" fill="#94a3b8" font-weight="700">CAMERA RE-BLOCKING · 180° 轴线内拆 3 机位</text>
+        <line x1="70" y1="84" x2="350" y2="84" stroke="#f59e0b" stroke-width="1.4" stroke-dasharray="5 4"/>
+        <text x="352" y="80" text-anchor="end" font-size="9.5" fill="#fbbf24">180° 轴线（禁止跨线跳轴）</text>
+        <circle cx="155" cy="84" r="13" fill="#475569" stroke="#cbd5e1"/><text x="155" y="88" text-anchor="middle" font-size="10" fill="#fff">A🔒</text>
+        <circle cx="265" cy="84" r="13" fill="#475569" stroke="#cbd5e1"/><text x="265" y="88" text-anchor="middle" font-size="10" fill="#fff">B🔒</text>
+        <polygon points="100,145 148,88 190,104" fill="#60a5fa" fill-opacity="0.22"/><rect x="86" y="138" width="28" height="16" rx="4" fill="#2563eb"/><text x="100" y="167" text-anchor="middle" font-size="9.5" fill="#93c5fd">Shot1 过肩</text>
+        <polygon points="210,142 192,90 232,90" fill="#34d399" fill-opacity="0.22"/><rect x="196" y="138" width="28" height="16" rx="4" fill="#0f766e"/><text x="210" y="167" text-anchor="middle" font-size="9.5" fill="#6ee7b7">Shot2 仰拍</text>
+        <polygon points="324,148 255,78 295,112" fill="#a78bfa" fill-opacity="0.22"/><rect x="310" y="138" width="28" height="16" rx="4" fill="#6d28d9"/><text x="324" y="167" text-anchor="middle" font-size="9.5" fill="#ddd6fe">Shot3 全景</text>
+      </svg>`
+  },
+  {
+    code: 'T4', tier: 'Tier 2 · 镜头剪辑', name: '跨镜头连戏修复', mini: 'Shot1 改手势，Shot2/3 同步连戏',
+    quote: '「Shot 1 结尾（f120）主角从右手举包改成左手拎包并转身看门——请保证 Shot 2 和 Shot 3 切镜瞬间不穿帮！」',
+    trap: '全网 0 基准测过跨镜头连戏修改：Agent 只改了 Shot 1，结果切到 Shot 2 包又瞬间瞬移回右手。',
+    checks: ['FAIL_TO_PASS: f120 左手持包+朝向达标', 'FAIL_TO_PASS: f121→end 跨镜状态连续', 'PASS_TO_PASS: 切点与背景资产不变'],
+    svg: `
+      <svg viewBox="0 0 420 180" width="100%">
+        <text x="16" y="24" font-size="11" fill="#94a3b8" font-weight="700">CROSS-CUT CONTINUITY · 跨切镜状态一致</text>
+        <rect x="24" y="48" width="112" height="92" rx="9" fill="#1e293b" stroke="#60a5fa" stroke-width="1.6"/>
+        <text x="80" y="67" text-anchor="middle" font-size="10.5" fill="#93c5fd" font-weight="700">Shot 1 (f0–120)</text>
+        <text x="80" y="98" text-anchor="middle" font-size="12" fill="#fff" font-weight="700">左手拎包</text>
+        <text x="80" y="118" text-anchor="middle" font-size="10" fill="#6ee7b7">面向门 (+45°)</text>
+        <path d="M 140 94 H 158" stroke="#f59e0b" stroke-width="2" class="dash-anim"/>
+        <rect x="162" y="48" width="112" height="92" rx="9" fill="#1e293b" stroke="#34d399" stroke-width="1.6"/>
+        <text x="218" y="67" text-anchor="middle" font-size="10.5" fill="#6ee7b7" font-weight="700">Shot 2 (f121–240)</text>
+        <text x="218" y="98" text-anchor="middle" font-size="12" fill="#fff" font-weight="700">同步左手 ✓</text>
+        <text x="218" y="118" text-anchor="middle" font-size="10" fill="#6ee7b7">反打连戏不穿帮</text>
+        <path d="M 278 94 H 296" stroke="#f59e0b" stroke-width="2" class="dash-anim"/>
+        <rect x="300" y="48" width="96" height="92" rx="9" fill="#1e293b" stroke="#34d399" stroke-width="1.6"/>
+        <text x="348" y="67" text-anchor="middle" font-size="10.5" fill="#6ee7b7" font-weight="700">Shot 3</text>
+        <text x="348" y="98" text-anchor="middle" font-size="12" fill="#fff" font-weight="700">持续连戏 ✓</text>
+      </svg>`
+  },
+  {
+    code: 'T5', tier: 'Tier 3 · 王牌因果', name: '空间改动因果连锁', mini: '挪桌子自动联动杯、手与镜头',
+    quote: '「把桌子往右挪 1.2m（故意不提醒后面）——Agent 必须自己发现 4s 的杯子、伸手坐标与特写镜头都要连锁修对！」',
+    trap: '最具区分度的王牌题：直接撕开“只会改字面参数”和“真正懂 4D 场景因果依赖”的鸿沟。',
+    checks: ['FAIL_TO_PASS: 桌子新位 + 茶杯支撑跟随', 'FAIL_TO_PASS: P01 4s 手部到达新杯 <15cm', 'PASS_TO_PASS: 无关角色零漂移'],
+    svg: `
+      <svg viewBox="0 0 420 180" width="100%">
+        <text x="16" y="24" font-size="11" fill="#94a3b8" font-weight="700">CAUSAL PROPAGATION · 4D 依赖图自动联动</text>
+        <rect x="20" y="68" width="76" height="44" rx="8" fill="#c25732"/><text x="58" y="94" text-anchor="middle" font-size="11" fill="#fff" font-weight="800">Table +1.2m</text>
+        <path d="M 96 90 H 124" stroke="#fbbf24" stroke-width="2.2" class="dash-anim"/>
+        <rect x="126" y="68" width="68" height="44" rx="8" fill="#0f766e"/><text x="160" y="94" text-anchor="middle" font-size="11" fill="#fff" font-weight="700">Cup 跟随</text>
+        <path d="M 194 90 H 222" stroke="#fbbf24" stroke-width="2.2" class="dash-anim"/>
+        <rect x="224" y="68" width="76" height="44" rx="8" fill="#2563eb"/><text x="262" y="88" text-anchor="middle" font-size="10.5" fill="#fff" font-weight="700">P01 寻路</text><text x="262" y="102" text-anchor="middle" font-size="9.5" fill="#bfdbfe">&amp; 伸手抓取</text>
+        <path d="M 300 90 H 324" stroke="#fbbf24" stroke-width="2.2" class="dash-anim"/>
+        <rect x="326" y="68" width="74" height="44" rx="8" fill="#6d28d9"/><text x="363" y="94" text-anchor="middle" font-size="10.5" fill="#fff" font-weight="700">Shot2 对焦</text>
+        <text x="210" y="150" text-anchor="middle" font-size="10.5" fill="#94a3b8">只改第 1 环却漏掉后面任意 1 环 → 直接判 FAIL</text>
+      </svg>`
+  },
+  {
+    code: 'T6', tier: 'Tier 3 · 王牌因果', name: '物理干预重算与避让', mini: '改撞击/质量 → 刚体+角色响应',
+    quote: '「第 2s 货车急刹改为撞翻路障（或滚球质量 ×3）——后续箱子飞出轨迹必须重算物理，旁边行人需同步后退避让。」',
+    trap: '弱 Agent 只改货车位置，箱子原地不动被车穿过，或者行人面不改色穿过飞来的箱子。',
+    checks: ['FAIL_TO_PASS: 撞击发生且箱子落地合法', 'FAIL_TO_PASS: 行人触发避让位移', 'PHYSICS: 0–2s 撞前轨迹严格一致'],
+    svg: `
+      <svg viewBox="0 0 420 180" width="100%">
+        <text x="16" y="24" font-size="11" fill="#94a3b8" font-weight="700">PHYSICS INTERVENTION · 物理重算 + 行人因果反应</text>
+        <rect x="28" y="88" width="78" height="38" rx="6" fill="#2563eb" stroke="#93c5fd" stroke-width="1.5"/>
+        <text x="67" y="111" text-anchor="middle" font-size="11" fill="#fff" font-weight="700">Truck</text>
+        <path d="M 106 107 H 168" stroke="#f97316" stroke-width="2.5" class="dash-anim"/>
+        <polygon points="175,92 190,107 175,122 165,107" fill="#f59e0b"/>
+        <path d="M 192 104 Q 245 48 294 114" fill="none" stroke="#fb7185" stroke-width="2.2" class="dash-anim"/>
+        <rect x="284" y="106" width="24" height="20" rx="4" fill="#d97706" class="float-anim"/>
+        <text x="296" y="142" text-anchor="middle" font-size="9.5" fill="#fde68a">被撞飞箱子</text>
+        <path d="M 332 108 H 374" stroke="#34d399" stroke-width="2.2" class="dash-anim"/>
+        <circle cx="378" cy="108" r="12" fill="#0f766e" stroke="#fff" stroke-width="1.5"/>
+        <text x="378" y="112" text-anchor="middle" font-size="9" fill="#fff">避让</text>
+      </svg>`
+  },
+  {
+    code: 'T7', tier: 'Tier 4 · 制片复合', name: '红线批注多模态改稿', mini: '看懂导演画在截图上的红圈箭头',
+    quote: '「输入 = 原 4D 代码 + 导演在第 96 帧截图上画的红圈/红箭头批注（圈出路人打叉、画箭头移站位或换构图）。」',
+    trap: '把视觉空间理解直接耦合进 4D 代码 Patch：VibePrevisBench 证明带视觉输入的模型差距翻倍！',
+    checks: ['FAIL_TO_PASS: 准确理解红圈目标与箭头终点', 'PASS_TO_PASS: 画面其余元素构图不变', 'SCREEN: 渲染帧与批注完全吻合'],
+    svg: `
+      <svg viewBox="0 0 420 180" width="100%">
+        <text x="16" y="24" font-size="11" fill="#94a3b8" font-weight="700">MULTIMODAL RED-LINE · 读懂导演截图批注</text>
+        <rect x="28" y="42" width="210" height="118" rx="8" fill="#1e293b" stroke="#475569"/>
+        <text x="40" y="60" font-size="9.5" fill="#94a3b8">Frame #096 (原预演截图)</text>
+        <circle cx="88" cy="112" r="14" fill="#64748b"/><text x="88" y="116" text-anchor="middle" font-size="9.5" fill="#fff">主角</text>
+        <path d="M 106 110 Q 145 86 184 96" fill="none" stroke="#ef4444" stroke-width="2.6" class="dash-anim"/>
+        <circle cx="192" cy="98" r="15" fill="none" stroke="#ef4444" stroke-width="2" stroke-dasharray="4 2"/>
+        <text x="192" y="102" text-anchor="middle" font-size="9" fill="#fca5a5" font-weight="800">移这!</text>
+        <path d="M 248 100 H 282" stroke="#60a5fa" stroke-width="2.2" class="dash-anim"/>
+        <rect x="288" y="56" width="108" height="86" rx="8" fill="#0f172a" stroke="#34d399" stroke-width="1.5"/>
+        <text x="342" y="80" text-anchor="middle" font-size="10.5" fill="#6ee7b7" font-weight="700">3D 代码 Patch</text>
+        <text x="342" y="104" text-anchor="middle" font-size="9.5" fill="#cbd5e1">p01.pos = (2.4, 0.8)</text>
+        <text x="342" y="122" text-anchor="middle" font-size="9.5" fill="#94a3b8">反投影精准落位</text>
+      </svg>`
+  },
+  {
+    code: 'T8', tier: 'Tier 4 · 制片复合', name: '多轮连续返工链', mini: '3–5 轮叠加改稿 + 局部撤销',
+    quote: '「Round 1 改布局 → Round 2 插新交互 → Round 3 重剪镜头 → Round 4 撤销 Round 2 的道具但保留 R1 与 R3！」',
+    trap: '真正的 4D SWE-bench 压力测试：第 3–4 轮代码结构腐烂、旧需求默默回退（Regression）。',
+    checks: ['每轮 PASS_TO_PASS 累积校验', '撤销轮精准恢复且不伤其它轮', '4 轮全过才算 Full-Chain Pass'],
+    svg: `
+      <svg viewBox="0 0 420 180" width="100%">
+        <text x="16" y="24" font-size="11" fill="#94a3b8" font-weight="700">MULTI-TURN REVISION · 4 轮叠加防回退</text>
+        <rect x="20" y="64" width="80" height="50" rx="8" fill="#1e293b" stroke="#60a5fa"/><text x="60" y="85" text-anchor="middle" font-size="10.5" fill="#93c5fd" font-weight="700">R1 改布局</text><text x="60" y="102" text-anchor="middle" font-size="9.5" fill="#6ee7b7">✓ Keep</text>
+        <path d="M 102 89 H 118" stroke="#94a3b8" stroke-width="2"/>
+        <rect x="120" y="64" width="80" height="50" rx="8" fill="#1e293b" stroke="#f59e0b"/><text x="160" y="85" text-anchor="middle" font-size="10.5" fill="#fde68a" font-weight="700">R2 加道具</text><text x="160" y="102" text-anchor="middle" font-size="9.5" fill="#fca5a5">R4 撤销</text>
+        <path d="M 202 89 H 218" stroke="#94a3b8" stroke-width="2"/>
+        <rect x="220" y="64" width="80" height="50" rx="8" fill="#1e293b" stroke="#a78bfa"/><text x="260" y="85" text-anchor="middle" font-size="10.5" fill="#ddd6fe" font-weight="700">R3 换机位</text><text x="260" y="102" text-anchor="middle" font-size="9.5" fill="#6ee7b7">✓ Keep</text>
+        <path d="M 302 89 H 318" stroke="#94a3b8" stroke-width="2"/>
+        <rect x="320" y="64" width="82" height="50" rx="8" fill="#0f766e" stroke="#34d399"/><text x="361" y="85" text-anchor="middle" font-size="10.5" fill="#fff" font-weight="800">R4 撤 R2</text><text x="361" y="102" text-anchor="middle" font-size="9.5" fill="#d1fae5">R1+R3 不崩</text>
+        <path d="M 361 118 Q 260 156 160 118" fill="none" stroke="#fb7185" stroke-width="1.8" class="dash-anim"/>
+      </svg>`
+  }
+];
+
+let activeTask = 4; // Default to T5 (crown jewel)
+function renderTasks() {
+  document.getElementById('task-btns').innerHTML = TASKS.map((t, i) => `
+    <button type="button" class="t-btn ${i === activeTask ? 'active' : ''}" data-idx="${i}">
+      <span class="t-code"><span>${t.code}</span><span>${t.tier.split(' · ')[0]}</span></span>
+      <span class="t-name">${t.name}</span>
+      <span class="t-mini">${t.mini}</span>
+    </button>
+  `).join('');
+
+  document.querySelectorAll('#task-btns .t-btn').forEach(b => {
+    b.addEventListener('click', () => {
+      activeTask = Number(b.dataset.idx);
+      renderTasks();
+    });
+  });
+
+  const t = TASKS[activeTask];
+  document.getElementById('task-stage').innerHTML = `
+    <div class="task-visual">${t.svg}</div>
+    <div class="task-meta">
+      <span class="badge b-accent">${t.code} · ${t.tier}</span>
+      <h3>${t.name}</h3>
+      <div class="quote-box">${t.quote}</div>
+      <p style="margin:0;font-size:13.2px;color:var(--ink-2)"><strong>专杀痛点：</strong>${t.trap}</p>
+      <div class="check-pills">
+        ${t.checks.map(c => `<span class="badge b-teal">${c}</span>`).join('')}
+      </div>
+    </div>
+  `;
+}
+renderTasks();
+</script>
+</body>
+</html>
