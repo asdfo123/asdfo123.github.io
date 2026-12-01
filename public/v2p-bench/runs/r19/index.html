@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#4e83aa"><title>Valley Run — Alpine Kart Time Trial</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ctext y='51' font-size='52'%3E🏁%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<canvas id="game" aria-label="Valley Run 3D kart racing game"></canvas>
+<div id="hud">
+  <div id="performance">VALLEY RUN</div>
+  <div id="portrait"><canvas id="portraitCanvas" width="90" height="100"></canvas></div>
+  <div id="clock">00:00.000</div>
+  <div id="lap"><span id="lapCount">1 / 1</span><svg width="31" height="32" viewBox="0 0 32 32"><path d="M5 30V3" stroke="white" stroke-width="3"/><path d="M7 3 Q17 -2 29 4V22 Q17 16 7 21Z" fill="white"/><path d="M7 3h6v6H7zm12 0h6v6h-6zm-6 6h6v6h-6zm12 0h4v6h-4zM7 15h6v6H7zm12 0h6v5h-6z" fill="#15191d"/></svg></div>
+  <svg id="direction" viewBox="0 0 80 80"><defs><linearGradient id="arrowFill" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#ff3a00"/><stop offset=".55" stop-color="#ffbf00"/><stop offset="1" stop-color="#fffc68"/></linearGradient></defs><path d="M40 6 73 65 40 45 7 65Z" fill="url(#arrowFill)" stroke="#393745" stroke-width="2"/></svg>
+  <div id="item" hidden><span id="itemIcon">⚡</span><small id="itemKey">E</small></div>
+  <canvas id="minimap" width="310" height="285"></canvas>
+  <div id="gauge"><canvas id="speedometer" width="230" height="230"></canvas><div id="position">1</div><div id="speed"><span id="speedNumber">0</span><small>km/h</small></div></div>
+  <div id="countdown"></div>
+  <div id="toast" role="status"></div>
+  <div id="intro"><span>ALPINE TIME TRIAL</span><strong>VALLEY RUN</strong><p>One lap. Make it yours.</p></div>
+  <div id="controls"><span><b>W A S D</b> / <b>↑ ← ↓ →</b> Drive</span><span><b>SPACE</b> Nitro</span><span><b>SHIFT</b> Drift</span><span><b>E</b> Item</span><span><b>R</b> Restart</span><span><b>ESC</b> Pause</span><span><b>H</b> Help</span></div>
+  <div id="helpHint">H · controls</div>
+  <div id="boostWash"></div>
+</div>
+<div id="overlay" hidden>
+  <div class="panel"><div class="eyebrow" id="resultEyebrow">VALLEY RUN</div><h1 id="resultTitle">Paused</h1><div id="resultTime"></div><p id="resultDetail"></p><div id="resultStats"></div><button id="primaryButton">Resume race</button><button id="secondaryButton">Restart · R</button><p class="panelHelp">WASD / Arrows · drive &nbsp; Space · nitro &nbsp; Shift · drift<br>E · use item &nbsp; Backspace · recover &nbsp; C · camera &nbsp; M · sound</p></div>
+</div>
+<div id="touchControls"><button data-key="ArrowLeft">◀</button><button data-key="ArrowRight">▶</button><button data-key="Space">⚡</button><button data-key="ArrowDown">▼</button><button data-key="ArrowUp">▲</button></div>
+<script type="module" src="./game.js"></script>
+</body>
+</html>

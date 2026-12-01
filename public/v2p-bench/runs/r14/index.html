@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#315e89">
+  <title>Alder Ridge</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="./style.css">
+  <script type="module" src="./game.mjs"></script>
+</head>
+<body>
+  <main aria-label="Alder Ridge kart time trial">
+    <div id="viewport"></div>
+    <div id="hud">
+      <div id="portrait" class="racing only" aria-label="Driver">
+        <svg viewBox="0 0 54 64" aria-hidden="true">
+          <path fill="#492c68" d="M14 31C6 19 4 4 11 3c6-1 11 9 12 19C22 10 28 0 33 3c7 4 3 18-2 25 10 4 15 13 13 21-3 11-19 15-31 8C3 51 5 37 14 31Z"/>
+          <path fill="#db9cce" d="M17 32C10 19 10 8 13 8c4 0 7 11 8 19l6-1C27 15 30 8 33 9c3 1 1 11-4 20 9 2 13 9 12 17-2 9-12 14-23 10S8 39 17 32Z"/>
+          <path fill="#fff1db" d="M17 46q11-9 24 0-3 13-16 12z"/>
+          <ellipse cx="33" cy="38" rx="6" ry="7" fill="#fff9ef"/><ellipse cx="35" cy="39" rx="3" ry="5" fill="#211c38"/>
+          <path fill="#b97487" d="m38 44 7 1-5 4Z"/><path fill="#47bdb0" d="M12 52q11 8 24 2l1 4q-13 8-25-1z"/>
+        </svg>
+      </div>
+      <div id="performance" aria-hidden="true"></div>
+      <div id="race-info" class="racing only">
+        <div id="time" aria-label="Race time">00:00.000</div>
+        <div id="lap"><span id="lap-count">1 / 1</span>
+          <svg viewBox="0 0 30 27" width="26" height="24" aria-hidden="true">
+            <path d="M4 25V4C11 0 19 7 27 3V18C18 22 12 15 4 19" fill="#fcfff5" stroke="#15232e" stroke-width="2"/>
+            <path d="M5 4v5l5-1V3zM10 8v5l6 1V9zM16 4v5l5 1V5zM21 10v5l5-1V9zM5 14v5l5-1v-5zM16 14v5l5 1v-5z" fill="#15232e"/>
+          </svg>
+        </div>
+      </div>
+      <svg id="direction" class="racing only" viewBox="0 0 108 89" aria-label="Course direction">
+        <defs><linearGradient id="amber" x2="0" y2="1" gradientUnits="objectBoundingBox"><stop stop-color="#f63e05"/><stop offset=".52" stop-color="#ffaf06"/><stop offset="1" stop-color="#fff4a3"/></linearGradient></defs>
+        <path d="M54 8 103 80 54 52 5 80Z" fill="url(#amber)" stroke="#141f28" stroke-width="2.5" stroke-linejoin="round"/>
+        <path d="m54 9 49 71-49-28Z" fill="#5c200b" opacity=".17"/>
+        <path d="m7 77 47-68" fill="none" stroke="#fff8c1" stroke-opacity=".45"/>
+      </svg>
+      <svg id="minimap" viewBox="0 0 277 224" role="img" aria-label="Course map">
+        <path id="map-shadow"/><path id="map-road"/><path id="map-start"/>
+        <circle id="map-player" r="4.6"/>
+      </svg>
+      <svg id="gauge" class="racing only" viewBox="0 0 240 215" aria-label="Speed, boost and position">
+        <g id="speed-back"></g><g id="speed-bar"></g>
+        <path id="nitro-back"/><path id="nitro-bar"/>
+        <text id="position" x="153" y="123" text-anchor="middle">1</text>
+      </svg>
+      <div id="callout" role="status"></div>
+      <div id="notice" role="status"></div>
+      <div id="music" aria-hidden="true"><span>♫</span><div>“Ridge Wind”<small>Original synth score</small></div></div>
+      <div id="controls"><b>WASD / Arrows</b> Drive <b>Space</b> Drift <b>Shift</b> Boost <b>R</b> Recover</div>
+      <section id="results" hidden aria-labelledby="result-heading">
+        <h1 id="result-heading">Lap complete</h1>
+        <p id="result-time"></p>
+        <p id="best-time"></p>
+        <button id="retry" type="button">Race again <kbd>Enter</kbd></button>
+      </section>
+    </div>
+    <noscript>Alder Ridge requires JavaScript to run.</noscript>
+  </main>
+</body>
+</html>

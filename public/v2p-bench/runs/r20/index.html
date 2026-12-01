@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+  <meta name="theme-color" content="#101a20">
+  <link rel="icon" href="data:,">
+  <title>Ridge Run — Autumn Rally</title>
+  <style>
+    :root { color-scheme: dark; --ink:#fff; --gold:#ffc629; --glass:rgba(7,13,18,.56); }
+    * { box-sizing:border-box; }
+    html,body { width:100%; height:100%; margin:0; overflow:hidden; background:#151d23; font-family:Arial,Helvetica,sans-serif; }
+    #game { position:fixed; inset:0; display:block; width:100%; height:100%; outline:0; }
+    #hud { position:fixed; inset:0; pointer-events:none; color:var(--ink); text-shadow:0 2px 5px #000,0 1px 1px #000; }
+    #debug { position:absolute; left:50%; top:0; transform:translateX(-50%); width:min(420px,42vw); height:12px; padding:1px 7px; border-radius:0 0 4px 4px; overflow:hidden; background:rgba(86,99,190,.56); color:#d7dbff; font:8px/10px monospace; white-space:nowrap; text-shadow:none; }
+    #timer { position:absolute; right:3.25%; top:2.1%; font:900 clamp(20px,2.15vw,33px)/1 monospace; letter-spacing:.02em; font-variant-numeric:tabular-nums; }
+    #raceinfo { position:absolute; top:7%; right:3.5%; display:flex; gap:12px; align-items:center; font:bold clamp(12px,1.1vw,16px)/1 Arial,sans-serif; }
+    .flag { width:17px; height:15px; display:inline-block; vertical-align:middle; background:conic-gradient(#fff 25%,#111 0 50%,#fff 0 75%,#111 0); background-size:8px 8px; clip-path:polygon(0 0,100% 12%,100% 83%,0 72%); }
+    #direction { position:absolute; top:3.4%; left:50%; transform:translateX(-50%); width:48px; height:42px; filter:drop-shadow(0 3px 3px #0009); }
+    #direction svg { width:100%; height:100%; overflow:visible; }
+    #direction path { fill:#ffd12b; stroke:#eb5e12; stroke-width:2; stroke-linejoin:round; }
+    #minimap { position:absolute; left:1.35%; bottom:2.5%; width:clamp(120px,13.3vw,196px); height:clamp(105px,14.3vw,160px); opacity:.95; }
+    #map { width:100%; height:100%; }
+    #gauge { position:absolute; right:2.15%; bottom:1.65%; width:clamp(116px,13.2vw,182px); height:clamp(116px,13.2vw,182px); }
+    #dial { display:block; width:100%; height:100%; }
+    #music { position:absolute; bottom:3.4%; left:50%; transform:translateX(-50%); display:flex; align-items:center; gap:8px; min-width:125px; color:#f6f0d9; font-size:11px; line-height:1.25; }
+    #musicIcon { color:#ff971c; font-size:25px; text-shadow:0 0 10px #ff8c00; }
+    #music small { display:block; color:#d0cbbd; font-size:10px; }
+    #startCall { position:absolute; left:50%; top:20%; transform:translateX(-50%); color:#ffcb24; font-size:clamp(15px,1.5vw,22px); font-weight:bold; opacity:0; transition:opacity .16s; }
+    #toast { position:absolute; left:50%; top:15%; transform:translateX(-50%); padding:7px 15px; border:1px solid #ffffff38; border-radius:20px; background:#101820a8; opacity:0; transition:opacity .2s; font-size:14px; }
+    #controls { position:absolute; left:50%; bottom:2%; transform:translateX(-50%); padding:5px 10px; color:#ffffffbe; border-radius:14px; background:#080f1591; font-size:10px; letter-spacing:.04em; white-space:nowrap; }
+    #finish { position:absolute; display:none; inset:0; align-items:center; justify-content:center; pointer-events:auto; background:#06101881; }
+    #finish.show { display:flex; }
+    .card { min-width:min(360px,88vw); padding:27px 35px; text-align:center; border:1px solid #ffffff55; border-radius:9px; background:linear-gradient(145deg,#25343aeb,#11191ceb); box-shadow:0 18px 70px #0009; }
+    .card h1 { margin:0 0 8px; color:#ffd34c; font-size:34px; text-transform:uppercase; letter-spacing:.12em; }
+    .card p { margin:5px 0 20px; color:#e1e4df; }
+    button { pointer-events:auto; border:0; border-radius:4px; padding:11px 19px; background:#e5a521; color:#151719; font-weight:900; letter-spacing:.08em; cursor:pointer; }
+    button:hover { background:#ffd04b; }
+    #shade { position:fixed; inset:0; pointer-events:none; background:radial-gradient(ellipse at center,transparent 52%,rgba(5,10,14,.2) 100%); }
+    @media(max-width:700px) { #music { bottom:13%; } #controls { bottom:1%; font-size:9px; } #raceinfo { top:6%; } #direction { top:7%; } #startCall { top:23%; } }
+  </style>
+</head>
+<body>
+  <canvas id="game" aria-label="Ridge Run 3D rally game"></canvas>
+  <div id="hud">
+    <div id="debug">FPS 60/60 — 3D Rally · Ping 0 ms</div>
+    <div id="timer">00:00.000</div>
+    <div id="raceinfo"><span id="position">1</span><span id="lap">1</span><span class="flag" aria-label="finish flag"></span></div>
+    <div id="direction"><svg viewBox="0 0 48 42"><path d="M24 1 47 27 25 19 2 29Z"/></svg></div>
+    <div id="startCall">Auf die Plätze!</div>
+    <div id="toast"></div>
+    <div id="minimap"><canvas id="map" width="240" height="190"></canvas></div>
+    <div id="gauge"><canvas id="dial" width="220" height="220"></canvas></div>
+    <div id="music"><span id="musicIcon">♫</span><span>“Valley”<small>von DJ Helium</small></span></div>
+    <div id="controls">W / ↑ ACCELERATE　 S / ↓ BRAKE　 A D / ← → STEER　 SHIFT BOOST　 SPACE HANDBRAKE　 R RESET</div>
+    <div id="finish"><div class="card"><h1 id="finishTitle">Finish!</h1><p id="finishText">Lap complete</p><button id="replay">RIDE AGAIN　 ↻</button></div></div>
+  </div>
+  <div id="shade"></div>
+  <script type="module" src="./game.js"></script>
+</body>
+</html>

@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no" />
+  <title>Alpine Valley Rally</title>
+  <style>
+    :root { color-scheme: dark; font-family: Arial, Helvetica, sans-serif; }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; width: 100%; height: 100%; overflow: hidden; background: #08100d; }
+    body { user-select: none; }
+    #game { position: fixed; inset: 0; }
+    canvas.webgl { display: block; width: 100%; height: 100%; }
+    #hud { position: fixed; inset: 0; pointer-events: none; color: white; text-shadow: 0 2px 4px #001; }
+    #debug { position: absolute; left: 12px; top: 7px; font-size: 10px; color: rgba(225,238,255,.68); letter-spacing: .04em; }
+    #direction { position: absolute; top: 17px; left: 50%; transform: translateX(-50%); width: 54px; height: 55px; filter: drop-shadow(0 3px 4px rgba(0,0,0,.7)); }
+    #direction:before, #direction:after { content: ""; position: absolute; left: 50%; transform: translateX(-50%); clip-path: polygon(50% 0,100% 86%,50% 68%,0 86%); }
+    #direction:before { top: 0; width: 51px; height: 52px; background: #321f10; }
+    #direction:after { top: 3px; width: 45px; height: 46px; background: linear-gradient(180deg,#ffe73b 0%,#ff8d17 63%,#ed3b1d 100%); }
+    #timer { position: absolute; top: 12px; right: 61px; font-size: clamp(15px,2vw,25px); font-weight: 800; letter-spacing: .06em; }
+    #position { position: absolute; top: 42px; right: 59px; font-size: 14px; font-weight: 800; letter-spacing: .08em; }
+    #mini-wrap { position: absolute; left: 15px; bottom: 15px; width: min(190px, 25vw); aspect-ratio: 1.28; opacity: .92; }
+    #minimap { width: 100%; height: 100%; }
+    #mini-label { position: absolute; left: 4px; top: 0; font-size: 9px; letter-spacing: .12em; color: rgba(255,255,255,.72); }
+    #boost-wrap { position: absolute; right: 19px; bottom: 17px; width: min(130px, 18vw); aspect-ratio: 1; }
+    #boost-gauge { width: 100%; height: 100%; border-radius: 50%; background: conic-gradient(from 225deg, #ffd51c 0deg, #ff7417 90deg, #e93415 180deg, rgba(10,15,16,.35) 180deg 270deg, transparent 270deg); -webkit-mask: radial-gradient(circle at center, transparent 0 56%, #000 57% 74%, transparent 75%); mask: radial-gradient(circle at center, transparent 0 56%, #000 57% 74%, transparent 75%); filter: drop-shadow(0 2px 4px #000); }
+    #boost-gauge:after { content: ""; position: absolute; inset: 11%; border-radius: 50%; border: 1px solid rgba(255,255,255,.22); }
+    #boost-value { position: absolute; inset: 0; display: grid; place-items: center; font-weight: 900; font-size: clamp(23px,3.8vw,42px); }
+    #boost-value small { display: block; position: absolute; bottom: 21%; font-size: 9px; letter-spacing: .16em; color: #ffd92a; }
+    #boost-hint { position: absolute; right: 4px; bottom: -13px; font-size: 9px; color: rgba(255,255,255,.65); }
+    #music { position: absolute; bottom: 15px; left: 50%; transform: translateX(-50%); text-align: center; color: rgba(255,255,255,.82); font-size: 11px; line-height: 1.25; }
+    #music .note { color: #ff9d19; font-size: 22px; vertical-align: -3px; margin-right: 7px; }
+    #music strong { color: white; font-weight: 500; }
+    #message { position: absolute; left: 50%; top: 28%; transform: translate(-50%,-50%); text-align: center; font-size: clamp(22px,4vw,48px); font-weight: 900; color: #ffc928; letter-spacing: .02em; opacity: 0; transition: opacity .12s ease; }
+    #message.show { opacity: 1; }
+    #message .sub { display: block; margin-top: 8px; font-size: 12px; color: white; letter-spacing: .18em; }
+    #start-screen, #finish-screen { position: absolute; inset: 0; display: grid; place-items: center; background: radial-gradient(ellipse at center, rgba(9,27,27,.18), rgba(3,7,8,.68)); opacity: 0; visibility: hidden; transition: opacity .25s ease; }
+    #start-screen.visible, #finish-screen.visible { opacity: 1; visibility: visible; pointer-events: auto; }
+    .card { width: min(520px, 88vw); padding: 30px 34px 27px; border: 1px solid rgba(255,221,111,.4); background: linear-gradient(150deg, rgba(24,38,43,.92), rgba(7,17,20,.9)); box-shadow: 0 15px 70px rgba(0,0,0,.45), inset 0 0 25px rgba(255,180,40,.05); text-align: center; }
+    .card h1 { margin: 0; font-size: clamp(27px,5vw,58px); letter-spacing: .06em; color: #ffc928; text-transform: uppercase; }
+    .card p { margin: 12px 0 18px; color: rgba(255,255,255,.76); font-size: 13px; line-height: 1.55; }
+    .card .controls { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 8px; margin: 17px auto 23px; max-width: 380px; font-size: 11px; color: rgba(255,255,255,.8); }
+    .key { padding: 8px; background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.12); }
+    button { border: 0; padding: 13px 28px; color: #211609; background: linear-gradient(180deg,#ffe056,#ff991e); font-weight: 900; letter-spacing: .12em; cursor: pointer; text-transform: uppercase; box-shadow: 0 4px 0 #a24613; }
+    button:active { transform: translateY(2px); box-shadow: 0 2px 0 #a24613; }
+    #finish-time { color: #ffe067; font-size: 25px; font-weight: 800; }
+    @media (max-width: 650px) { #mini-wrap { width: 135px; left: 8px; bottom: 8px; } #boost-wrap { width: 92px; right: 10px; bottom: 12px; } #music { bottom: 5px; } #timer { right: 45px; } #position { right: 43px; } }
+  </style>
+</head>
+<body>
+  <main id="game"></main>
+  <section id="hud" aria-live="polite">
+    <div id="debug">ALPINE VALLEY // RALLY CIRCUIT</div>
+    <div id="direction" aria-label="direction"></div>
+    <div id="timer">00:00.000</div>
+    <div id="position">1 | 1 <span style="opacity:.7">◆</span></div>
+    <div id="mini-wrap"><div id="mini-label">COURSE</div><canvas id="minimap" width="240" height="190"></canvas></div>
+    <div id="boost-wrap"><div id="boost-gauge"></div><div id="boost-value">100<small>BOOST</small></div><div id="boost-hint">SPACE / SHIFT</div></div>
+    <div id="music"><span class="note">♫</span><strong>“Valley”</strong><br><span>von DJ Helium</span></div>
+    <div id="message"></div>
+    <div id="start-screen" class="visible"><div class="card"><h1>Alpine Valley</h1><p>One run. One mountain. Hold the line through the forest and beat the clock at the dam.</p><div class="controls"><div class="key">W / ↑ &nbsp; ACCELERATE</div><div class="key">A D / ← → &nbsp; STEER</div><div class="key">SPACE / SHIFT &nbsp; BOOST</div><div class="key">R &nbsp; RESET / RESTART</div></div><button id="start-btn">Start Rally</button></div></div>
+    <div id="finish-screen"><div class="card"><h1>Finish!</h1><p>You made it through Alpine Valley.</p><div id="finish-time">00:00.000</div><p id="finish-stats"></p><button id="restart-btn">Run Again</button></div></div>
+  </section>
+  <script type="module" src="./game.js"></script>
+</body>
+</html>
