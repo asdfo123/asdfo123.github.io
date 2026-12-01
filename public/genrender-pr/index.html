@@ -1,0 +1,755 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>GenRender Survey · 全平台 PR 宣发台 & arXiv 交付中心</title>
+  <link rel="icon" type="image/png" href="https://genrender-hub.github.io/assets/favicon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #f7f4ec;
+      --card: #ffffff;
+      --ink: #172320;
+      --ink-soft: #43534e;
+      --muted: #6e7d78;
+      --line: #e2dcd0;
+      --teal: #1e5246;
+      --teal-soft: #e8f2ee;
+      --gold: #ad803b;
+      --gold-soft: #f7eedc;
+      --plum: #785c84;
+      --coral: #a75246;
+      --dark: #0e1614;
+      --mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.65;
+    }
+    a { color: var(--teal); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    /* Top Dark Hero Command Bar */
+    .hero {
+      background: radial-gradient(ellipse at 78% 12%, rgba(45, 120, 104, 0.28), transparent 58%), var(--dark);
+      color: #f4f2eb;
+      padding: 34px 24px 28px;
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+    }
+    .wrap { max-width: 1180px; margin: 0 auto; }
+    .kicker {
+      font-family: var(--mono);
+      font-size: 11px;
+      letter-spacing: 1.3px;
+      text-transform: uppercase;
+      color: #82d9be;
+      margin-bottom: 8px;
+    }
+    .hero h1 {
+      font-family: 'Instrument Serif', Georgia, serif;
+      font-weight: 400;
+      font-size: clamp(28px, 4vw, 44px);
+      line-height: 1.12;
+      margin: 0 0 8px;
+      letter-spacing: -0.01em;
+    }
+    .hero h1 em { color: #82d9be; font-style: italic; }
+    .hero-sub { color: rgba(244, 242, 235, 0.76); font-size: 14px; margin: 0 0 20px; max-width: 820px; }
+
+    .deliver-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+    }
+    .dl-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 9px 15px;
+      border-radius: 9px;
+      font-size: 13px;
+      font-weight: 600;
+      border: 1px solid rgba(255,255,255,0.18);
+      background: rgba(255,255,255,0.07);
+      color: #fff;
+      cursor: pointer;
+      transition: all 0.16s;
+      text-decoration: none !important;
+    }
+    .dl-btn:hover { background: rgba(255,255,255,0.15); transform: translateY(-1px); }
+    .dl-btn.primary { background: var(--teal); border-color: #2f7a68; }
+    .dl-btn.primary:hover { background: #266959; }
+    .dl-btn small { font-family: var(--mono); font-size: 10.5px; opacity: 0.8; font-weight: 400; }
+
+    /* Sticky Tab Navigation */
+    .tabs-wrap {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: rgba(247, 244, 236, 0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--line);
+      padding: 0 24px;
+    }
+    .tabs {
+      max-width: 1180px;
+      margin: 0 auto;
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      padding: 10px 0;
+    }
+    .tab-btn {
+      border: 1px solid var(--line);
+      background: var(--card);
+      color: var(--ink-soft);
+      padding: 8px 16px;
+      border-radius: 999px;
+      font-size: 13.5px;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.16s;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .tab-btn:hover { border-color: var(--teal); color: var(--teal); }
+    .tab-btn.active { background: var(--teal); border-color: var(--teal); color: #fff; }
+    .tab-pill { font-family: var(--mono); font-size: 10px; opacity: 0.78; }
+
+    main { max-width: 1180px; margin: 0 auto; padding: 26px 24px 80px; }
+    .pane { display: none; }
+    .pane.active { display: block; animation: fadeIn 0.24s ease; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+
+    .section-note {
+      background: var(--teal-soft);
+      border: 1px solid #c9dfd6;
+      border-left: 4px solid var(--teal);
+      border-radius: 10px;
+      padding: 12px 16px;
+      font-size: 13px;
+      color: #1f443b;
+      margin-bottom: 20px;
+    }
+    .section-note b { color: var(--ink); }
+
+    .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+    @media (max-width: 880px) { .grid-2 { grid-template-columns: 1fr; } }
+
+    .post-card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      overflow: hidden;
+      margin-bottom: 18px;
+      box-shadow: 0 6px 20px rgba(23, 35, 32, 0.04);
+    }
+    .post-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding: 13px 18px;
+      background: #fbf9f4;
+      border-bottom: 1px solid var(--line);
+    }
+    .post-title { font-size: 14.5px; font-weight: 700; color: var(--ink); display: flex; align-items: center; gap: 8px; }
+    .tag {
+      font-family: var(--mono);
+      font-size: 10px;
+      font-weight: 700;
+      padding: 2.5px 8px;
+      border-radius: 99px;
+      background: var(--teal-soft);
+      color: var(--teal);
+      text-transform: uppercase;
+    }
+    .tag.gold { background: var(--gold-soft); color: #7a561d; }
+    .tag.plum { background: #f1ebf5; color: var(--plum); }
+    .tag.coral { background: #f8eae7; color: var(--coral); }
+
+    .post-actions { display: flex; align-items: center; gap: 10px; }
+    .char-cnt { font-family: var(--mono); font-size: 11px; color: var(--muted); }
+    .copy-btn {
+      background: var(--teal);
+      color: #fff;
+      border: none;
+      border-radius: 7px;
+      padding: 6px 13px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .copy-btn:hover { background: #266959; }
+    .copy-btn.secondary { background: #fff; color: var(--teal); border: 1px solid var(--teal); }
+    .copy-btn.secondary:hover { background: var(--teal-soft); }
+
+    .post-body {
+      padding: 18px 20px;
+      white-space: pre-wrap;
+      font-size: 14px;
+      line-height: 1.72;
+      color: var(--ink);
+      margin: 0;
+      font-family: inherit;
+    }
+    .media-hint {
+      padding: 10px 20px 12px;
+      border-top: 1px dashed var(--line);
+      background: #fdfcf9;
+      font-size: 12px;
+      color: var(--muted);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .media-hint code {
+      font-family: var(--mono);
+      font-size: 11px;
+      background: #efebe0;
+      padding: 1.5px 6px;
+      border-radius: 4px;
+      color: var(--ink);
+    }
+
+    /* WeChat Rich Article Preview */
+    .wechat-shell {
+      max-width: 740px;
+      margin: 0 auto;
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 32px 34px 40px;
+      box-shadow: 0 10px 30px rgba(23, 35, 32, 0.06);
+    }
+    .wechat-shell h1 { font-size: 24px; line-height: 1.38; margin: 0 0 16px; color: #111; }
+    .wechat-shell h2 {
+      font-size: 18px;
+      margin: 28px 0 12px;
+      padding-left: 11px;
+      border-left: 4px solid var(--teal);
+      color: var(--teal);
+    }
+    .wechat-shell h3 { font-size: 15.5px; margin: 18px 0 8px; color: var(--ink); }
+    .wechat-shell p { font-size: 15px; line-height: 1.82; color: #2b3532; margin: 0 0 13px; }
+    .wechat-shell blockquote {
+      margin: 14px 0 18px;
+      padding: 12px 16px;
+      background: #f4f7f5;
+      border-left: 3.5px solid var(--teal);
+      color: #364742;
+      font-size: 14.2px;
+      border-radius: 0 8px 8px 0;
+    }
+    .wechat-shell ul, .wechat-shell ol { padding-left: 22px; margin: 0 0 14px; font-size: 14.8px; color: #2b3532; }
+    .wechat-shell li { margin-bottom: 6px; line-height: 1.74; }
+    .wechat-shell figure { margin: 18px 0 22px; text-align: center; }
+    .wechat-shell figure img {
+      max-width: 100%;
+      border-radius: 8px;
+      border: 1px solid #ebe6da;
+      cursor: zoom-in;
+    }
+    .wechat-shell figcaption { font-size: 12.5px; color: var(--muted); margin-top: 7px; line-height: 1.55; }
+    .wechat-shell table { width: 100%; border-collapse: collapse; font-size: 12.8px; margin: 14px 0 18px; }
+    .wechat-shell th, .wechat-shell td { border: 1px solid var(--line); padding: 7px 9px; text-align: left; }
+    .wechat-shell th { background: #f2f6f4; color: var(--teal); font-weight: 700; }
+
+    /* Media Kit Grid */
+    .media-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(310px, 1fr)); gap: 16px; }
+    .asset-card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+    .asset-thumb {
+      background: #fbfaf6;
+      height: 195px;
+      display: grid;
+      place-items: center;
+      padding: 10px;
+      border-bottom: 1px solid var(--line);
+      overflow: hidden;
+    }
+    .asset-thumb img, .asset-thumb video { max-width: 100%; max-height: 100%; object-fit: contain; border-radius: 5px; }
+    .asset-meta {
+      padding: 12px 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+    .asset-meta strong { display: block; font-size: 13px; color: var(--ink); }
+    .asset-meta small { font-family: var(--mono); font-size: 10.5px; color: var(--muted); }
+
+    .lightbox {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 99;
+      background: rgba(10, 16, 14, 0.88);
+      backdrop-filter: blur(6px);
+      place-items: center;
+      padding: 24px;
+      cursor: zoom-out;
+    }
+    .lightbox.open { display: grid; }
+    .lightbox img { max-width: 94vw; max-height: 90vh; border-radius: 8px; background: #fff; padding: 8px; }
+
+    .title-chips { display: flex; flex-direction: column; gap: 6px; padding: 14px 20px; border-bottom: 1px dashed var(--line); background: #fcfaf5; }
+    .title-chip-row { display: flex; justify-content: space-between; align-items: center; gap: 10px; font-size: 13.5px; }
+  </style>
+</head>
+<body>
+  <header class="hero">
+    <div class="wrap">
+      <div class="kicker">GenRender Survey · Launch &amp; PR Command Center · 82 Pages · 347 Works · 72 Systems · 42 Authors</div>
+      <h1>Video Models as <em>Generative Renderers</em> — 宣发台</h1>
+      <p class="hero-sub">一站式交付 arXiv 干净源码包、终稿 PDF、微信公众号图文（Markdown + 7 张高清图）、严格贴合 <b>@vclee8</b> 风格的 X 主帖与英文连推、微信朋友圈 3 版本、小红书 2 套笔记与全套高清视频/图片素材。</p>
+      <div class="deliver-bar">
+        <a class="dl-btn primary" href="GenRender-Survey-arxiv.zip" download>⬇ 下载 arXiv 上传包 <small>40.0 MiB · 已验证 82 页</small></a>
+        <a class="dl-btn" href="main.pdf" target="_blank">📄 查看终稿 PDF <small>82 页 · 0 警告</small></a>
+        <a class="dl-btn" href="GenRender_Survey_WeChat.md" download>📝 下载公众号 Markdown</a>
+        <a class="dl-btn" href="https://genrender-hub.github.io/" target="_blank">🌐 线上官网 Hub ↗</a>
+        <a class="dl-btn" href="https://github.com/GenRender-Hub/Awesome-Generative-Renderers" target="_blank">💻 Awesome Repo ↗</a>
+        <a class="dl-btn" href="GenRender_Social_PR_Kit.md" download>📦 下载全平台文案合集 .md</a>
+      </div>
+    </div>
+  </header>
+
+  <nav class="tabs-wrap">
+    <div class="tabs" role="tablist">
+      <button class="tab-btn active" data-tab="x">𝕏 X / Twitter <span class="tab-pill">@vclee8 风 + 英文连推</span></button>
+      <button class="tab-btn" data-tab="wechat">公众号长文 <span class="tab-pill">图文预览 + MD</span></button>
+      <button class="tab-btn" data-tab="moments">微信朋友圈 <span class="tab-pill">3 套风格</span></button>
+      <button class="tab-btn" data-tab="xhs">小红书笔记 <span class="tab-pill">2 套图文</span></button>
+      <button class="tab-btn" data-tab="media">素材库 <span class="tab-pill">7 图 + 视频</span></button>
+    </div>
+  </nav>
+
+  <main>
+    <!-- ==================== TAB 1: X / TWITTER ==================== -->
+    <section class="pane active" id="pane-x">
+      <div class="section-note">
+        <b>风格校准（基于 @vclee8 主页近期发帖 &amp; 置顶帖）：</b>延续您真实的中英混排口吻（“践行一下大粉理论”、以“一个很有意思的现象/问题”开篇、克制数据 bullet、轻量 emoji <code>⚡️ 🌐 💻 📄 🥺</code>、自然互动求 Star），零 GPT 腔；另配一套利落英文 5-tweet Thread 供国际社区传播。发布前把 <code>[arXiv 链接]</code> 替换为上传后的实际编号即可。
+      </div>
+
+      <article class="post-card">
+        <div class="post-head">
+          <div class="post-title"><span class="tag">@vclee8 原味推荐</span> 中文 / 中英混排主帖（单帖完整版）</div>
+          <div class="post-actions">
+            <span class="char-cnt" data-cnt-for="x-zh-main"></span>
+            <button class="copy-btn" data-copy="x-zh-main">一键复制</button>
+          </div>
+        </div>
+        <pre class="post-body" id="x-zh-main">践行一下大粉理论，宣传一下最近和 18 所高校 42 位合作者一起肝出来的 82 页全景综述 ⚡️Video Models as Generative Renderers
+
+一个很有意思的现象：2026 下半年，做视频生成、游戏 AI 和 World Model 的人好像突然达成了一个共识——与其让一个黑盒视频模型硬扛所有物理、记忆和规则，不如把「世界状态和规则」搬回上游的引擎 / 仿真器 / Coding Agent，让视频模型专注当一个 Generative Renderer（忠实保住外部给的结构，只靠视觉先验补全材质、光照和细节）。
+
+我们把 347 篇文献、72 个代表系统（54 个 Tier-3 渲染器 + 18 个 T1–2 参考系统）和 30 个 benchmark 彻底过了一遍，几个比较有意思的发现：
+- 爆发速度很夸张：54 个 Tier-3 结构条件渲染器里，有 36 个集中在 2026 年 8 月中旬之后冒出来，仅 10 月单月就有 18 篇
+- 3a vs 3b 不是看 FPS，是看因果：预固定整段代理（T3a）跑 60 FPS 还是 3a；实时接游戏引擎状态流（T3b）跑 1 FPS 也是 3b
+- 代理不是越精细越好：过细的白盒反而容易把灰模阴影和僵硬动作抄进成片（precision–completion trade-off）
+- 三方张力正在形成：左端是 Genie 4 / Cosmos 3 这类全隐式世界模型，中间是生成式渲染器，右端已经冒出 Claude Fable 5.2 / Code2Video 这种直接写 WebGL/代码、完全绕过视频扩散的路线——我们在 Ch. 9–10 给了 3 条可证伪的折回条件
+
+顺手把交互式官网（带 3D Proxy / Render 卷帘对比、交互演化图、347 篇文献检索）和 Awesome 仓库（带 103 篇作者官方主页/代码直达 + 一键 BibTeX）也做好了，欢迎大家交流讨论，顺便求个 Star 🥺
+
+🌐 https://genrender-hub.github.io/
+💻 https://github.com/GenRender-Hub/Awesome-Generative-Renderers
+📄 https://arxiv.org/abs/2612.xxxxx</pre>
+        <div class="media-hint">🎬 建议配媒：首推官网 15s 开场大片 <code>videos/hero_opening.mp4</code>（或双图 <code>images/fig01_teaser.png</code> + <code>images/fig02_metro.png</code>）</div>
+      </article>
+
+      <article class="post-card">
+        <div class="post-head">
+          <div class="post-title"><span class="tag gold">自评补刀</span> 发完主帖后追加在评论区（呼应置顶“基模思维”拉互动）</div>
+          <div class="post-actions">
+            <span class="char-cnt" data-cnt-for="x-zh-reply"></span>
+            <button class="copy-btn" data-copy="x-zh-reply">一键复制</button>
+          </div>
+        </div>
+        <pre class="post-body" id="x-zh-reply">顺着之前聊的「基模吞噬一切」补一句思考：
+
+其实生成式渲染器未必一定是独立小模型，像 Seedance 2.5、Kling 4.0、MiniMax-H3 已经开始把白盒/粘土参考收编成通用基模里的一个“可选模式”（我们统计的 54 个 Tier-3 系统里有 14 个直接走了 H3 的原生参考序列）。
+
+未来视频模型在世界栈里到底会定格成：
+1) 常驻逐帧渲染器
+2) 光栅化之上的轻量神经着色层（DLSS 5 路线）
+3) 离线资产 / 预演生成器
+4) 还是只当训练期先验、推理时扔掉（PhysOPSD / Fast-WAM）？
+
+这个问题估计 2027 年就会见分晓。</pre>
+        <div class="media-hint">🖼 建议配图：<code>images/fig17_open_problems.png</code></div>
+      </article>
+
+      <h3 style="margin:26px 0 12px;font-size:15px;color:var(--teal);">🌍 英文国际传播 Thread（5 条连推 · 零 AI 腔）</h3>
+
+      <article class="post-card">
+        <div class="post-head">
+          <div class="post-title"><span class="tag plum">Tweet 1 / 5</span> Hook &amp; Links</div>
+          <div class="post-actions"><span class="char-cnt" data-cnt-for="x-en-1"></span><button class="copy-btn" data-copy="x-en-1">Copy 1/5</button></div>
+        </div>
+        <pre class="post-body" id="x-en-1">Graphics spent 50 years separating scene construction from rendering. Early T2V collapsed both into one black box—and late 2026 is pulling them apart again.
+
+New 82-page survey with 41 co-authors across 18 institutions:
+Video Models as Generative Renderers
+
+347 works · 72 systems (54 Tier-3) · 30 benchmarks.
+
+🌐 Hub: https://genrender-hub.github.io/
+💻 Repo: https://github.com/GenRender-Hub/Awesome-Generative-Renderers
+📄 Paper: https://arxiv.org/abs/2612.xxxxx
+
+A quick thread on what is actually shifting 🧵👇</pre>
+        <div class="media-hint">🎬 配媒：<code>videos/hero_opening.mp4</code> 或 <code>images/fig01_teaser.png</code></div>
+      </article>
+
+      <div class="grid-2">
+        <article class="post-card">
+          <div class="post-head">
+            <div class="post-title"><span class="tag plum">Tweet 2 / 5</span> Late-2026 Surge &amp; Why Not Rasterize</div>
+            <div class="post-actions"><span class="char-cnt" data-cnt-for="x-en-2"></span><button class="copy-btn" data-copy="x-en-2">Copy 2/5</button></div>
+          </div>
+          <pre class="post-body" id="x-en-2">1/ The surge is real: 36 of the 54 Tier-3 structure-conditioned renderers in our corpus landed between mid-Aug and late Nov 2026 (18 in October alone).
+
+Why render coarse proxies instead of rasterizing? Rasterizers need finished assets (rigging, UVs, cloth, lighting). A generative renderer turns cheap clay/box proxies into photoreal footage—huge win for one-off shots and combinatorially diverse game interactions.</pre>
+          <div class="media-hint">🖼 配图：<code>images/fig02_metro.png</code></div>
+        </article>
+
+        <article class="post-card">
+          <div class="post-head">
+            <div class="post-title"><span class="tag plum">Tweet 3 / 5</span> The Specification Ladder</div>
+            <div class="post-actions"><span class="char-cnt" data-cnt-for="x-en-3"></span><button class="copy-btn" data-copy="x-en-3">Copy 3/5</button></div>
+          </div>
+          <pre class="post-body" id="x-en-3">2/ Rather than sorting papers by tensor type (depth/edge/pose), we organize external inputs along a Specification Ladder (T0 → T3b) by coverage, precision, timing, and state authority.
+
+Two sharp boundaries:
+• Controls extracted from recorded video stay at Tier 2 (no editable upstream world)
+• Tier 3a (pre-fixed clip) vs. Tier 3b (causal live stream) is about timing &amp; state authority, not FPS.</pre>
+          <div class="media-hint">🖼 配图：<code>images/fig04_ladder.png</code></div>
+        </article>
+
+        <article class="post-card">
+          <div class="post-head">
+            <div class="post-title"><span class="tag plum">Tweet 4 / 5</span> Inside the Renderer Stack</div>
+            <div class="post-actions"><span class="char-cnt" data-cnt-for="x-en-4"></span><button class="copy-btn" data-copy="x-en-4">Copy 4/5</button></div>
+          </div>
+          <pre class="post-body" id="x-en-4">3/ Inside the renderer stack (Chs. 4–8), four real bottlenecks stand out:
+• Selective reading: obey proxy motion without copying flat clay shading (finer proxies are not monotonically better)
+• Memory vs. state: entity/surface-keyed KV banks (MemoRenderer, M2R) must yield when upstream engines edit or delete objects
+• FPS ≠ latency: chunk duration + 3D VAE set the floor on input-to-photon latency
+• Adherence eval: 30 benchmarks across 3 pipeline stages + cross-tier leakage rate.</pre>
+          <div class="media-hint">🖼 配图：<code>images/fig15_latency.png</code></div>
+        </article>
+
+        <article class="post-card">
+          <div class="post-head">
+            <div class="post-title"><span class="tag plum">Tweet 5 / 5</span> Three-Way Tension &amp; CTA</div>
+            <div class="post-actions"><span class="char-cnt" data-cnt-for="x-en-5"></span><button class="copy-btn" data-copy="x-en-5">Copy 5/5</button></div>
+          </div>
+          <pre class="post-body" id="x-en-5">4/ We don't treat generative rendering as inevitable. Chs. 9–10 map the three-way tension:
+• Left: implicit generalist video WMs (Genie 4, Cosmos 3) + convergent generalists reading optional proxies (Seedance 2.5, Kling 4.0, H3)
+• Middle: externally specified generative renderers
+• Right: code-native procedural 3D / tool agents (Claude Fable 5.2, Code2Video, MeshAxiom) skipping video diffusion entirely
+
+We give 3 falsifiable fold-back conditions &amp; 6 open directions. PRs &amp; stars welcome!</pre>
+          <div class="media-hint">🖼 配图：<code>images/fig17_open_problems.png</code></div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 2: WECHAT ARTICLE ==================== -->
+    <section class="pane" id="pane-wechat">
+      <div class="section-note" style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;">
+        <span><b>微信公众号长文（图文并茂）：</b>可直接复制原始 Markdown 粘贴到 md.doocs.org / Markdown-Nice 一键排版，7 张高清图均已在下方渲染，点击可放大或右键另存。</span>
+        <div style="display:flex;gap:8px;">
+          <button class="copy-btn" id="copy-wechat-md">一键复制 Markdown 原文</button>
+          <a class="copy-btn secondary" href="GenRender_Survey_WeChat.md" download style="text-decoration:none;">下载 .md</a>
+        </div>
+      </div>
+
+      <article class="wechat-shell" id="wechat-rendered">
+        <h1>当视频模型成为“生成式渲染器”：82 页长文全景综述，梳理 347 篇文献与 72 个代表系统</h1>
+        <blockquote>计算机图形学用半个世纪建立了一条核心分工：<b>先建场景，再渲染成像素</b>。早期的文生视频模型曾把这两件事揉进同一个黑盒网络；而 2026 年的视频生成前沿，正在把这两件事重新拆开。</blockquote>
+        <p>近日，来自 <b>CUHK、HKUST(GZ)、SJTU、CASIA、FDU、NUS、USTC、CityUHK、PolyU、PKU、HKU、TJU、UCAS、THU、NJU、HKUST、SYSU、RUC</b> 等 18 所高校与研究机构的 42 位学者联合发布了 82 页全景综述：<i>Video Models as Generative Renderers: Foundations, Interfaces, Systems, and Beyond</i>。</p>
+        <ul>
+          <li><b>交互式官网（含 3D 代理/渲染对比 &amp; 347 篇文献检索库）</b>：<a href="https://genrender-hub.github.io/" target="_blank">https://genrender-hub.github.io/</a></li>
+          <li><b>Awesome 论文库（含 103 篇官方主页/代码直达 &amp; 一键 BibTeX）</b>：<a href="https://github.com/GenRender-Hub/Awesome-Generative-Renderers" target="_blank">https://github.com/GenRender-Hub/Awesome-Generative-Renderers</a></li>
+        </ul>
+        <figure><img src="images/fig01_teaser.png" alt="Figure 1" /><figcaption>图 1：从文本提示（T0）、参考图（T1）、多模态组合（T2），到由外部程序、游戏引擎和仿真器构建的结构代理（T3a / T3b），视频模型的角色正从“凭空编造内容”转向“忠实渲染外部规格”。</figcaption></figure>
+
+        <h2>一、核心论点：视频生成的重心正在“向上游迁移”</h2>
+        <p>早期文生视频把“编剧、导演、物理引擎、渲染器”全部塞进同一个神经网络，在三个地方反复碰壁：<b>物理交互脆弱</b>（FlipTest 上最强闭源模型配对准确率仅 18.3%，低于随机猜测的 25%）、<b>长时记忆漂移</b>（StrideWorld 显示 15 个开源交互世界模型中 14 个在静态场景下发生几何形变）、以及<b>改稿成本极高</b>。</p>
+        <p>2026 年下半年，一条截然不同的浪潮集中爆发——把“世界状态、规则、布局与时序”交给外部系统，让视频模型专门充当<b>生成式渲染器（Generative Renderer）</b>：忠实保住外部指定的内容，用视觉先验补全材质、光照、布料、毛发等未指定细节。</p>
+        <figure><img src="images/fig02_metro.png" alt="Figure 2" /><figcaption>图 2：2016–2026 四条研究脉络汇聚到 2026 年 8–11 月的 Tier-3 渲染器终端。全书 54 个 Tier-3 渲染器中有 36 个涌现于 8 月中旬之后，仅 10 月单月就有 18 篇。</figcaption></figure>
+        <p><b>既然场景已经在外部建好了，为什么不直接用传统光栅化渲染？</b>答案在于资产成本：传统渲染需要精模、UV 贴图、骨骼绑定、布料解算与手动布光；生成式渲染器只需极粗糙的白盒灰模（clay block-out）、胶囊体或 3D 包围盒，就能由视频先验直接补出电影级写实画面。</p>
+
+        <h2>二、核心框架：规格阶梯（The Specification Ladder）</h2>
+        <table>
+          <thead><tr><th>层级</th><th>外部输入规格</th><th>精度</th><th>时序形态</th><th>状态权威</th></tr></thead>
+          <tbody>
+            <tr><td><b>Tier 0</b></td><td>文本提示词 / LLM 改写脚本</td><td>描述式</td><td>随输入而定</td><td>生成器自由解释</td></tr>
+            <tr><td><b>Tier 1</b></td><td>主体参考图 + 文本</td><td>样例式</td><td>随输入而定</td><td>生成器自由解释</td></tr>
+            <tr><td><b>Tier 2</b></td><td>多图、参考视频、音频、定时文本、提取的姿态/深度</td><td>样例/对齐</td><td>随输入而定</td><td>生成器路由解释</td></tr>
+            <tr><td><b>Tier 3a</b></td><td>外部构造的结构代理（白盒、G-buffer、代码、仿真）</td><td>帧对齐</td><td><b>采样前预固定</b></td><td>外部片段规格</td></tr>
+            <tr><td><b>Tier 3b</b></td><td>实时游戏引擎 / 规则程序流式输出的结构块</td><td>帧对齐</td><td><b>因果流式更新</b></td><td>外部演化状态</td></tr>
+          </tbody>
+        </table>
+        <figure><img src="images/fig04_ladder.png" alt="Figure 4" /><figcaption>图 4：从 Tier 0 到 Tier 3b，画面外观（A）与时空结构（S）的决定权逐步移交上游。来源决定是否进入 Tier 3，因果时序（而非 FPS）决定 3a vs 3b。</figcaption></figure>
+
+        <h2>三、谁来决定下一秒发生什么？三大驱动场景</h2>
+        <figure><img src="images/fig07_domains.png" alt="Figure 7" /><figcaption>图 7：同一个“红球撞蓝球”镜头，在影视创作（导演定夺）、交互世界与游戏（引擎定夺）、具身与物理仿真（仿真器供数据、真实场景定成败）下形成三条闭环。</figcaption></figure>
+        <ol>
+          <li><b>影视与短剧创作（T1 / T2 / T3a）</b>：核心痛点是“只改一处、其余锁定”的改稿成本。Seedance 2.5、Kling 4.0 已原生支持白盒参考；World Narrative Model、VOL-Agent 由 Agent 建可编辑 3D 预演。</li>
+          <li><b>交互世界与游戏（T3b）</b>：玩家移除蓝球后，引擎状态必须压过视频缓存。Matrix-Game 4.0、EdenLive、M2R、MemoRenderer、GameWM、CWM 2.0、Wizard、BoxWorld 正将引擎状态与像素渲染彻底解耦。</li>
+          <li><b>物理仿真与具身智能（T3a + 真实闭环）</b>：仿真器保轨迹、渲染器补写实 Sim-to-Real；真机执行时仍需真实相机反馈验证接触成败。</li>
+        </ol>
+
+        <h2>四、深入渲染器内部：注入、训练、流式与评测</h2>
+        <h3>1. 四类条件注入通路与“选择性阅读”</h3>
+        <figure><img src="images/fig11_injection.png" alt="Figure 11" /><figcaption>图 11：全部 54 个 Tier-3 系统的注入方式归纳为输入/特征融合（18）、平行控制分支（13）、上下文序列拼接（H3 参考序列 14 + 其他 4）、交叉注意力（3）等。</figcaption></figure>
+        <p>真正的难点在于<b>选择性阅读</b>：既要服从代理轨迹，又不能照抄灰模阴影或僵硬动作。WorldDraft 与 ProxyGenBench 均证实<b>代理并非越精细越好</b>（Precision–Completion Trade-off）。</p>
+
+        <h3>2. 实时流式系统：表面索引记忆、摆脱 3D VAE 与端到端延迟</h3>
+        <figure><img src="images/fig15_latency.png" alt="Figure 15" /><figcaption>图 15：稳态 FPS 不等于交互延迟。输入到光子延迟受限于 Chunk 时长与 3D VAE 编解码阻塞。</figcaption></figure>
+        <ul>
+          <li><b>实体/表面索引外观记忆</b>：Mallea、MemoRenderer 与 NVIDIA M2R 将外观纹理或干净 KV 直接绑定到引擎实例与物体局部表面网格（M2R 在 8,001 帧长滚出下显存 &lt;45 GiB，物体持久性 91.5 vs AgentGarten 34.7）。</li>
+          <li><b>瓦解 3D VAE 瓶颈</b>：轻量编解码器（TAEHV、LightTAE、M2R FastVAE）与无解码器/原生像素头（DWD、PixVid、JVT）正消除多帧打包延迟地板。</li>
+          <li><b>三阶段遵循度评测</b>：系统梳理 30 个基准（规格构造 / 规格渲染 / 终局体验），提出跨全阶梯反事实泄露率与四项诊断实验。</li>
+        </ul>
+
+        <h2>五、三方终局格局：隐式世界模型、生成式渲染器、代码原生世界</h2>
+        <figure><img src="images/fig17_open_problems.png" alt="Figure 17" /><figcaption>图 17：(a) 2026 年底视觉世界合成的三方张力与视频模型的四种潜在角色；(b) 六大开放研究方向。</figcaption></figure>
+        <p>第 9–10 章直面左右两端竞争路线：左端是 <b>Genie 4 / Cosmos 3</b> 隐式世界模型（以及把代理收编为可选模式的 Seedance 2.5 / Kling 4.0 / MiniMax-H3），右端是 <b>Claude Fable 5.2 / Code2Video / MeshAxiom</b> 这类直接写 WebGL/代码、完全绕过视频扩散的代码原生阵营。论文给出三条可证伪的折回条件与六大未来研究方向，欢迎同行在官网与开源社区继续探讨！</p>
+      </article>
+    </section>
+
+    <!-- ==================== TAB 3: WECHAT MOMENTS ==================== -->
+    <section class="pane" id="pane-moments">
+      <div class="section-note">
+        <b>配图建议（6 图或 9 图）：</b>封面第 1 页截图 → <code>fig01_teaser.png</code> → <code>fig02_metro.png</code> → <code>fig04_ladder.png</code> → <code>fig07_domains.png</code> → <code>fig17_open_problems.png</code>（官网链接与 GitHub 链接建议发在自己第一条评论区）。
+      </div>
+
+      <article class="post-card">
+        <div class="post-head">
+          <div class="post-title"><span class="tag">版本 A · 正式官宣</span> 学术克制、适合导师/同行转发</div>
+          <div class="post-actions"><span class="char-cnt" data-cnt-for="mom-a"></span><button class="copy-btn" data-copy="mom-a">一键复制</button></div>
+        </div>
+        <pre class="post-body" id="mom-a">和 18 所高校 42 位老师、同学一起完成了一篇 82 页的长篇综述：《Video Models as Generative Renderers: Foundations, Interfaces, Systems, and Beyond》，现已上线。
+
+过去几个月，视频生成与世界模型领域出现了一个非常清晰的分水岭：与其让单一视频模型硬扛物理、长时记忆与规则逻辑，越来越多系统开始把“世界状态与决策”上移到导演、Coding Agent、游戏引擎和物理仿真器，让视频模型专注做一件事——作为生成式渲染器，忠实执行外部规格，并用视觉先验补全其余细节。
+
+全文系统梳理了 347 篇验证文献、72 个代表系统（含 54 个 Tier-3 渲染器，其中 36 篇爆发于今年 8–11 月）与 30 个评测基准，覆盖规格阶梯、三大驱动场景、条件注入与选择性阅读、因果训练与少步蒸馏、流式内存与端到端延迟、三阶段遵循度评测，以及与隐式世界模型（Genie 4 / Cosmos 3）和代码原生路线（Fable 5.2 / Code2Video）的三方对话。
+
+同步上线了交互式综述主页（含 3D 代理/渲染对比、交互路线图与一键 BibTeX 文献库）与 Awesome 仓库，链接放在评论区，欢迎同行交流指正！</pre>
+      </article>
+
+      <div class="grid-2">
+        <article class="post-card">
+          <div class="post-head">
+            <div class="post-title"><span class="tag gold">版本 B · @vclee8 锐评</span> 个人洞察感强、易引发评论</div>
+            <div class="post-actions"><span class="char-cnt" data-cnt-for="mom-b"></span><button class="copy-btn" data-copy="mom-b">一键复制</button></div>
+          </div>
+          <pre class="post-body" id="mom-b">82 页、347 篇文献、72 个系统、18 校 42 人，这篇 Video Models as Generative Renderers 综述终于收官上线了。
+
+写完最大的体感是：2026 下半年，世界模型和视频生成正在经历一次很酷的“职责重划”——
+左端是 Genie 4 / Cosmos 3 押注全隐式端到端；
+中间是 50+ 个 Tier-3 生成式渲染器把状态交回引擎和代码、让视频模型专攻渲染；
+右端甚至冒出了 Fable 5.2 这种直接写 WebGL 代码、压根不用视频扩散的新变量。
+
+到底视频模型以后会成为常驻渲染器、DLSS 5 式的轻量着色层、离线资产工具，还是只留作训练先验？我们在第 9–10 章把正反证据和可证伪条件都摊开聊了一遍。
+
+做了个交互式网站和纯享版 Awesome 论文库，放评论区了，欢迎大家围观讨论、顺手点个 Star～</pre>
+        </article>
+
+        <article class="post-card">
+          <div class="post-head">
+            <div class="post-title"><span class="tag coral">版本 C · 杀青致谢</span> 轻松走心、感谢 42 人团队</div>
+            <div class="post-actions"><span class="char-cnt" data-cnt-for="mom-c"></span><button class="copy-btn" data-copy="mom-c">一键复制</button></div>
+          </div>
+          <pre class="post-body" id="mom-c">熬了无数个通宵，和 18 所高校 42 位伙伴一起打磨的 82 页综述《Video Models as Generative Renderers》终于杀青发布啦！🎉
+
+从第一版大纲到最后逐篇核对 347 条引用、72 个系统指标、重绘全套架构图，再到把交互式官网和 Awesome 仓库一起搭起来，特别感谢每一位 Core Contributors、合作同学和各位指导老师的全力托举！
+
+论文、交互主页和 Awesome 论文库都放在评论区，欢迎大家自取、转发、提 PR 补充最新工作～</pre>
+        </article>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 4: XIAOHONGSHU ==================== -->
+    <section class="pane" id="pane-xhs">
+      <div class="section-note">
+        <b>小红书发布贴士：</b>首图放 <code>fig01_teaser.png</code> 或 <code>fig02_metro.png</code>（或直接发 15s 开场视频 <code>videos/hero_opening.mp4</code> 当视频笔记！），正文不要放外链防止限流，把官网 <code>genrender-hub.github.io</code> 和 GitHub 搜索关键词 <code>Awesome-Generative-Renderers</code> 放评论区置顶。
+      </div>
+
+      <article class="post-card">
+        <div class="post-head">
+          <div class="post-title"><span class="tag coral">笔记 A · 趋势洞察爆款版</span> 面向泛 AI / 产品 / 开发者人群</div>
+          <div class="post-actions"><span class="char-cnt" data-cnt-for="xhs-a"></span><button class="copy-btn" data-copy="xhs-a">一键复制正文</button></div>
+        </div>
+        <div class="title-chips">
+          <div class="title-chip-row"><span><b>备选标题 1：</b>82页长文拆解｜2026视频生成新范式：生成式渲染器来了！</span><button class="copy-btn secondary" data-copy-text="82页长文拆解｜2026视频生成新范式：生成式渲染器来了！">复制标题</button></div>
+          <div class="title-chip-row"><span><b>备选标题 2：</b>347篇论文看完后发现：视频模型正在变成「渲染器」🔥</span><button class="copy-btn secondary" data-copy-text="347篇论文看完后发现：视频模型正在变成「渲染器」🔥">复制标题</button></div>
+          <div class="title-chip-row"><span><b>备选标题 3：</b>世界模型路线大分化！Genie 4、渲染器、代码直出谁会赢？</span><button class="copy-btn secondary" data-copy-text="世界模型路线大分化！Genie 4、渲染器、代码直出谁会赢？">复制标题</button></div>
+        </div>
+        <pre class="post-body" id="xhs-a">最近和 18 所高校 42 位研究者一起肝完了一篇 82 页全景综述，系统盘点了 347 篇文献、72 个代表系统和 30 个评测基准，主题就一个：Video Models as Generative Renderers（视频模型作为生成式渲染器）。
+
+一句话看懂这个正在爆发的趋势👇
+传统图形学把「建场景」和「渲染」拆开；早期文生视频把两件事揉进一个黑盒，结果物理容易穿帮、长时记忆会忘、改个细节要反复抽卡。
+而 2026 年 8–11 月短短三个多月，突然涌现了 36 个 Tier-3 生成式渲染器（10 月单月 18 篇！）——大家把布局、物理、规则和世界状态交回给游戏引擎、物理仿真器和 Coding Agent，让视频模型专心当“渲染器”：输入粗糙的白盒灰模、3D 框或代码代理，视频先验自动补出写实材质、光影、布料和动态细节！
+
+📌 划重点：5 个最值得看的干货
+1️⃣ 五级规格阶梯（T0 → T3b）：不再按深度图/姿态图平铺，而是按“谁掌管状态权威”划分。注意：3a（预固定片段）和 3b（实时引擎状态流）的区别在于因果时序，不是帧率！
+2️⃣ 为什么不直接光栅化？：传统渲染需要精模/绑定/贴图/打光；生成式渲染器吃粗糙白盒就能出写实片，在影视一次性镜头和游戏多角色泛化上极省资产成本。
+3️⃣ 代理不是越细越好：WorldDraft 和 ProxyGenBench 都证明，太细的白盒反而容易导致灰模色块泄露、动作发僵（精度-补全权衡）。
+4️⃣ 实时交互拼的不只是 FPS：输入到光子延迟卡在 Chunk 时长和 3D VAE 解码，最新前沿已经卷到单卡 41–83 FPS、物体表面索引 KV 记忆（MemoRenderer / M2R）和无 VAE 像素直出。
+5️⃣ 三方终局对决：左端 Genie 4 / Cosmos 3（全隐式世界模型）、中间生成式渲染器、右端 Claude Fable 5.2 / Code2Video（直接写代码/WebGL 绕过视频扩散），我们在第 9–10 章拆透了三种路线的边界和未来 6 大方向！
+
+我们还顺手搭了交互式官网（可拖动卷帘看 3D 代理→写实渲染对比 + 347 篇一键搜 BibTeX）和 Awesome 论文库，地址放评论区置顶，做视频生成/世界模型/具身智能的宝子强烈建议收藏！
+
+#世界模型 #视频生成 #AI论文 #科研干货 #人工智能前沿 #计算机视觉 #具身智能 #AIGC #综述论文</pre>
+        <div class="media-hint">🖼 推荐 7 图顺序：<code>fig01_teaser</code> → <code>fig02_metro</code> → <code>fig04_ladder</code> → <code>fig07_domains</code> → <code>fig11_injection</code> → <code>fig15_latency</code> → <code>fig17_open_problems</code></div>
+      </article>
+
+      <article class="post-card">
+        <div class="post-head">
+          <div class="post-title"><span class="tag plum">笔记 B · 科研/PhD 干货拆解版</span> 高收藏率学术向笔记</div>
+          <div class="post-actions"><span class="char-cnt" data-cnt-for="xhs-b"></span><button class="copy-btn" data-copy="xhs-b">一键复制正文</button></div>
+        </div>
+        <div class="title-chips">
+          <div class="title-chip-row"><span><b>备选标题：</b>做视频生成/世界模型必看！82页综述帮你理清2026最新脉络</span><button class="copy-btn secondary" data-copy-text="做视频生成/世界模型必看！82页综述帮你理清2026最新脉络">复制标题</button></div>
+        </div>
+        <pre class="post-body" id="xhs-b">如果你最近刷 arXiv 觉得视频生成和 World Model 论文多到看不过来——从 Matrix-Game 4.0、EdenLive、M2R、MemoRenderer、GameWM、CWM 2.0 到 Genie 4、Seedance 2.5、Claude Fable 5.2——这篇 82 页综述可以直接当你的领域地图用 🗺️
+
+我们把 347 篇工作收束进同一套框架，重点回答科研里最实在的 5 个问题：
+- 架构怎么选？（Ch. 4–5）对比全部 54 个 Tier-3 系统的 4 类注入路径（融合 18 / 平行分支 13 / H3 原生参考序列 14 / 其他上下文 4 / 交叉注意力 3），总结了防“照抄白盒”的 5 类通用解药。
+- 数据与蒸馏怎么训？（Ch. 6）对齐比堆量更重要；普通 DMD 蒸馏会掉控制力，必须加结构引导与干净历史回放。
+- 实时流式怎么压延迟？（Ch. 7）汇总 20 组实测吞吐/延迟/显存数据，拆解表面/实体索引 KV 记忆、轻量 VAE 与去 VAE 像素头。
+- 怎么科学评测？（Ch. 8）整理 30 个基准分成“规格构造 / 规格渲染 / 终局体验”三阶段，给出跨阶梯泄露率定义与 4 个对照诊断实验。
+- 会不会被更强基模吞掉？（Ch. 9–10）不吹不黑，给出 3 条可证伪折回条件，并把代码直出路线（WebGL/Code2Video）拉进同一张台面对比。
+
+所有 72 个系统矩阵、30 个基准和 347 条带官方主页/GitHub 链接的文献都已经整理成交互网页和开源 CSV/JSON，评论区自取，欢迎一起交流！
+
+#科研日常 #博士日常 #顶会论文 #AI前沿 #视频生成 #世界模型 #深度学习</pre>
+      </article>
+    </section>
+
+    <!-- ==================== TAB 5: MEDIA KIT ==================== -->
+    <section class="pane" id="pane-media">
+      <div class="section-note">
+        <b>全套高清宣发素材：</b>所有配图已针对公众号、X、小红书优化至 180–240 DPI 高清 PNG（单张均 &lt; 2.5 MB，无压缩糊图）；另附官网 15 秒开场电影大片与 3D Proxy/Render 对比视频，可直接发 X 或小红书视频笔记。
+      </div>
+      <div class="media-grid">
+        <div class="asset-card">
+          <div class="asset-thumb"><video src="videos/hero_opening.mp4" controls muted playsinline poster="videos/hero_opening_poster.jpg"></video></div>
+          <div class="asset-meta"><div><strong>开场 15s 电影宣传片</strong><small>1920×824 · H.264 + 音频 · X/小红书首推</small></div><a class="copy-btn" href="videos/hero_opening.mp4" download>下载 MP4</a></div>
+        </div>
+        <div class="asset-card">
+          <div class="asset-thumb"><img src="images/fig01_teaser.png" alt="Fig 1" /></div>
+          <div class="asset-meta"><div><strong>Figure 1 · 演进全景 Teaser</strong><small>fig01_teaser.png · 首图/封面</small></div><a class="copy-btn" href="images/fig01_teaser.png" download>下载 PNG</a></div>
+        </div>
+        <div class="asset-card">
+          <div class="asset-thumb"><img src="images/fig02_metro.png" alt="Fig 2" /></div>
+          <div class="asset-meta"><div><strong>Figure 2 · 四脉络与 54 Tier-3 爆发</strong><small>fig02_metro.png · 最高传播图</small></div><a class="copy-btn" href="images/fig02_metro.png" download>下载 PNG</a></div>
+        </div>
+        <div class="asset-card">
+          <div class="asset-thumb"><img src="images/fig04_ladder.png" alt="Fig 4" /></div>
+          <div class="asset-meta"><div><strong>Figure 4 · 五级规格阶梯</strong><small>fig04_ladder.png · T0–T3b 核心框架</small></div><a class="copy-btn" href="images/fig04_ladder.png" download>下载 PNG</a></div>
+        </div>
+        <div class="asset-card">
+          <div class="asset-thumb"><img src="images/fig07_domains.png" alt="Fig 7" /></div>
+          <div class="asset-meta"><div><strong>Figure 7 · 三大驱动域闭环</strong><small>fig07_domains.png · 导演/引擎/具身</small></div><a class="copy-btn" href="images/fig07_domains.png" download>下载 PNG</a></div>
+        </div>
+        <div class="asset-card">
+          <div class="asset-thumb"><img src="images/fig11_injection.png" alt="Fig 11" /></div>
+          <div class="asset-meta"><div><strong>Figure 11 · 四类条件注入位点</strong><small>fig11_injection.png · 架构拆解</small></div><a class="copy-btn" href="images/fig11_injection.png" download>下载 PNG</a></div>
+        </div>
+        <div class="asset-card">
+          <div class="asset-thumb"><img src="images/fig15_latency.png" alt="Fig 15" /></div>
+          <div class="asset-meta"><div><strong>Figure 15 · 流式延迟时间轴</strong><small>fig15_latency.png · T_ITP 分解</small></div><a class="copy-btn" href="images/fig15_latency.png" download>下载 PNG</a></div>
+        </div>
+        <div class="asset-card">
+          <div class="asset-thumb"><img src="images/fig17_open_problems.png" alt="Fig 17" /></div>
+          <div class="asset-meta"><div><strong>Figure 17 · 三方格局与六大方向</strong><small>fig17_open_problems.png · 终局思考</small></div><a class="copy-btn" href="images/fig17_open_problems.png" download>下载 PNG</a></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="lightbox" id="lightbox"><img id="lightbox-img" src="" alt="Preview" /></div>
+
+  <script>
+    // Tab switching
+    document.querySelectorAll('.tab-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.tab-btn').forEach((b) => b.classList.remove('active'));
+        document.querySelectorAll('.pane').forEach((p) => p.classList.remove('active'));
+        btn.classList.add('active');
+        document.getElementById('pane-' + btn.dataset.tab).classList.add('active');
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+    });
+
+    // Live character counters
+    document.querySelectorAll('[data-cnt-for]').forEach((el) => {
+      const target = document.getElementById(el.dataset.cntFor);
+      if (target) el.textContent = target.textContent.trim().length + ' chars';
+    });
+
+    // Copy helper
+    async function doCopy(text, btn) {
+      try { await navigator.clipboard.writeText(text); } catch {
+        const ta = document.createElement('textarea');
+        ta.value = text; document.body.appendChild(ta); ta.select(); document.execCommand('copy'); ta.remove();
+      }
+      const orig = btn.textContent;
+      btn.textContent = '已复制 ✓';
+      setTimeout(() => (btn.textContent = orig), 1400);
+    }
+
+    document.querySelectorAll('[data-copy]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const el = document.getElementById(btn.dataset.copy);
+        if (el) doCopy(el.textContent.trim(), btn);
+      });
+    });
+    document.querySelectorAll('[data-copy-text]').forEach((btn) => {
+      btn.addEventListener('click', () => doCopy(btn.dataset.copyText, btn));
+    });
+
+    // Copy raw WeChat Markdown
+    document.getElementById('copy-wechat-md').addEventListener('click', async (e) => {
+      const res = await fetch('GenRender_Survey_WeChat.md');
+      const md = await res.text();
+      doCopy(md, e.target);
+    });
+
+    // Lightbox for images
+    const lb = document.getElementById('lightbox');
+    const lbImg = document.getElementById('lightbox-img');
+    document.querySelectorAll('.wechat-shell img, .asset-thumb img').forEach((img) => {
+      img.addEventListener('click', () => {
+        lbImg.src = img.src;
+        lb.classList.add('open');
+      });
+    });
+    lb.addEventListener('click', () => lb.classList.remove('open'));
+  </script>
+</body>
+</html>
