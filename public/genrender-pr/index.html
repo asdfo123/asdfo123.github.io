@@ -4,7 +4,7 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1" />
   <title>GenRender Survey · 全平台 PR 宣发台 & arXiv 交付中心</title>
-  <link rel="icon" type="image/png" href="https://genrender-hub.github.io/assets/favicon.png" />
+  <link rel="icon" type="image/png" href="/genrender-hub/assets/favicon.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet" />
@@ -321,15 +321,15 @@
     <div class="wrap">
       <div class="kicker">GenRender Survey · Launch &amp; PR Command Center · 82 Pages · 347 Works · 72 Systems · 42 Authors</div>
       <h1>Video Models as <em>Generative Renderers</em> — 宣发台</h1>
-      <p class="hero-sub">一站式交付 arXiv 干净源码包、终稿 PDF、微信公众号图文（Markdown + 7 张高清图）、严格贴合 <b>@vclee8</b> 风格的 X 主帖与英文连推、微信朋友圈 3 版本、小红书 2 套笔记与全套高清视频/图片素材。</p>
+      <p class="hero-sub">一站式交付 arXiv 干净源码包、终稿 PDF、微信公众号图文（Markdown + 8 张高清图）、严格贴合 <b>@vclee8</b> 风格的 X 主帖与英文连推、微信朋友圈 3 版本、小红书 2 套笔记与全套高清视频/图片素材。</p>
       <div class="deliver-bar">
         <a class="dl-btn primary" href="GenRender_X_Promo_15s.mp4" download>🎬 下载 15s X 宣传片 <small>1080p30 · 8.6 MB</small></a>
-        <a class="dl-btn" href="GenRender-Survey-arxiv.zip" download>⬇ 下载 arXiv 上传包 <small>40.0 MiB</small></a>
+        <a class="dl-btn" href="GenRender-Survey-arxiv.zip" download>⬇ 下载 arXiv 上传包 <small>40.5 MiB</small></a>
         <a class="dl-btn" href="main.pdf" target="_blank">📄 查看终稿 PDF <small>82 页 · 0 警告</small></a>
         <a class="dl-btn" href="GenRender_Survey_WeChat.md" download>📝 下载公众号 Markdown</a>
         <a class="dl-btn" href="https://genrender-hub.github.io/" target="_blank">🌐 线上官网 Hub ↗</a>
         <a class="dl-btn" href="https://github.com/GenRender-Hub/Awesome-Generative-Renderers" target="_blank">💻 Awesome Repo ↗</a>
-        <a class="dl-btn" href="GenRender_Social_PR_Kit.md" download>📦 下载全平台文案合集 .md</a>
+        <a class="dl-btn" href="/genrender-zh/" target="_blank">📖 中文全文阅读</a>
       </div>
     </div>
   </header>
@@ -580,11 +580,13 @@ We give 3 falsifiable fold-back conditions &amp; 6 open directions. PRs &amp; st
         <li><b>因果训练防“历史压倒当前”</b>：单靠因果注意力掩码无法阻止自回归模型迷信过去画面、忽略引擎刚下发的突变状态。主流做法包括：训练时区分干净历史、含噪当前块与干净当前代理（EdenLive / AgentGarten）；标注严格遵守训练期可见性，不把未来动作写进因果阶段的 caption（CWM 2.0）；写回 KV 缓存时执行一次不带旧代理的零噪前向，避免过期结构残留在缓存里（Matrix-Game 4.0 / MemoRenderer）。</li>
         <li><b>少步蒸馏必须显式护住控制力</b>：普通分布匹配蒸馏（DMD）在提速的同时会严重侵蚀结构遵循度——SolarRenderer 中普通 DMD 令综合 Elo 从 1024 暴跌到 <b>820</b>，加入结构引导的分布匹配（w=1.5）才拉升至 <b>1156</b>；GameWM 也发现小尺寸 4 步学生模型能保住人物长相，却会丢掉精确的受击时序。</li>
         </ul>
-        <h3>3. 实时流式系统：表面索引记忆、瓦解 3D VAE 与端到端延迟（Ch. 7）</h3>
-        <p>对于实时交互的 Tier-3b 渲染器，<b>稳态 FPS 绝不等于玩家真实感受到的响应延迟</b>（图 15）。一次按键从按下到像素呈现在屏幕上的<b>输入到光子延迟</b>：</p>
-        <blockquote style='font-family:var(--mono);text-align:center;'>T_{\text{ITP}} = T_{\text{align}} + T_{\text{chunk}} + T_{\text{enc}} + T_{\text{gen}} + T_{\text{dec}} + T_{\text{present}}</blockquote>
+        <h3>3. 实时流式系统：流式调度、表面索引记忆、瓦解 3D VAE 与端到端延迟（Ch. 7）</h3>
+        <p>Tier-3b 实时流式渲染首先面临<b>跨 Chunk 去噪调度</b>的工程权衡（图 14）：顺序块生成（Sequential NF1C）保证干净 KV 对齐且零前瞻，但串行延迟高；阶段局部含噪 KV（Stage-local Noisy-KV）免去跨卡 KV 通信，却容易在开放场景漂移；因果波前（Causal Wavefront）跨 GPU 错峰重叠去噪、拉满稳态 FPS，却增加了在途 Chunk 窗口与实时按键抢占成本。</p>
+        <figure><img src="images/fig14_streaming.png" alt="图 14：三类流式执行调度对比" /><figcaption>图 14：顺序块生成、阶段局部含噪 KV 与因果波前三种流式执行调度在 4 轮 × 4 去噪阶段下的对比，清晰呈现稳态吞吐与实时响应之间的权衡。</figcaption></figure>
+        <p>更关键的是，对于实时交互的 Tier-3b 渲染器，<b>稳态 FPS 绝不等于玩家真实感受到的响应延迟</b>（图 15）。一次按键从按下到像素呈现在屏幕上的<b>输入到光子延迟</b>：</p>
+        <blockquote style='font-family:var(--mono);text-align:center;'><i>T</i><sub>ITP</sub> = <i>T</i><sub>align</sub> + <i>T</i><sub>chunk</sub> + <i>T</i><sub>enc</sub> + <i>T</i><sub>gen</sub> + <i>T</i><sub>dec</sub> + <i>T</i><sub>present</sub></blockquote>
         <p>即便模型算力跑满 30+ FPS，如果一个 Chunk 就要攒 20 帧（如 Magpie 录制 20 帧白盒块耗时 0.83 s），端到端延迟仍会高达 ~1.55 s。</p>
-        <figure><img src="images/fig15_latency.png" alt="图 15：分块因果渲染的输入到光子延迟时间轴" /><figcaption>图 15：稳态吞吐只要求单块计算赶上播放节奏，而输入到光子延迟 T_{\text{ITP}} 受 Chunk 时长与 3D VAE 解码时间硬性托底。</figcaption></figure>
+        <figure><img src="images/fig15_latency.png" alt="图 15：分块因果渲染的输入到光子延迟时间轴" /><figcaption>图 15：稳态吞吐只要求单块计算赶上播放节奏，而输入到光子延迟 <i>T</i><sub>ITP</sub> 受 Chunk 时长与 3D VAE 解码时间硬性托底。</figcaption></figure>
         <p>2026 下半年，Tier-3b 流式工程在三条战线上同时突围：</p>
         <ul>
         <li><b>把“视觉记忆”绑定到“世界状态”</b>：视觉记忆不是世界状态，而应该由世界状态来索引。除了传统的时间滑窗和相机位姿检索，<b>Mallea</b>（外部物体纹理库）、<b>MemoRenderer</b>（引擎实例 + 规范表面单元 KV 库）与 NVIDIA 的 <b>M2R</b>（物体局部坐标系网格表面 KV，每新 token 仅额外读 ≤2 个表面 token，8,001 帧超长滚出显存稳低于 45 GiB，HSSD 物体持久性达 <b>91.5 vs. AgentGarten 34.7</b>）率先打通了实体/表面索引记忆。不过，<b>当引擎销毁一个物体时如何主动擦除其记忆</b>，目前三者均未完全解决。</li>
@@ -593,7 +595,7 @@ We give 3 falsifiable fold-back conditions &amp; 6 open directions. PRs &amp; st
         </ul>
         <h3>4. 三阶段遵循度评测：画质好 ≠ 听话（Ch. 8）</h3>
         <p>综述系统整理了 <b>30 个评测基准</b>，沿流水线拆分为 <b>Stage 1（规格构造：Agent 建的场景对不对，8 个）→ Stage 2（规格渲染：视频模型有没有忠实画出给它的代理/参考，8 个，以 PROWBench、WorldDraft、ProxyGenBench、RenderBench、ProxyBench 为核心）→ Stage 3（终局视频与交互世界体验，14 个）</b>。</p>
-        <p>实证数据反复警示：<b>视觉质量指标不能代替遵循度评测</b>。在 PROWBench 开篇案例中，一段三个规定交互一个都没实现的视频，CLIP 得分反而高于全部实现的视频（24.51 vs. 22.29）；在 RigidBench 的 8 个模型上，更高的 SSIM 反而与更大的 3D 轨迹误差强正相关（r=0.89）。为此，我们在第 8 章形式化定义了跨全阶梯通用的<b>反事实泄露率 L_g</b>，并给出 4 项尚待补齐的诊断实验协议（接口充分性下界、状态突变响应滞后 \Delta、多源冲突仲裁、多分钟回访漂移）。</p>
+        <p>实证数据反复警示：<b>视觉质量指标不能代替遵循度评测</b>。在 PROWBench 开篇案例中，一段三个规定交互一个都没实现的视频，CLIP 得分反而高于全部实现的视频（24.51 vs. 22.29）；在 RigidBench 的 8 个模型上，更高的 SSIM 反而与更大的 3D 轨迹误差强正相关（<i>r</i>=0.89）。为此，我们在第 8 章形式化定义了跨全阶梯通用的<b>反事实泄露率 <i>L</i><sub>g</sub></b>，并给出 4 项尚待补齐的诊断实验协议（接口充分性下界、状态突变响应滞后 Δ、多源冲突仲裁、多分钟回访漂移）。</p>
         <hr style='border:0;border-top:1px solid #e2dcd0;margin:22px 0;'/>
         <h2>五、直面“存废激辩”：三方终局张力与六大开放方向</h2>
         <p>当“视频基模自身越来越强”与“编程 Agent 直接写 3D 世界”同时加速，生成式渲染器究竟是过渡形态，还是长期基础设施？我们在第 9–10 章把正反证据彻底摊开，拒绝自说自话：</p>
@@ -824,7 +826,7 @@ We give 3 falsifiable fold-back conditions &amp; 6 open directions. PRs &amp; st
 我们还顺手搭了交互式官网（可拖动卷帘看 3D 代理→写实渲染对比 + 347 篇一键搜 BibTeX）和 Awesome 论文库，地址放评论区置顶，做视频生成/世界模型/具身智能的宝子强烈建议收藏！
 
 #世界模型 #视频生成 #AI论文 #科研干货 #人工智能前沿 #计算机视觉 #具身智能 #AIGC #综述论文</pre>
-        <div class="media-hint">🖼 推荐 7 图顺序：<code>fig01_teaser</code> → <code>fig02_metro</code> → <code>fig04_ladder</code> → <code>fig07_domains</code> → <code>fig11_injection</code> → <code>fig15_latency</code> → <code>fig17_open_problems</code></div>
+        <div class="media-hint">🖼 推荐 8 图顺序：<code>fig01_teaser</code> → <code>fig02_metro</code> → <code>fig04_ladder</code> → <code>fig07_domains</code> → <code>fig11_injection</code> → <code>fig14_streaming</code> → <code>fig15_latency</code> → <code>fig17_open_problems</code></div>
       </article>
 
       <article class="post-card">
@@ -854,7 +856,7 @@ We give 3 falsifiable fold-back conditions &amp; 6 open directions. PRs &amp; st
     <section class="pane" id="pane-arxiv">
       <div class="section-note" style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;">
         <span><b>arXiv 投稿表单字段（已严格核验终稿：82 页 / 17 图 / 20 表 / 42 位作者 / 摘要 1,591 字符 &lt; 1,920 上限）：</b>点击右侧按钮逐项一键复制粘贴至 arXiv 提交页。</span>
-        <a class="copy-btn" href="GenRender-Survey-arxiv.zip" download style="text-decoration:none;">⬇ 下载 GenRender-Survey-arxiv.zip (40.0 MiB)</a>
+        <a class="copy-btn" href="GenRender-Survey-arxiv.zip" download style="text-decoration:none;">⬇ 下载 GenRender-Survey-arxiv.zip (40.5 MiB)</a>
       </div>
 
       <article class="post-card">
@@ -949,8 +951,12 @@ License: arXiv.org perpetual, non-exclusive license (or CC BY 4.0)</pre>
           <div class="asset-meta"><div><strong>Figure 11 · 四类条件注入位点</strong><small>fig11_injection.png · 架构拆解</small></div><a class="copy-btn" href="images/fig11_injection.png" download>下载 PNG</a></div>
         </div>
         <div class="asset-card">
+          <div class="asset-thumb"><img src="images/fig14_streaming.png" alt="Fig 14" /></div>
+          <div class="asset-meta"><div><strong>Figure 14 · 流式执行调度对比</strong><small>fig14_streaming.png · 3 种调度 · 350 DPI</small></div><a class="copy-btn" href="images/fig14_streaming.png" download>下载 PNG</a></div>
+        </div>
+        <div class="asset-card">
           <div class="asset-thumb"><img src="images/fig15_latency.png" alt="Fig 15" /></div>
-          <div class="asset-meta"><div><strong>Figure 15 · 流式延迟时间轴</strong><small>fig15_latency.png · T_ITP 分解</small></div><a class="copy-btn" href="images/fig15_latency.png" download>下载 PNG</a></div>
+          <div class="asset-meta"><div><strong>Figure 15 · 流式延迟时间轴</strong><small>fig15_latency.png · T_ITP 分解 · 350 DPI</small></div><a class="copy-btn" href="images/fig15_latency.png" download>下载 PNG</a></div>
         </div>
         <div class="asset-card">
           <div class="asset-thumb"><img src="images/fig17_open_problems.png" alt="Fig 17" /></div>

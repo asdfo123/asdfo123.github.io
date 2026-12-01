@@ -156,14 +156,15 @@ We list 3 falsifiable fold-back conditions and 6 open directions. Check out the 
 
 🔗 我们还顺手搭了**交互式官网**（可拖动卷帘看 3D 代理→写实渲染对比 + 347 篇一键搜 BibTeX）和 **Awesome 论文库**，地址放评论区置顶，做视频生成/世界模型/具身智能的宝子强烈建议收藏！
 
-**推荐配图顺序（7–8 图）**：
+**推荐配图顺序（8 图）**：
 - P1：封面大字图（或 `fig01_teaser.png`）
 - P2：`fig02_metro.png`（四脉络演化 & 10 月 18 篇大爆发）
 - P3：`fig04_ladder.png`（五级规格阶梯）
 - P4：`fig07_domains.png`（影视/游戏/具身三大闭环）
 - P5：`fig11_injection.png`（四类架构注入位点）
-- P6：`fig15_latency.png`（流式延迟时间轴）
-- P7：`fig17_open_problems.png`（三方格局 & 六大方向）
+- P6：`fig14_streaming.png`（三类流式执行调度对比）
+- P7：`fig15_latency.png`（输入到光子延迟时间轴）
+- P8：`fig17_open_problems.png`（三方格局 & 六大方向）
 
 **话题标签**：
 `#世界模型 #视频生成 #AI论文 #科研干货 #人工智能前沿 #计算机视觉 #具身智能 #AIGC #综述论文`

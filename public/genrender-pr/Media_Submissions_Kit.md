@@ -140,6 +140,8 @@
 2. **怎么做到真·实时，而不是纸面高 FPS？** 论文一针见血指出：**稳态 FPS 不等于交互延迟**。真正卡脖子的是 Chunk 攒帧时长和 3D VAE 编解码。最新前沿已经卷向三个方向：轻量/去 VAE 像素直出（M2R 自研 FastVAE 把帧率从 19.2 拉到 **41.1 FPS**，DWD/PixVid 直接干掉 VAE 解码器）、单卡极速蒸馏（Matrix-Game 4.0 单卡 RTX 5090 达 **83.4 FPS / 112 ms** 端到端延迟），以及**把 KV 记忆直接绑到物体表面**（MemoRenderer 与 NVIDIA M2R 在 8,001 帧超长滚出下显存稳压 45 GiB，物体持久性飙到 **91.5 vs AgentGarten 34.7**）。
 3. **怎么防止“画质好看但不听话”？** 综述整理了 30 个基准分成三阶段，点出 CLIP 和 SSIM 经常误导排序（RigidBench 上高 SSIM 反而对应更大的 3D 轨迹误差），并提出全阶梯通用的反事实泄露率指标。
 
+![图 14：三类流式执行调度对比](images/fig14_streaming.png)
+
 ![图 15：输入到光子延迟时间轴](images/fig15_latency.png)
 
 ## 终局激辩：会被更强基模或代码直出干掉吗？
@@ -245,6 +247,8 @@
 - **不损控制的少步蒸馏**：SolarRenderer 证明普通 DMD 会把控制 Elo 从 1024 打崩到 820，必须引入结构引导分布匹配（升至 1156）；
 - **实体/表面索引 KV 记忆**：MemoRenderer 与 NVIDIA **M2R** 将干净 KV 直接绑定到引擎实例与物体局部表面，M2R 在 8,001 帧长滚出下显存低于 45 GiB、物体持久性高达 **91.5**（对比 AgentGarten 34.7）；
 - **干掉 3D VAE 瓶颈**：从 TAEHV、LightTAE、FastVAE（M2R 帧率 19.2 → 41.1 FPS）到无解码器像素头（DWD、PixVid、JVT），单卡实时门槛已被推至 **26–83 FPS**（如 Matrix-Game 4.0 单卡 RTX 5090 达 83.4 FPS / 112 ms）。
+
+![图 14：三类流式执行调度对比](images/fig14_streaming.png)
 
 ![图 15：输入到光子延迟时间轴](images/fig15_latency.png)
 
