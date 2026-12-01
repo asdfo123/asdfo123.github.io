@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#07152d">
+<link rel="icon" href="data:,">
+<title>Midnight Special · Mane-iac</title>
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<main id="stage" aria-label="Midnight Special rhythm game">
+ <canvas id="world" aria-label="Four lanes of notes scroll up toward silver arrow receptors"></canvas>
+ <div id="hud">
+  <div id="life" role="meter" aria-label="Life" aria-valuemin="0" aria-valuemax="100" aria-valuenow="76"><i></i></div>
+  <div id="difficulty">Mane-iac</div>
+  <nav aria-label="Game controls">
+   <span id="mode"><i></i><b>PREVIEW</b></span><span id="clock">0:00 / 0:24</span>
+   <button id="sound" aria-label="Toggle sound"><span id="soundIcon">♪</span> <span id="soundText">Sound</span></button>
+   <button id="pause" title="Space to play or pause"><kbd>Space</kbd><span>Play</span></button>
+   <button id="retry" title="Restart chart"><kbd>R</kbd><span>Retry</span></button>
+  </nav>
+  <div id="progress"><i></i></div>
+  <div id="timing"><span id="offset">0</span><div><b>MS</b><strong id="accuracy">—</strong></div></div>
+  <div id="meter" role="img" aria-label="Timing offset"><i id="timingRange"></i><i id="timingMark"></i></div>
+  <div id="combo"><strong id="streak">0</strong><span>COMBO</span></div>
+  <div id="verdict"></div>
+  <div id="holds" aria-hidden="true"></div>
+  <div id="pads" aria-label="Direction controls"></div>
+  <small id="credit">Spirouly</small><small id="empty">NOPONY HERE</small>
+  <button id="deck" title="Play chart"><span id="deckAction">Play chart <b>↵</b></span><span id="deckHint">ARROW KEYS &nbsp;/&nbsp; WASD</span></button>
+  <section id="dialog" hidden aria-labelledby="dialogTitle">
+    <div class="dialog-top"><span>MANE-IAC</span><span>182 BPM</span></div>
+    <h1 id="dialogTitle"></h1><p id="dialogSub"></p>
+    <div id="result"></div>
+    <div id="howto"><p><b>← ↓ ↑ →</b><em>or A S W D</em></p>Hit each arrow as it meets its target. Press chords together and hold striped notes to the tip.</div>
+    <button id="primary"></button>
+  </section>
+ </div>
+</main>
+<script type="module" src="./game.js"></script>
+</body></html>
