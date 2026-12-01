@@ -323,7 +323,8 @@
       <h1>Video Models as <em>Generative Renderers</em> — 宣发台</h1>
       <p class="hero-sub">一站式交付 arXiv 干净源码包、终稿 PDF、微信公众号图文（Markdown + 7 张高清图）、严格贴合 <b>@vclee8</b> 风格的 X 主帖与英文连推、微信朋友圈 3 版本、小红书 2 套笔记与全套高清视频/图片素材。</p>
       <div class="deliver-bar">
-        <a class="dl-btn primary" href="GenRender-Survey-arxiv.zip" download>⬇ 下载 arXiv 上传包 <small>40.0 MiB · 已验证 82 页</small></a>
+        <a class="dl-btn primary" href="GenRender_X_Promo_15s.mp4" download>🎬 下载 15s X 宣传片 <small>1080p30 · 8.6 MB</small></a>
+        <a class="dl-btn" href="GenRender-Survey-arxiv.zip" download>⬇ 下载 arXiv 上传包 <small>40.0 MiB</small></a>
         <a class="dl-btn" href="main.pdf" target="_blank">📄 查看终稿 PDF <small>82 页 · 0 警告</small></a>
         <a class="dl-btn" href="GenRender_Survey_WeChat.md" download>📝 下载公众号 Markdown</a>
         <a class="dl-btn" href="https://genrender-hub.github.io/" target="_blank">🌐 线上官网 Hub ↗</a>
@@ -336,9 +337,11 @@
   <nav class="tabs-wrap">
     <div class="tabs" role="tablist">
       <button class="tab-btn active" data-tab="x">𝕏 X / Twitter <span class="tab-pill">@vclee8 风 + 英文连推</span></button>
-      <button class="tab-btn" data-tab="wechat">公众号长文 <span class="tab-pill">图文预览 + MD</span></button>
+      <button class="tab-btn" data-tab="wechat">公众号长文 <span class="tab-pill">深度 + 精简</span></button>
+      <button class="tab-btn" data-tab="media_sub">📮 媒体投稿 <span class="tab-pill">量子位/机器之心/新智元</span></button>
       <button class="tab-btn" data-tab="moments">微信朋友圈 <span class="tab-pill">3 套风格</span></button>
       <button class="tab-btn" data-tab="xhs">小红书笔记 <span class="tab-pill">2 套图文</span></button>
+      <button class="tab-btn" data-tab="arxiv">📄 arXiv 投稿 <span class="tab-pill">一键复制表单</span></button>
       <button class="tab-btn" data-tab="media">素材库 <span class="tab-pill">7 图 + 视频</span></button>
     </div>
   </nav>
@@ -359,6 +362,8 @@
           </div>
         </div>
         <pre class="post-body" id="x-zh-main">践行一下大粉理论，宣传一下最近和 18 所高校 42 位合作者一起肝出来的 82 页全景综述 ⚡️Video Models as Generative Renderers
+
+过去半年，视频生成与世界模型在逐渐推演物理规律，基模的原生视觉能力在重塑生成边界。当两条路径走向交叉、融合，甚至引发存废的激辩时，我们写下这篇 Survey，试图在这场“重构现实”的浪潮中，留下技术演进的真实刻度。
 
 一个很有意思的现象：2026 下半年，做视频生成、游戏 AI 和 World Model 的人好像突然达成了一个共识——与其让一个黑盒视频模型硬扛所有物理、记忆和规则，不如把「世界状态和规则」搬回上游的引擎 / 仿真器 / Coding Agent，让视频模型专注当一个 Generative Renderer（忠实保住外部给的结构，只靠视觉先验补全材质、光照和细节）。
 
@@ -477,66 +482,261 @@ We give 3 falsifiable fold-back conditions &amp; 6 open directions. PRs &amp; st
     <!-- ==================== TAB 2: WECHAT ARTICLE ==================== -->
     <section class="pane" id="pane-wechat">
       <div class="section-note" style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;">
-        <span><b>微信公众号长文（图文并茂）：</b>可直接复制原始 Markdown 粘贴到 md.doocs.org / Markdown-Nice 一键排版，7 张高清图均已在下方渲染，点击可放大或右键另存。</span>
-        <div style="display:flex;gap:8px;">
-          <button class="copy-btn" id="copy-wechat-md">一键复制 Markdown 原文</button>
-          <a class="copy-btn secondary" href="GenRender_Survey_WeChat.md" download style="text-decoration:none;">下载 .md</a>
+        <span><b>微信公众号长文（提供两版任选）：</b>均已融入您的宣传语并配齐 7 张高清图，点击一键复制 Markdown 即可粘贴到 md.doocs.org / Markdown-Nice 排版。</span>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <button class="copy-btn" id="copy-wechat-md">复制深度版 MD (6000字)</button>
+          <button class="copy-btn secondary" id="copy-wechat-short-md">复制精简版 MD (3000字)</button>
+          <a class="copy-btn secondary" href="GenRender_Survey_WeChat.md" download style="text-decoration:none;">下载深度版 .md</a>
+          <a class="copy-btn secondary" href="GenRender_Survey_WeChat_Short.md" download style="text-decoration:none;">下载精简版 .md</a>
         </div>
       </div>
 
       <article class="wechat-shell" id="wechat-rendered">
         <h1>当视频模型成为“生成式渲染器”：82 页长文全景综述，梳理 347 篇文献与 72 个代表系统</h1>
-        <blockquote>计算机图形学用半个世纪建立了一条核心分工：<b>先建场景，再渲染成像素</b>。早期的文生视频模型曾把这两件事揉进同一个黑盒网络；而 2026 年的视频生成前沿，正在把这两件事重新拆开。</blockquote>
-        <p>近日，来自 <b>CUHK、HKUST(GZ)、SJTU、CASIA、FDU、NUS、USTC、CityUHK、PolyU、PKU、HKU、TJU、UCAS、THU、NJU、HKUST、SYSU、RUC</b> 等 18 所高校与研究机构的 42 位学者联合发布了 82 页全景综述：<i>Video Models as Generative Renderers: Foundations, Interfaces, Systems, and Beyond</i>。</p>
+        <blockquote><b>过去半年，视频生成与世界模型在逐渐推演物理规律，基模的原生视觉能力在重塑生成边界。当两条路径走向交叉、融合，甚至引发存废的激辩时，我们写下这篇 Survey，试图在这场“重构现实”的浪潮中，留下技术演进的真实刻度。</b></blockquote>
+        <p>近日，来自 <b>CUHK、HKUST(GZ)、SJTU、CASIA、FDU、NUS、USTC、CityUHK、PolyU、PKU、HKU、TJU、UCAS、THU、NJU、HKUST、SYSU、RUC</b> 等 18 所高校与研究机构的 42 位研究者联合发布了 82 页全景综述：</p>
+        <p><b><i>Video Models as Generative Renderers: Foundations, Interfaces, Systems, and Beyond</i></b></p>
+        <p>全文系统梳理了 <b>347 篇经过逐一核验的文献</b>、<b>72 个代表系统</b>（含 54 个 Tier-3 结构条件渲染器与 18 个 Tier 1–2 参考条件系统）以及 <b>30 个评测基准</b>，试图把 2026 年视频生成与世界模型领域最剧烈的一次范式分叉讲透、摆平、留下可检验的实证标尺。</p>
         <ul>
-          <li><b>交互式官网（含 3D 代理/渲染对比 &amp; 347 篇文献检索库）</b>：<a href="https://genrender-hub.github.io/" target="_blank">https://genrender-hub.github.io/</a></li>
-          <li><b>Awesome 论文库（含 103 篇官方主页/代码直达 &amp; 一键 BibTeX）</b>：<a href="https://github.com/GenRender-Hub/Awesome-Generative-Renderers" target="_blank">https://github.com/GenRender-Hub/Awesome-Generative-Renderers</a></li>
+        <li><b>交互式官网（含 3D Proxy/Render 卷帘对比、交互演化地铁图与 347 篇文献库）</b>：<a href="https://genrender-hub.github.io/" target="_blank">https://genrender-hub.github.io/</a></li>
+        <li><b>Awesome 开源论文库（含 103 篇作者官方主页/代码直达与一键 BibTeX）</b>：<a href="https://github.com/GenRender-Hub/Awesome-Generative-Renderers" target="_blank">https://github.com/GenRender-Hub/Awesome-Generative-Renderers</a></li>
         </ul>
-        <figure><img src="images/fig01_teaser.png" alt="Figure 1" /><figcaption>图 1：从文本提示（T0）、参考图（T1）、多模态组合（T2），到由外部程序、游戏引擎和仿真器构建的结构代理（T3a / T3b），视频模型的角色正从“凭空编造内容”转向“忠实渲染外部规格”。</figcaption></figure>
-
-        <h2>一、核心论点：视频生成的重心正在“向上游迁移”</h2>
-        <p>早期文生视频把“编剧、导演、物理引擎、渲染器”全部塞进同一个神经网络，在三个地方反复碰壁：<b>物理交互脆弱</b>（FlipTest 上最强闭源模型配对准确率仅 18.3%，低于随机猜测的 25%）、<b>长时记忆漂移</b>（StrideWorld 显示 15 个开源交互世界模型中 14 个在静态场景下发生几何形变）、以及<b>改稿成本极高</b>。</p>
-        <p>2026 年下半年，一条截然不同的浪潮集中爆发——把“世界状态、规则、布局与时序”交给外部系统，让视频模型专门充当<b>生成式渲染器（Generative Renderer）</b>：忠实保住外部指定的内容，用视觉先验补全材质、光照、布料、毛发等未指定细节。</p>
-        <figure><img src="images/fig02_metro.png" alt="Figure 2" /><figcaption>图 2：2016–2026 四条研究脉络汇聚到 2026 年 8–11 月的 Tier-3 渲染器终端。全书 54 个 Tier-3 渲染器中有 36 个涌现于 8 月中旬之后，仅 10 月单月就有 18 篇。</figcaption></figure>
-        <p><b>既然场景已经在外部建好了，为什么不直接用传统光栅化渲染？</b>答案在于资产成本：传统渲染需要精模、UV 贴图、骨骼绑定、布料解算与手动布光；生成式渲染器只需极粗糙的白盒灰模（clay block-out）、胶囊体或 3D 包围盒，就能由视频先验直接补出电影级写实画面。</p>
-
-        <h2>二、核心框架：规格阶梯（The Specification Ladder）</h2>
-        <table>
-          <thead><tr><th>层级</th><th>外部输入规格</th><th>精度</th><th>时序形态</th><th>状态权威</th></tr></thead>
-          <tbody>
-            <tr><td><b>Tier 0</b></td><td>文本提示词 / LLM 改写脚本</td><td>描述式</td><td>随输入而定</td><td>生成器自由解释</td></tr>
-            <tr><td><b>Tier 1</b></td><td>主体参考图 + 文本</td><td>样例式</td><td>随输入而定</td><td>生成器自由解释</td></tr>
-            <tr><td><b>Tier 2</b></td><td>多图、参考视频、音频、定时文本、提取的姿态/深度</td><td>样例/对齐</td><td>随输入而定</td><td>生成器路由解释</td></tr>
-            <tr><td><b>Tier 3a</b></td><td>外部构造的结构代理（白盒、G-buffer、代码、仿真）</td><td>帧对齐</td><td><b>采样前预固定</b></td><td>外部片段规格</td></tr>
-            <tr><td><b>Tier 3b</b></td><td>实时游戏引擎 / 规则程序流式输出的结构块</td><td>帧对齐</td><td><b>因果流式更新</b></td><td>外部演化状态</td></tr>
-          </tbody>
-        </table>
-        <figure><img src="images/fig04_ladder.png" alt="Figure 4" /><figcaption>图 4：从 Tier 0 到 Tier 3b，画面外观（A）与时空结构（S）的决定权逐步移交上游。来源决定是否进入 Tier 3，因果时序（而非 FPS）决定 3a vs 3b。</figcaption></figure>
-
-        <h2>三、谁来决定下一秒发生什么？三大驱动场景</h2>
-        <figure><img src="images/fig07_domains.png" alt="Figure 7" /><figcaption>图 7：同一个“红球撞蓝球”镜头，在影视创作（导演定夺）、交互世界与游戏（引擎定夺）、具身与物理仿真（仿真器供数据、真实场景定成败）下形成三条闭环。</figcaption></figure>
+        <figure><img src="images/fig01_teaser.png" alt="图 1：外部规格在生成式视频渲染中的演进" /><figcaption>图 1：计算机图形学用半个世纪将“构建场景”与“渲染像素”分开；早期文生视频将其合二为一，而 2026 年的前沿系统正沿着规格阶梯（T0 → T3b）把二者重新拆开，让视频模型从“凭空编造内容”转向“忠实渲染外部规格”。</figcaption></figure>
+        <hr style='border:0;border-top:1px solid #e2dcd0;margin:22px 0;'/>
+        <h2>一、为什么是现在？为什么不直接光栅化？2026 到底新在哪里？</h2>
+        <p>计算机图形学用半个世纪建立了一条铁律：<b>先建场景，再渲染像素</b>。美术、物理仿真器或游戏引擎负责决定画面里有什么、物体怎么运动、规则如何演进，渲染器只负责把场景投影成像素。早期的 Text-to-Video 模型把“编剧、导演、物理引擎、渲染器”全部揉进了同一个黑盒网络——这带来惊人的开放想象力，但也立刻撞上了三堵现实高墙：</p>
         <ol>
-          <li><b>影视与短剧创作（T1 / T2 / T3a）</b>：核心痛点是“只改一处、其余锁定”的改稿成本。Seedance 2.5、Kling 4.0 已原生支持白盒参考；World Narrative Model、VOL-Agent 由 Agent 建可编辑 3D 预演。</li>
-          <li><b>交互世界与游戏（T3b）</b>：玩家移除蓝球后，引擎状态必须压过视频缓存。Matrix-Game 4.0、EdenLive、M2R、MemoRenderer、GameWM、CWM 2.0、Wizard、BoxWorld 正将引擎状态与像素渲染彻底解耦。</li>
-          <li><b>物理仿真与具身智能（T3a + 真实闭环）</b>：仿真器保轨迹、渲染器补写实 Sim-to-Real；真机执行时仍需真实相机反馈验证接触成败。</li>
+        <li><b>物理交互脆弱</b>：端到端视频模型擅长画“看起来像”的画面，却很难真正推演因果边界。在 FlipTest 反事实物理探针上（毫米级初始偏移就会反转最终物理结局），最强闭源模型 Gemini Omni Flash 1.1 的配对准确率只有 <b>18.3%</b>（低于随机猜测的 25%），Cosmos 3-Super 只有 <b>13.7%</b>；</li>
+        <li><b>长时记忆与几何漂移</b>：镜头转开再转回来，角色衣着、场景布局和房间结构经常悄悄变样。StrideWorld 在静态场景下将 3D 点锚定到真值深度后发现，<b>15 个开源交互世界模型中有 14 个会在相机移动时发生场景几何形变</b>；</li>
+        <li><b>改稿成本极高</b>：在真实创作里，导演很少满足于“随机抽一个好看的镜头”，更多时候要的是“把撞击延后半秒，其余斜坡、灯光和机位全部锁死”。靠重写提示词反复抽卡，成本居高不下。</li>
         </ol>
-
-        <h2>四、深入渲染器内部：注入、训练、流式与评测</h2>
-        <h3>1. 四类条件注入通路与“选择性阅读”</h3>
-        <figure><img src="images/fig11_injection.png" alt="Figure 11" /><figcaption>图 11：全部 54 个 Tier-3 系统的注入方式归纳为输入/特征融合（18）、平行控制分支（13）、上下文序列拼接（H3 参考序列 14 + 其他 4）、交叉注意力（3）等。</figcaption></figure>
-        <p>真正的难点在于<b>选择性阅读</b>：既要服从代理轨迹，又不能照抄灰模阴影或僵硬动作。WorldDraft 与 ProxyGenBench 均证实<b>代理并非越精细越好</b>（Precision–Completion Trade-off）。</p>
-
-        <h3>2. 实时流式系统：表面索引记忆、摆脱 3D VAE 与端到端延迟</h3>
-        <figure><img src="images/fig15_latency.png" alt="Figure 15" /><figcaption>图 15：稳态 FPS 不等于交互延迟。输入到光子延迟受限于 Chunk 时长与 3D VAE 编解码阻塞。</figcaption></figure>
+        <p>于是，在 2026 年下半年，一股极具爆发力的工程浪潮迅速汇聚：<b>把“世界状态、物理规则、时空布局与交互逻辑”移回上游的导演、Coding Agent、游戏引擎或物理仿真器，让视频模型退居下游，专门充当“生成式渲染器（Generative Renderer）”——忠实保住外部规格已经定死的内容，用强大的视频先验补全材质、光照、布料、毛发等未指定细节。</b></p>
+        <figure><img src="images/fig02_metro.png" alt="图 2：四条技术谱系汇聚与 2026 下半年 Tier-3 生成式渲染器爆发" /><figcaption>图 2：2016–2026 四条研究脉络（LLM 场景编写、主体与多参考 R2V、图形与缓存合成、交互动作世界模型）在 2026 年 8–11 月汇聚成 Tier-3 生成式渲染器终端。全书收录的 54 个 Tier-3 系统中，有 36 个集中涌现于 8 月中旬之后，仅 10 月单月就出现 18 篇。</figcaption></figure>
+        <p>读到这里，图形学背景的读者往往会立刻追问两个尖锐问题：</p>
+        <h3>追问 1：既然 3D 场景已经在外部建好了，为什么不直接光栅化或路径追踪？</h3>
+        <p>答案核心在于<b>资产成本</b>。传统光栅化/路径追踪必须喂给管线完整成品资产——高精度雕刻模型、UV 贴图、骨骼绑定、布料/毛发物理参数、手动打光。而在 Agent 时代，CineRecon 与 VibePrevisBench 的评测共同发现：<b>强迫 Coding Agent 去雕琢精细网格，反而会拉低它的相机控制和动态建模准确率</b>。</p>
+        <p>如果下游接的是生成式渲染器，上游只需要提供极廉价的<b>白盒灰模（clay block-out）、胶囊体、3D 包围盒或粗糙代码预演</b>，就能把表面质感、次级动态与光影全部交给视频先验补全。在“只看一次”的影视与短剧镜头中，这种轻资产优势最为显著；即便在资产可长期摊销的商业游戏里，GameWM 也证明：把底层规则和胶囊碰撞留在引擎里，视频模型就能配合一张 2D 角色设定图和技能文本，把同一套引擎机制泛化成无数无需手工绑骨和逐帧动画的新角色交互。</p>
+        <h3>追问 2：2023 年就有 ControlNet + AnimateDiff 了，2026 这波到底新在哪里？</h3>
+        <p>基础的“3D 导出深度/边缘图 → 扩散模型出片”确实不是新概念，2023 年社区工作流和 GPT4Motion 就已经跑通。2026 年真正拉开代差的，是<b>从一次性静态控制图迈向了三件新事物</b>：</p>
         <ul>
-          <li><b>实体/表面索引外观记忆</b>：Mallea、MemoRenderer 与 NVIDIA M2R 将外观纹理或干净 KV 直接绑定到引擎实例与物体局部表面网格（M2R 在 8,001 帧长滚出下显存 &lt;45 GiB，物体持久性 91.5 vs AgentGarten 34.7）。</li>
-          <li><b>瓦解 3D VAE 瓶颈</b>：轻量编解码器（TAEHV、LightTAE、M2R FastVAE）与无解码器/原生像素头（DWD、PixVid、JVT）正消除多帧打包延迟地板。</li>
-          <li><b>三阶段遵循度评测</b>：系统梳理 30 个基准（规格构造 / 规格渲染 / 终局体验），提出跨全阶梯反事实泄露率与四项诊断实验。</li>
+        <li><b>持久化的可执行世界状态</b>：上游不再是导完就扔的静态图，而是跨回合持续演化、可编辑、可校验的程序或游戏引擎；</li>
+        <li><b>商业旗舰原生支持白盒代理</b>：Seedance 2.5、Kling 4.0、MiniMax-H3 等直接把未贴图 3D 粘土视频纳入原生多模态参考接口；</li>
+        <li><b>少步因果实时流式渲染</b>：借助交互世界模型孕育出的因果蒸馏、流式 KV 缓存与轻量编解码技术，Tier-3b 渲染器开始在单卡上跑出 25–83 FPS 的实时交互。</li>
         </ul>
+        <hr style='border:0;border-top:1px solid #e2dcd0;margin:22px 0;'/>
+        <h2>二、核心理论骨架：规格阶梯、两道硬边界与“选择性条件化”</h2>
+        <p>过去的可控视频综述大多按输入张量类型（深度、边缘、骨架、轨迹、相机）平铺分类，但这掩盖了系统设计的本质差异。我们在第 2 章提出了一套按 <b>覆盖度（Coverage）、约束精度（Precision）、规格时序（Timing）与状态权威（State Authority）</b> 组织的五级<b>规格阶梯（The Specification Ladder）</b>：</p>
+        <table>
+        <thead>
+        <tr><th>层级</th><th>外部输入规格</th><th>约束精度</th><th>规格时序</th><th>状态权威归属</th></tr>
+        </thead>
+        <tbody>
+        <tr><td><b>Tier 0</b></td><td>文本提示词 / LLM 改写脚本</td><td>描述式（Described）</td><td>随输入而定</td><td>生成器自由解释</td></tr>
+        <tr><td><b>Tier 1</b></td><td>主体参考图 + 文本</td><td>样例式（Exemplified）</td><td>随输入而定</td><td>生成器自由解释</td></tr>
+        <tr><td><b>Tier 2</b></td><td>多图、参考视频、音频、定时文本、从录屏提取的姿态/深度</td><td>样例式 / 对齐（源自录屏）</td><td>随输入而定</td><td>生成器路由与解释</td></tr>
+        <tr><td><b>Tier 3a</b></td><td>外部构造的结构代理（白盒、G-buffer、场景代码、仿真）</td><td>帧对齐（Frame-aligned）</td><td><b>采样前预固定（Pre-fixed）</b></td><td>外部片段规格</td></tr>
+        <tr><td><b>Tier 3b</b></td><td>实时游戏引擎 / 规则程序流式输出的结构块</td><td>帧对齐（Frame-aligned）</td><td><b>生成中因果流式更新（Streamed）</b></td><td>外部演化世界状态</td></tr>
+        </tbody></table>
+        <figure><img src="images/fig04_ladder.png" alt="图 4：视频生成的五级规格阶梯" /><figcaption>图 4：沿着规格阶梯从 T0 攀升至 T3b，外观（A）与时空结构（S）两类内容因子的决定权逐步移交上游。</figcaption></figure>
+        <p><b>这套阶梯划清了两条极容易混淆的边界：</b></p>
+        <ol>
+        <li><b>决定能否进入 Tier 3 的是“来源（Provenance）”，而不是张量长相</b>：从一段真实视频里提取出的深度图或人体骨架，虽然和引擎导出的张量长得一模一样、也是帧对齐的，但它只是在回放一段不可编辑的录屏，背后没有可修改、可重演的外部世界，因此仍属于 <b>Tier 2</b>。</li>
+        <li><b>区分 Tier 3a 与 3b 的是“因果时序”，与推理帧率完全正交</b>：把一个预固定片段渲染器蒸馏到 60 FPS，它没有在线演化状态闭环，依然是 <b>Tier 3a</b>；反之，一个实时对接游戏引擎、但每帧耗时约 1 秒（1 FPS）的因果渲染器（如 FrameDiffuser），依然属于 <b>Tier 3b</b>。</li>
+        </ol>
+        <h3>全阶梯共享的同一核心难题：选择性条件化与“精度–补全权衡”</h3>
+        <p>无论是 Tier 1 的一张人物肖像，还是 Tier 3 的一段灰模白盒，渲染器面临的其实是同一个数学合约问题：</p>
+        <ul>
+        <li><b>保住该保的（D(\mathcal{C})）</b>：肖像锚定五官与衣着，白盒锚定空间布局、遮挡关系与关键事件时间；</li>
+        <li><b>放开该放的（\bar D(\mathcal{C})）</b>：肖像里的影棚打光、僵硬站姿和纯色背景绝不能原样抄过来；白盒里的平板灰模材质和机械关键帧动作绝不能照搬进成片。</li>
+        </ul>
+        <p>如果条件“过界”，就会发生<b>外观泄露（Leakage）与复制粘贴失败</b>。综述重点提炼了一条贯穿后续多章的实证规律——<b>精度–补全权衡（Precision–Completion Trade-off）</b>：<b>代理并非越精细越好</b>。更细的代理固然能更紧地钉死几何，但也压缩了视频先验自由补全的空间，并把更多原始底色和僵硬运动带进输出。在 WorldDraft 上，当草稿颜色与文本要求冲突时，Wan2.1-VACE 的源色泄露率高达 <b>64%</b>，即便在最新的 Wan3.0 和 MiniMax-H3 上仍分别有 <b>27.4%</b> 和 <b>28.6%</b>；在 ProxyGenBench 上，Seedance 2.5 和 Kling 4.0 虽然单看动作转移准确率能飙到 1.000，但在 12 项关键 Preserve 约束<b>同时全部通过</b>的严格指标下，五家前沿模型的全通过率也只有 <b>7.2%–17.4%</b>。</p>
+        <hr style='border:0;border-top:1px solid #e2dcd0;margin:22px 0;'/>
+        <h2>三、谁来决定下一秒发生什么？三大驱动域的闭环逻辑</h2>
+        <p>为了把抽象框架落到真实世界，第 3 章用同一个极简镜头贯穿三大应用域——<b>“一颗红球滚下斜坡，撞开挡在出口处的蓝球”</b>——看清是谁掌握了最终决定权：</p>
+        <figure><img src="images/fig07_domains.png" alt="图 7：三大应用域的闭环决策结构" /><figcaption>图 7：同一个斜坡镜头在三大场景下分化出三条闭环：影视创作由导演定夺改稿，交互世界由引擎定夺状态，具身智能由仿真器产数据、由真实物理桌面定夺抓取成败。</figcaption></figure>
+        <h3>1. 影视与短剧创作：导演（与导演 Agent）定夺 → T1 / T2 / T3a</h3>
+        <p>核心痛点是<b>局部精准改稿的成本</b>（把蓝球微调右移、让撞击晚半秒，而斜坡与机位纹丝不动）。在多镜头短剧中，单镜好看远远不够：腾讯混元等团队的 DramaChain Bench 显示，人工评审给全流程生成的单个镜头打 <b>3.23–4.00 分</b>（5 分制），但拼成完整剧集后连贯性暴跌到 <b>1.67 分</b>。因此前沿流程正在迅速向 Agent 建 3D 预演 + 视频模型渲染收敛（如 World Narrative Model、VOL-Agent 加入 Blender 白盒后 Gemini 评分从 <b>3.745 升至 4.149</b>，以及 Seedance 2.5 / Kling 4.0 原生吃白盒参考）。</p>
+        <h3>2. 交互世界与游戏：引擎与可执行程序定夺 → T3b</h3>
+        <p>玩家如果在碰撞前主动移走了蓝球，镜头移开再转回时，世界必须记得蓝球已经不在了。在 Matrix-Game 4.0 的追逐模式中，两段当前画面几乎一模一样的驾驶片段，最终胜负取决于引擎内部一个外人看不见的 5 秒倒计时。实测差距极为悬殊：在实体与状态规则评测上，拥有显式外部状态的引擎驱动系统大幅碾压隐式模型（CombatStateBench 98% vs. 8%，BoxWorld 97.3% vs. 16.2%）。不过外部状态也并未彻底消灭记忆问题——在 OPIS 多目标记忆评测上，8 个生成模型在“物体是否存在”上拿到 85.6–93.5 分，但在“是不是同一个物体”的身份持久性上骤降到 <b>28.1–36.9 分</b>。</p>
+        <h3>3. 物理仿真与具身智能：仿真器定轨迹，真实物理桌面定成败 → T3a + 真实闭环</h3>
+        <p>在训练数据侧，仿真器保证动力学轨迹，生成式渲染器负责跨过 Sim-to-Real 视觉鸿沟：Cosmos-Transfer2.5 增强使抓取策略成功率从 1/30 升至 24/30，RoboRender 将 8 项真机任务平均成功率从 <b>10% 拉升到 71%</b>，SimPWM 同步仿真物体后把漏抓率从 <b>54% 压到 38%</b>。但在真机闭环控制侧，<b>预测视频绝不能当作执行成功的证据</b>：机械爪在视频里看似抓起了球，现实中可能只是擦到了边缘——LingBot-VA 一旦依据过期预测帧做长程决策，成功率会从 <b>85.6% 暴跌到 32.9%</b>；Fast-WAM 干脆只在训练期用视频预测做辅助信号，推理期直接丢弃未来视频生成。</p>
+        <hr style='border:0;border-top:1px solid #e2dcd0;margin:22px 0;'/>
+        <h2>四、深入渲染器工程栈：接口、注入、训练、流式与评测</h2>
+        <p>不同于偏重上层 Agent 编排的综述，第 4–8 章完整拆解了外部规格进入视频模型之后发生的全部工程环节：</p>
+        <h3>1. 条件接口与四类架构注入位点（Ch. 4–5）</h3>
+        <p>在接口形态上，<b>导出控制图</b>（深度/法线/语义/G-buffer）边界清晰、遗漏显式，但需要上游逐通道导出；<b>直接白盒视频</b>零额外导出器、天然复用现有视频管线，却把“分辨哪些像素是权威结构、哪些是灰模杂讯”的理解重担压给了视频模型。</p>
+        <p>在架构内部，我们将全部 54 个 Tier-3 系统的注入方式归纳为四大通路（图 11）：</p>
+        <ul>
+        <li><b>输入 / 特征融合（18 个）</b>：直接在 patch embedding 或潜空间通道拼接/相加（如 Matrix-Game 4.0 的 148 通道拼接、AlayaRenderer-Flash、EdenLive、M2R、MemoRenderer）；</li>
+        <li><b>平行控制分支 / Adapter（13 个）</b>：ControlNet 式复制块或独立模态分支（如 Cosmos-Transfer1、Programmable WM、VerseCrafter、DAR）；</li>
+        <li><b>上下文序列拼接（18 个）</b>：其中 <b>14 个</b>直接复用 MiniMax-H3 的原生 Ref2VA 参考序列（如 CWM、CWM 2.0、SolarRenderer、GameWM、StreamRender-H3 等，全部诞生于 2026 年 8 月底之后），另 <b>4 个</b>采用其他上下文布局（如 AgentGarten、RGBX-Next、Fight World Model、ContextRenderer）；</li>
+        <li><b>交叉注意力（3 个）</b>：面向稀疏对象列表与历史条件读取（如 BoxWorld、Magpie、PlayGen2）；另有 1 个免训练反演（ProxyUp）与 1 个未公开（Mallea）。</li>
+        </ul>
+        <figure><img src="images/fig11_injection.png" alt="图 11：条件注入的四类架构位点" /><figcaption>图 11：四类架构注入位点决定了条件如何进入主干，但能否准确执行仍取决于时空对齐、类型标识、区域掩码与去噪时间步调度。</figcaption></figure>
+        <p>一个极具启发性的发现整理在附录 C：<b>Tier 1–2（主体参考）与 Tier 3（结构代理）独立演化出了五类完全镜像的防过界解药</b>——时间步错峰注入（Tier 3 偏高噪早期定骨架、Tier 1–2 偏低噪后期定身份）、DINOv3 去外观特征、区域掩码空间绑定、打破同片段配对捷径、以及显式文本/位置角色声明。</p>
+        <h3>2. 数据对齐、因果训练与“不损控制”的少步蒸馏（Ch. 6）</h3>
+        <ul>
+        <li><b>数据对齐胜过盲目堆量</b>：SolarRenderer 在半分辨率数据消融中发现，混入错位的 WildWorld 包围盒会让结构分从 47.4 掉到 46.6，而把高质量对齐数据砍到只剩 1/10，各项指标波动不超过 0.2。</li>
+        <li><b>因果训练防“历史压倒当前”</b>：单靠因果注意力掩码无法阻止自回归模型迷信过去画面、忽略引擎刚下发的突变状态。主流做法包括：训练时区分干净历史、含噪当前块与干净当前代理（EdenLive / AgentGarten）；标注严格遵守训练期可见性，不把未来动作写进因果阶段的 caption（CWM 2.0）；写回 KV 缓存时执行一次不带旧代理的零噪前向，避免过期结构残留在缓存里（Matrix-Game 4.0 / MemoRenderer）。</li>
+        <li><b>少步蒸馏必须显式护住控制力</b>：普通分布匹配蒸馏（DMD）在提速的同时会严重侵蚀结构遵循度——SolarRenderer 中普通 DMD 令综合 Elo 从 1024 暴跌到 <b>820</b>，加入结构引导的分布匹配（w=1.5）才拉升至 <b>1156</b>；GameWM 也发现小尺寸 4 步学生模型能保住人物长相，却会丢掉精确的受击时序。</li>
+        </ul>
+        <h3>3. 实时流式系统：表面索引记忆、瓦解 3D VAE 与端到端延迟（Ch. 7）</h3>
+        <p>对于实时交互的 Tier-3b 渲染器，<b>稳态 FPS 绝不等于玩家真实感受到的响应延迟</b>（图 15）。一次按键从按下到像素呈现在屏幕上的<b>输入到光子延迟</b>：</p>
+        <blockquote style='font-family:var(--mono);text-align:center;'>T_{\text{ITP}} = T_{\text{align}} + T_{\text{chunk}} + T_{\text{enc}} + T_{\text{gen}} + T_{\text{dec}} + T_{\text{present}}</blockquote>
+        <p>即便模型算力跑满 30+ FPS，如果一个 Chunk 就要攒 20 帧（如 Magpie 录制 20 帧白盒块耗时 0.83 s），端到端延迟仍会高达 ~1.55 s。</p>
+        <figure><img src="images/fig15_latency.png" alt="图 15：分块因果渲染的输入到光子延迟时间轴" /><figcaption>图 15：稳态吞吐只要求单块计算赶上播放节奏，而输入到光子延迟 T_{\text{ITP}} 受 Chunk 时长与 3D VAE 解码时间硬性托底。</figcaption></figure>
+        <p>2026 下半年，Tier-3b 流式工程在三条战线上同时突围：</p>
+        <ul>
+        <li><b>把“视觉记忆”绑定到“世界状态”</b>：视觉记忆不是世界状态，而应该由世界状态来索引。除了传统的时间滑窗和相机位姿检索，<b>Mallea</b>（外部物体纹理库）、<b>MemoRenderer</b>（引擎实例 + 规范表面单元 KV 库）与 NVIDIA 的 <b>M2R</b>（物体局部坐标系网格表面 KV，每新 token 仅额外读 ≤2 个表面 token，8,001 帧超长滚出显存稳低于 45 GiB，HSSD 物体持久性达 <b>91.5 vs. AgentGarten 34.7</b>）率先打通了实体/表面索引记忆。不过，<b>当引擎销毁一个物体时如何主动擦除其记忆</b>，目前三者均未完全解决。</li>
+        <li><b>瓦解 3D VAE 瓶颈</b>：一旦 DiT 蒸馏到 1–4 步，3D VAE 编解码瞬间成为头号延迟和显存杀手。行业正沿两条路径突围：一是轻量/剪枝因果编解码器（TAEHV、LightTAE、AlayaRenderer-Flash 共享轻量 G-buffer 编码器把帧率从 6.3 提到 31.54 FPS、M2R FastVAE 将帧率从 19.2 提到 <b>41.1 FPS</b>）；二是彻底抛弃 3D VAE 解码器乃至整个自编码器的<b>直接像素头与原生像素空间 DiT</b>（DWD、PixVid、JVT、U-JiT），一举打破时间 4× 打包造成的延迟地板。</li>
+        <li><b>代表系统实测速览（各自硬件与测量边界，详见论文 Table 13）</b>：Matrix-Game 4.0（单卡 RTX 5090 1 步达 <b>83.4 FPS / 112 ms</b> 按键到帧延迟）、EdenLive 5B（单卡 H100 <b>73.52 FPS</b>）、M2R（单卡 GB200 2 步 <b>41.1 FPS / 0.19 s</b>）、AgentGarten（单卡 H100 <b>&gt;35 FPS</b>）、AlayaRenderer-Flash（单卡 H200 <b>31.54 FPS</b>）、MemoRenderer（单卡 H100 <b>25.95 FPS</b>）、CWM 2.0（8 卡 768p <b>18.0 FPS</b>）。</li>
+        </ul>
+        <h3>4. 三阶段遵循度评测：画质好 ≠ 听话（Ch. 8）</h3>
+        <p>综述系统整理了 <b>30 个评测基准</b>，沿流水线拆分为 <b>Stage 1（规格构造：Agent 建的场景对不对，8 个）→ Stage 2（规格渲染：视频模型有没有忠实画出给它的代理/参考，8 个，以 PROWBench、WorldDraft、ProxyGenBench、RenderBench、ProxyBench 为核心）→ Stage 3（终局视频与交互世界体验，14 个）</b>。</p>
+        <p>实证数据反复警示：<b>视觉质量指标不能代替遵循度评测</b>。在 PROWBench 开篇案例中，一段三个规定交互一个都没实现的视频，CLIP 得分反而高于全部实现的视频（24.51 vs. 22.29）；在 RigidBench 的 8 个模型上，更高的 SSIM 反而与更大的 3D 轨迹误差强正相关（r=0.89）。为此，我们在第 8 章形式化定义了跨全阶梯通用的<b>反事实泄露率 L_g</b>，并给出 4 项尚待补齐的诊断实验协议（接口充分性下界、状态突变响应滞后 \Delta、多源冲突仲裁、多分钟回访漂移）。</p>
+        <hr style='border:0;border-top:1px solid #e2dcd0;margin:22px 0;'/>
+        <h2>五、直面“存废激辩”：三方终局张力与六大开放方向</h2>
+        <p>当“视频基模自身越来越强”与“编程 Agent 直接写 3D 世界”同时加速，生成式渲染器究竟是过渡形态，还是长期基础设施？我们在第 9–10 章把正反证据彻底摊开，拒绝自说自话：</p>
+        <figure><img src="images/fig17_open_problems.png" alt="图 17：三方范式边界与六大未来研究方向" /><figcaption>图 17：(a) 2026 年底交互世界合成与视觉仿真的三方张力，以及视频模型在世界栈里的四种可能角色；(b) 六大具体未来研究方向。</figcaption></figure>
+        <h3>1. 左端对话：隐式端到端通用视频世界模型（Ch. 9 · Genie 4 / Cosmos 3）</h3>
+        <p>我们先把通用派的立场摆到最强——并且特别指出了正在发生的<b>收敛形态</b>：渲染器未必一定是独立小模型，像 <b>Seedance 2.5、Kling 4.0 以及附录中 14/54 个走 MiniMax-H3 原生参考序列的系统</b>，已经把“结构代理渲染”变成了通用视频基模里的一个<b>可选工作模式</b>。</p>
+        <p>即便如此，更强的视频先验本身依然无法凭空提供三样东西：<b>用户藏在脑海里的具体初始条件、离屏交互后的确定性状态、以及物理世界里的真实执行验证</b>。同时，外部化路线也绝非免费午餐——它把复杂度转移给了上游（Insight：外置动力学并没有消灭复杂度），带来代理构建开销（如 PhysLoop 单条估算 $29.37、耗时 7–12 分钟）以及自动评审被执行日志污染的风险（Don&#x27;t Read the Log 显示，三款开源 Qwen-VL 裁判一旦看到“工具调用成功”日志，会误放行 <b>78%–90%</b> 的失败视频，将重生成闭环推到裁判通过率 1.00 而人工真实通过率仅 0.28）。</p>
+        <p>因此，我们给出了<b>三条可证伪的折回条件</b>：</p>
+        <ol>
+        <li>隐式模型能在无外部状态下长期保持物体与因果物理一致（或把可执行代理完全吸收为训练期特权）；</li>
+        <li>纯文本与非对齐参考在空间和时序遵循度上追平帧对齐代理；</li>
+        <li>构造与维护外部代理的总成本超过直接采样更强生成器。</li>
+        </ol>
+        <p>站在 2026 年底的真实刻度上，前两条仍明确偏向渲染器路线：在 StEvo-Bench 的中断观测任务中，所有模型演化隐藏状态的成功率均<b>低于 10%</b>；在 WorldExam 上，显式 3D 重投影在相机控制上拿到 <b>97.33</b>，而最强语言驱动模型仅 <b>63.29</b>；而在固定同一个模型、仅开关代理输入的决定性对照中（ProxyGenBench），加入代理将动作转移准确率从 <b>0.894 直接推到 1.000</b>。</p>
+        <h3>2. 右端冲击：代码原生与工具调用代理（Ch. 10 · Claude Fable 5.2 / Code2Video / MeshAxiom）</h3>
+        <p>另一股同样猛烈的冲击来自右端：如果结构已经显式存在，为什么还要在运行时调用视频扩散？</p>
+        <ul>
+        <li>在教学动画、科研演示与动态图形领域，Code2Video、Paper2Video、VCode 已经让 Agent 直接写可执行代码或 SVG 逐帧绘制（VibeVideoBench 最强系统全核心需求满足率达 <b>76.3%</b>）；</li>
+        <li>前沿多模态编程代理如 <b>Claude Fable 5.2</b> 已能生成单文件、零外部资产的实时 HTML/WebGL2/WebGPU 交互 3D 浏览器世界，而 <b>MeshAxiom</b> 这类 Agent 原生低模资产栈进一步压低了显式建模成本；</li>
+        <li>在机器人操控上，工具调用代理不靠视频预测、直接读相机写代码，在仿真基准 RoboDojo Sim 上 Fable 5.2 拿到 <b>64.9%</b>，但在真实物理操作 WetLabs 上仍只有 <b>24.4%</b>（难题 0/60）——说明真实物理接触对“像素预测派”和“代码工具派”同样悬而未决。</li>
+        </ul>
+        <p>在这场三方拉锯中，视频模型最终究竟会定格为以下四种角色中的哪一种——<b>(i) 常驻逐帧生成式渲染器、(ii) 光栅化之上的轻量神经着色与光照层（如 DLSS 5）、(iii) 离线资产与预演生成器、还是 (iv) 仅作训练期先验、推理期丢弃</b>——将取决于资产复用周期与跨范式共享任务上的总成本实测。</p>
+        <p>围绕这一格局，综述最后提炼了<b>六大具体研究方向</b>：</p>
+        <ol>
+        <li><b>统一、最小充分的接口合约与多参考路由</b>（含运行中粗/细代理动态切换）；</li>
+        <li><b>实体索引的长时外观记忆</b>（攻克“销毁物体即擦除记忆”）；</li>
+        <li><b>程序化代码与轻量神经渲染的混合栈</b>（按物体/区域自适应分工）；</li>
+        <li><b>面向消费级硬件的亚分块、去 VAE 交互服务栈</b>；</li>
+        <li><b>交互预算内的在线闭环校验与跨范式真值基准</b>；</li>
+        <li><b>音画同步、多玩家多视角一致性与合规版权数据治理</b>。</li>
+        </ol>
+        <hr style='border:0;border-top:1px solid #e2dcd0;margin:22px 0;'/>
+        <h2>六、结语与资源直达</h2>
+        <p>写下这篇 82 页综述，不是为了押注某一条路线必胜，而是希望在视频模型、游戏引擎、图形管线与编程代理剧烈交汇的 2026 年底，<b>把接口、机理、工程代价与可证伪的检验标准一一刻在石头上</b>。无论未来走向独立渲染器、通用基模的可选渲染模式，还是程序化代码与神经着色的深度混合，把视频模型打造成<b>可靠、可控、可验证的渲染基础设施</b>，都需要整个社区共同攻克这些接口与系统的硬骨头。</p>
+        <p>欢迎访问我们的交互式官网与开源仓库，体验 3D Proxy/Render 实时对比、交互式四脉络演化地图与 347 篇一键 BibTeX 文献库：</p>
+        <ul>
+        <li><b>交互式官网（Survey Hub）</b>：<a href="https://genrender-hub.github.io/" target="_blank">https://genrender-hub.github.io/</a></li>
+        <li><b>Awesome 论文库（含官方主页/代码/CSV）</b>：<a href="https://github.com/GenRender-Hub/Awesome-Generative-Renderers" target="_blank">https://github.com/GenRender-Hub/Awesome-Generative-Renderers</a></li>
+        <li><b>联系作者</b>：Xinye Li (<code>xyli@se.cuhk.edu.hk</code>)</li>
+        </ul>
+        <p><i>如果你正在从事视频生成、世界模型、神经渲染、图形引擎或 Agentic 3D 场景构建，欢迎 Star、转发、提 PR 补充最新工作，一起维护这份活的技术刻度！</i></p>
+      </article>
+    </section>
 
-        <h2>五、三方终局格局：隐式世界模型、生成式渲染器、代码原生世界</h2>
-        <figure><img src="images/fig17_open_problems.png" alt="Figure 17" /><figcaption>图 17：(a) 2026 年底视觉世界合成的三方张力与视频模型的四种潜在角色；(b) 六大开放研究方向。</figcaption></figure>
-        <p>第 9–10 章直面左右两端竞争路线：左端是 <b>Genie 4 / Cosmos 3</b> 隐式世界模型（以及把代理收编为可选模式的 Seedance 2.5 / Kling 4.0 / MiniMax-H3），右端是 <b>Claude Fable 5.2 / Code2Video / MeshAxiom</b> 这类直接写 WebGL/代码、完全绕过视频扩散的代码原生阵营。论文给出三条可证伪的折回条件与六大未来研究方向，欢迎同行在官网与开源社区继续探讨！</p>
+    <!-- ==================== TAB: MEDIA SUBMISSIONS (QBITAI / SYNCED / AI_ERA) ==================== -->
+    <section class="pane" id="pane-media_sub">
+      <div class="section-note" style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;">
+        <span><b>三大 AI 媒体学生投稿实操提醒：</b>切忌同时向多家承诺“独家”；建议先挑一家优先首发（最推荐<b>机器之心 AIxiv</b> 或 <b>量子位</b>），48 小时无回复再转投，或明确写明“非独家”。投稿附件建议附 Word (.docx) + 高清配图。</span>
+        <a class="copy-btn" href="Media_Submissions_Kit.md" download style="text-decoration:none;">⬇ 下载三家完整投稿包 .md</a>
+      </div>
+
+      <article class="post-card">
+        <div class="post-head">
+          <div class="post-title"><span class="tag">机器之心 · AIxiv</span> 邮箱：<code>z@jqzx.ai</code>（发前核对最新 AIxiv 文首）</div>
+          <div class="post-actions">
+            <button class="copy-btn secondary" data-copy-text="【AIxiv 投稿】港中文等18校82页综述：Video Models as Generative Renderers（梳理347篇文献与72个系统）">复制主题</button>
+            <button class="copy-btn" data-copy="mail-jqzx">复制投稿信</button>
+          </div>
+        </div>
+        <pre class="post-body" id="mail-jqzx">机器之心 AIxiv 专栏编辑老师您好：
+
+我是香港中文大学博士生李昕烨（Xinye Li），代表来自香港中文大学、香港科技大学（广州）、上海交通大学、中科院自动化所、复旦大学、新加坡国立大学等 18 所高校与研究机构的 42 位作者团队，向 AIxiv 专栏投稿一篇 82 页全景综述解读稿件：
+
+- 论文标题：Video Models as Generative Renderers: Foundations, Interfaces, Systems, and Beyond
+- arXiv 链接：https://arxiv.org/abs/2612.xxxxx（arXiv:submit/8458191）
+- 交互式官网：https://genrender-hub.github.io/
+- Awesome 论文库：https://github.com/GenRender-Hub/Awesome-Generative-Renderers
+- 独家说明：本稿目前优先向机器之心 AIxiv 投递（首发 / 可协商排期）
+
+【核心看点】
+过去半年，视频生成与世界模型在逐渐推演物理规律，基模的原生视觉能力在重塑生成边界。当两条路径走向交叉、融合，甚至引发存废的激辩时，我们写下这篇 82 页 Survey，系统梳理 347 篇核验文献、72 个代表系统（含 54 个 Tier-3 结构条件渲染器，其中 36 篇集中爆发于 2026 年 8–11 月）与 30 个评测基准：
+1. 提出按覆盖度、精度、时序与状态权威划分的五级「规格阶梯（T0–T3b）」，厘清 Tier 3a/3b 的因果时序边界；
+2. 深入渲染器内部工程栈（四类注入通路、选择性阅读与精度-补全权衡、不损控制的少步蒸馏、实体/表面索引 KV 记忆、去 3D VAE 延迟优化与三阶段遵循度评测）；
+3. 直面左端隐式世界模型（Genie 4 / Cosmos 3）与右端代码原生世界（Claude Fable 5.2 / Code2Video）的三方张力，给出 3 条可证伪折回条件与 6 大开放方向。
+
+完整中文解读稿（约 3,000 字，含配图建议）与高清配图已随附件附上，欢迎老师审阅指导！如需补充材料或沟通改稿，可随时邮件或微信联系。
+
+联系人：李昕烨（香港中文大学）
+邮箱：xyli@se.cuhk.edu.hk
+微信：[填入微信号]</pre>
+        <div class="media-hint">📝 配套正文：直接使用「公众号长文」页的 <b>精简版 MD (3000字)</b>（学术严谨，最贴合 AIxiv 风格）</div>
+      </article>
+
+      <article class="post-card">
+        <div class="post-head">
+          <div class="post-title"><span class="tag gold">量子位 · QbitAI</span> 邮箱：<code>ai@qbitai.com</code>（主题必带【投稿】）</div>
+          <div class="post-actions">
+            <button class="copy-btn secondary" data-copy-text="【投稿】3个月狂出36篇！港中文等18校82页综述把「生成式渲染器」彻底讲透">复制主题</button>
+            <button class="copy-btn" data-copy="mail-qbit">复制投稿信</button>
+          </div>
+        </div>
+        <pre class="post-body" id="mail-qbit">量子位编辑老师您好：
+
+我是香港中文大学博士生李昕烨（Xinye Li），想向量子位投稿一篇关于 2026 下半年视频生成与世界模型新趋势的 82 页全景综述解读（港中文、港科大广州、上交、中科院自动化所、复旦、NUS、清华、北大、港大、人大、南大等 18 所高校 42 位学者联合完成）。
+
+过去半年，视频生成与世界模型在逐渐推演物理规律，基模的原生视觉能力在重塑生成边界。当两条路径走向交叉、融合，甚至引发存废的激辩时，我们写下这篇 Survey，试图在这场“重构现实”的浪潮中，留下技术演进的真实刻度。
+
+【为什么适合量子位读者】
+1. 现象极抓人：全书梳理的 54 个 Tier-3 结构条件生成式渲染器中，有 36 个集中在今年 8 月中旬到 11 月底爆发（10 月单月 18 篇），涵盖 Matrix-Game 4.0（单卡 RTX 5090 跑 83 FPS）、EdenLive、NVIDIA M2R（41 FPS）、MemoRenderer、GameWM、CWM 2.0、Seedance 2.5、Kling 4.0 等几乎全部最新热门工作；
+2. 切入点反直觉：正面回答“既然 3D 场景在外部建好了，为什么不直接光栅化？”、“为什么代理不是越精细越好？”、“FPS 高为什么玩起来还是卡？”；
+3. 三派终局直球对决：把左端 Genie 4 / Cosmos 3、中间生成式渲染器、右端 Claude Fable 5.2 / Code2Video 拉到同一张台面，给出 3 条可证伪折回条件。
+
+- 论文链接：https://arxiv.org/abs/2612.xxxxx（arXiv:submit/8458191）
+- 交互式官网（含 3D 白盒/写实渲染拖动卷帘对比）：https://genrender-hub.github.io/
+- Awesome 论文库：https://github.com/GenRender-Hub/Awesome-Generative-Renderers
+
+随信附上专为量子位风格撰写的 2,400 字解读稿、15 秒高清宣传片与 7 张高清配图（编辑老师可自由调整标题和导语），期待您的回复！
+
+联系人：李昕烨（CUHK）
+邮箱：xyli@se.cuhk.edu.hk
+微信：[填入微信号]</pre>
+        <div class="media-hint">📝 配套量子位专属快节奏 2,400 字定制稿已收入 <code>Media_Submissions_Kit.md</code>（点顶部按钮直接下载）</div>
+      </article>
+
+      <article class="post-card">
+        <div class="post-head">
+          <div class="post-title"><span class="tag coral">新智元 · AI_era</span> 渠道：公众号/官网「寻求报道」表单（历史邮箱 <code>editorial@aiera.com.cn</code>）</div>
+          <div class="post-actions">
+            <button class="copy-btn secondary" data-copy-text="视频生成与世界模型+香港中文大学+李昕烨+非独家">复制标准标注</button>
+            <button class="copy-btn" data-copy="mail-aiera">复制投稿信</button>
+          </div>
+        </div>
+        <pre class="post-body" id="mail-aiera">新智元编辑老师您好：
+
+【投稿标注】视频生成与世界模型 + 香港中文大学 + 李昕烨 + [请填：独家 / 非独家]
+
+我们来自香港中文大学、港科大（广州）、上海交通大学、中科院自动化所、复旦大学、新加坡国立大学等 18 所高校的 42 位研究者，刚刚完成了一篇 82 页全景综述《Video Models as Generative Renderers: Foundations, Interfaces, Systems, and Beyond》（涵盖 347 篇验证文献、72 个代表系统与 30 个评测基准），并同步开源了交互式官网与 Awesome 论文库。
+
+过去半年，视频生成与世界模型在逐渐推演物理规律，基模的原生视觉能力在重塑生成边界。当两条路径走向交叉、融合，甚至引发存废的激辩时，我们写下这篇 Survey，试图在这场“重构现实”的浪潮中，留下技术演进的真实刻度。
+
+【新智元导读建议】
+当 Genie 4 押注全隐式世界模型、Claude Fable 5.2 直接手写 WebGL 3D 世界绕过视频扩散，Seedance 2.5、Kling 4.0、Matrix-Game 4.0、NVIDIA M2R 等 54 个系统却在 2026 下半年杀出第三条路——让视频模型退居下游，专注成为「生成式渲染器」。港中文等 18 校 42 位学者发布 82 页全景综述，用 347 篇文献与三条可证伪标尺，首次系统厘清这场视频生成与世界模型的路线大交锋！
+
+- 论文链接：https://arxiv.org/abs/2612.xxxxx（arXiv:submit/8458191）
+- 交互官网：https://genrender-hub.github.io/
+- Awesome 仓库：https://github.com/GenRender-Hub/Awesome-Generative-Renderers
+
+随信附上按新智元风格（导读 + 五大问题式小标题）撰写的 2,600 字解读稿与高清配图，期待老师审阅！
+
+联系人：李昕烨（香港中文大学）
+邮箱：xyli@se.cuhk.edu.hk
+微信：[填入微信号]</pre>
+        <div class="media-hint">📝 配套新智元“导读 + 五大问题式小标题”2,600 字定制稿已收入 <code>Media_Submissions_Kit.md</code></div>
       </article>
     </section>
 
@@ -551,7 +751,7 @@ We give 3 falsifiable fold-back conditions &amp; 6 open directions. PRs &amp; st
           <div class="post-title"><span class="tag">版本 A · 正式官宣</span> 学术克制、适合导师/同行转发</div>
           <div class="post-actions"><span class="char-cnt" data-cnt-for="mom-a"></span><button class="copy-btn" data-copy="mom-a">一键复制</button></div>
         </div>
-        <pre class="post-body" id="mom-a">和 18 所高校 42 位老师、同学一起完成了一篇 82 页的长篇综述：《Video Models as Generative Renderers: Foundations, Interfaces, Systems, and Beyond》，现已上线。
+        <pre class="post-body" id="mom-a">过去半年，视频生成与世界模型在逐渐推演物理规律，基模的原生视觉能力在重塑生成边界。当两条路径走向交叉、融合，甚至引发存废的激辩时，我们和 18 所高校 42 位老师、同学一起写下这篇 82 页 Survey——《Video Models as Generative Renderers: Foundations, Interfaces, Systems, and Beyond》，试图在这场“重构现实”的浪潮中，留下技术演进的真实刻度。
 
 过去几个月，视频生成与世界模型领域出现了一个非常清晰的分水岭：与其让单一视频模型硬扛物理、长时记忆与规则逻辑，越来越多系统开始把“世界状态与决策”上移到导演、Coding Agent、游戏引擎和物理仿真器，让视频模型专注做一件事——作为生成式渲染器，忠实执行外部规格，并用视觉先验补全其余细节。
 
@@ -650,15 +850,83 @@ We give 3 falsifiable fold-back conditions &amp; 6 open directions. PRs &amp; st
       </article>
     </section>
 
-    <!-- ==================== TAB 5: MEDIA KIT ==================== -->
+    <!-- ==================== TAB 5: ARXIV SUBMISSION METADATA ==================== -->
+    <section class="pane" id="pane-arxiv">
+      <div class="section-note" style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;">
+        <span><b>arXiv 投稿表单字段（已严格核验终稿：82 页 / 17 图 / 20 表 / 42 位作者 / 摘要 1,591 字符 &lt; 1,920 上限）：</b>点击右侧按钮逐项一键复制粘贴至 arXiv 提交页。</span>
+        <a class="copy-btn" href="GenRender-Survey-arxiv.zip" download style="text-decoration:none;">⬇ 下载 GenRender-Survey-arxiv.zip (40.0 MiB)</a>
+      </div>
+
+      <article class="post-card">
+        <div class="post-head">
+          <div class="post-title"><span class="tag">Title</span> 论文标题</div>
+          <div class="post-actions"><span class="char-cnt" data-cnt-for="arx-title"></span><button class="copy-btn" data-copy="arx-title">一键复制</button></div>
+        </div>
+        <pre class="post-body" id="arx-title">Video Models as Generative Renderers: Foundations, Interfaces, Systems, and Beyond</pre>
+      </article>
+
+      <article class="post-card">
+        <div class="post-head">
+          <div class="post-title"><span class="tag gold">Authors</span> 42 位作者（严格按封面最新顺序，无上标/符号）</div>
+          <div class="post-actions"><span class="char-cnt" data-cnt-for="arx-authors"></span><button class="copy-btn" data-copy="arx-authors">一键复制</button></div>
+        </div>
+        <pre class="post-body" id="arx-authors">Xinye Li, Liuzhou Zhang, Te Sun, Shipeng Luo, Lingshuai Lin, Yijie Jin, Zirui Lang, Guian Fang, Haoqin Hong, Xuyang Liu, Yuxuan Tian, Chaoran Feng, Yue Su, Enjun Du, Shihong Huang, Yuzhe Chen, Jiarui Chen, Jiaxin Fang, Kexu Cheng, Hanqing Wang, Xiangnan Wu, Jingwen Wu, Haojing Chen, Ye Huang, Zhenhao Zhang, Siyuan Li, Dengpeng Wu, Haodong Chen, Disen Lan, Yuanlei Wang, Tinghe Zhang, Wulin Xie, Shu Wu, Yan Huang, Yanbiao Ma, Shaofeng Zhang, Yuchao Gu, Kevin Qinghong Lin, Zhijie Deng, Fangqiang Ding, Linfeng Zhang, Wai Lam</pre>
+      </article>
+
+      <article class="post-card">
+        <div class="post-head">
+          <div class="post-title"><span class="tag plum">Abstract</span> 纯文本摘要（已清除 LaTeX 宏，符合 1,920 字符限制）</div>
+          <div class="post-actions"><span class="char-cnt" data-cnt-for="arx-abs"></span><button class="copy-btn" data-copy="arx-abs">一键复制</button></div>
+        </div>
+        <pre class="post-body" id="arx-abs">Computer graphics separates building a scene from rendering it into pixels, whereas early text-to-video models folded both tasks into one generator. Recent systems are separating them again: what a video contains and how it unfolds are increasingly specified upstream -- through detailed prompts, reference images and clips, or spatial proxies from artists, programs, game engines, and simulators -- leaving the video model to preserve what is specified and fill in the remaining visual detail. We call video models used this way generative renderers, and argue that video generation is shifting from open-ended content invention toward faithful conditional rendering. We organize external inputs along a specification ladder: text prompts (tier 0), subject references (tier 1), combinations of images, clips, audio, and timed text (tier 2), and externally constructed structure (tier 3), supplied as a fixed clip before generation (3a) or streamed from an evolving state (3b). Synthesizing over 340 works and comparing 72 representative systems across tiers 1-3, we examine why this shift is happening now (physics, memory, iteration cost), why completing coarse proxies generatively remains attractive where rasterization requires finished 3D assets, and what separates 2026 systems from 2023 pipelines: persistent programmatic state, native clay references in commercial models, and real-time streaming. We then review interfaces, proxy interpretation, training, streaming, adherence evaluation, and the conditions under which this separation would fold back toward end-to-end generation.</pre>
+      </article>
+
+      <div class="grid-2">
+        <article class="post-card">
+          <div class="post-head">
+            <div class="post-title"><span class="tag">Comments</span> 备注（页数 / 图表数 / 官网与仓库链接）</div>
+            <div class="post-actions"><span class="char-cnt" data-cnt-for="arx-comments"></span><button class="copy-btn" data-copy="arx-comments">一键复制</button></div>
+          </div>
+          <pre class="post-body" id="arx-comments">82 pages, 17 figures, 20 tables. Interactive Survey Hub: https://genrender-hub.github.io/ ; Awesome Paper List: https://github.com/GenRender-Hub/Awesome-Generative-Renderers</pre>
+        </article>
+
+        <article class="post-card">
+          <div class="post-head">
+            <div class="post-title"><span class="tag coral">Categories &amp; License</span> 推荐分类与协议</div>
+            <div class="post-actions"><button class="copy-btn" data-copy="arx-cat">一键复制</button></div>
+          </div>
+          <pre class="post-body" id="arx-cat">Primary: cs.CV (Computer Vision and Pattern Recognition)
+Cross-list: cs.GR (Graphics), cs.AI (Artificial Intelligence), cs.LG (Machine Learning)
+License: arXiv.org perpetual, non-exclusive license (or CC BY 4.0)</pre>
+        </article>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 6: MEDIA KIT ==================== -->
     <section class="pane" id="pane-media">
       <div class="section-note">
         <b>全套高清宣发素材：</b>所有配图已针对公众号、X、小红书优化至 180–240 DPI 高清 PNG（单张均 &lt; 2.5 MB，无压缩糊图）；另附官网 15 秒开场电影大片与 3D Proxy/Render 对比视频，可直接发 X 或小红书视频笔记。
       </div>
       <div class="media-grid">
         <div class="asset-card">
+          <div class="asset-thumb"><video src="GenRender_X_Promo_15s.mp4" controls playsinline></video></div>
+          <div class="asset-meta"><div><strong>15s X 官宣精剪宣传片（带字幕+卷帘+尾板）</strong><small>1920×1080 · 30fps · 立体声 · 8.6 MB</small></div><a class="copy-btn" href="GenRender_X_Promo_15s.mp4" download>下载 MP4</a></div>
+        </div>
+        <div class="asset-card">
           <div class="asset-thumb"><video src="videos/hero_opening.mp4" controls muted playsinline poster="videos/hero_opening_poster.jpg"></video></div>
-          <div class="asset-meta"><div><strong>开场 15s 电影宣传片</strong><small>1920×824 · H.264 + 音频 · X/小红书首推</small></div><a class="copy-btn" href="videos/hero_opening.mp4" download>下载 MP4</a></div>
+          <div class="asset-meta"><div><strong>原始无字幕 12s 电影开场</strong><small>1920×824 · H.264 + 音频</small></div><a class="copy-btn" href="videos/hero_opening.mp4" download>下载 MP4</a></div>
+        </div>
+        <div class="asset-card">
+          <div class="asset-thumb"><img src="images/github_org_logo_icon_light.png" alt="GitHub Org Logo Icon Light" /></div>
+          <div class="asset-meta"><div><strong>GitHub 组织头像 · 纯图标浅色版</strong><small>1024×1024 · 小尺寸最清晰</small></div><a class="copy-btn" href="images/github_org_logo_icon_light.png" download>下载 PNG</a></div>
+        </div>
+        <div class="asset-card">
+          <div class="asset-thumb"><img src="images/github_org_logo_stacked_light.png" alt="GitHub Org Logo Stacked Light" /></div>
+          <div class="asset-meta"><div><strong>GitHub 组织头像 · 图标+字标上下版</strong><small>1024×1024 · 浅纸底</small></div><a class="copy-btn" href="images/github_org_logo_stacked_light.png" download>下载 PNG</a></div>
+        </div>
+        <div class="asset-card">
+          <div class="asset-thumb"><img src="images/github_org_logo_icon_dark.png" alt="GitHub Org Logo Icon Dark" /></div>
+          <div class="asset-meta"><div><strong>GitHub 组织头像 · 暗绿电影底版</strong><small>1024×1024 · 深色主题配对</small></div><a class="copy-btn" href="images/github_org_logo_icon_dark.png" download>下载 PNG</a></div>
         </div>
         <div class="asset-card">
           <div class="asset-thumb"><img src="images/fig01_teaser.png" alt="Fig 1" /></div>
@@ -733,9 +1001,14 @@ We give 3 falsifiable fold-back conditions &amp; 6 open directions. PRs &amp; st
       btn.addEventListener('click', () => doCopy(btn.dataset.copyText, btn));
     });
 
-    // Copy raw WeChat Markdown
+    // Copy raw WeChat Markdown (deep & short)
     document.getElementById('copy-wechat-md').addEventListener('click', async (e) => {
       const res = await fetch('GenRender_Survey_WeChat.md');
+      const md = await res.text();
+      doCopy(md, e.target);
+    });
+    document.getElementById('copy-wechat-short-md').addEventListener('click', async (e) => {
+      const res = await fetch('GenRender_Survey_WeChat_Short.md');
       const md = await res.text();
       doCopy(md, e.target);
     });
