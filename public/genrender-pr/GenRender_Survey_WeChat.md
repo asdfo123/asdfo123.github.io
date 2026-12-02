@@ -8,6 +8,7 @@
 
 全文系统梳理了 **347 篇经过逐一核验的文献**、**72 个代表系统**（含 54 个 Tier-3 结构条件渲染器与 18 个 Tier 1–2 参考条件系统）以及 **30 个评测基准**，试图把 2026 年视频生成与世界模型领域最剧烈的一次范式分叉讲透、摆平、留下可检验的实证标尺。
 
+- **论文链接（arXiv:2612.02428）**：https://arxiv.org/abs/2612.02428
 - **交互式官网（含 3D Proxy/Render 卷帘对比、交互演化地铁图与 347 篇文献库）**：https://genrender-hub.github.io/
 - **Awesome 开源论文库（含 103 篇作者官方主页/代码直达与一键 BibTeX）**：https://github.com/GenRender-Hub/Awesome-Generative-Renderers
 
@@ -183,6 +184,7 @@ T_{\text{ITP}} = T_{\text{align}} + T_{\text{chunk}} + T_{\text{enc}} + T_{\text
 
 欢迎访问我们的交互式官网与开源仓库，体验 3D Proxy/Render 实时对比、交互式四脉络演化地图与 347 篇一键 BibTeX 文献库：
 
+- **arXiv 论文（82 页）**：https://arxiv.org/abs/2612.02428
 - **交互式官网（Survey Hub）**：https://genrender-hub.github.io/
 - **Awesome 论文库（含官方主页/代码/CSV）**：https://github.com/GenRender-Hub/Awesome-Generative-Renderers
 - **联系作者**：Xinye Li (`xyli@se.cuhk.edu.hk`)

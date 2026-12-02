@@ -6,6 +6,7 @@
 
 ***Video Models as Generative Renderers: Foundations, Interfaces, Systems, and Beyond***
 
+- **论文链接（arXiv:2612.02428）**：https://arxiv.org/abs/2612.02428
 - **交互式官网（含 3D 代理/渲染对比 & 347 篇文献检索库）**：https://genrender-hub.github.io/
 - **Awesome 论文库（含 103 篇作者官方主页/代码直达 & 一键 BibTeX）**：https://github.com/GenRender-Hub/Awesome-Generative-Renderers
 
@@ -117,6 +118,7 @@
 
 ## 六、资源直达
 
+- **arXiv 论文（82 页）**：https://arxiv.org/abs/2612.02428
 - **交互式官网（Survey Hub）**：https://genrender-hub.github.io/
 - **Awesome-Generative-Renderers**：https://github.com/GenRender-Hub/Awesome-Generative-Renderers
 - **联系作者**：Xinye Li (`xyli@se.cuhk.edu.hk`)

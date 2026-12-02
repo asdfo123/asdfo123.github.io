@@ -26,7 +26,7 @@
 
 🌐 https://genrender-hub.github.io/
 💻 https://github.com/GenRender-Hub/Awesome-Generative-Renderers
-📄 arXiv: [填入 arXiv 链接]
+📄 https://arxiv.org/abs/2612.02428
 
 ---
 
@@ -58,7 +58,7 @@ New 82-page survey with 41 co-authors across 18 institutions:
 
 Hub: https://genrender-hub.github.io/
 Repo: https://github.com/GenRender-Hub/Awesome-Generative-Renderers
-Paper: [arXiv link]
+Paper: https://arxiv.org/abs/2612.02428
 
 A quick thread on what is actually shifting 🧵👇
 

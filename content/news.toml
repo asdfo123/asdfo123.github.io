@@ -1,4 +1,8 @@
 [[news]]
+date = "2026.12"
+content = "Our 82-page survey [**Video Models as Generative Renderers**](https://arxiv.org/abs/2612.02428) (347 cited works, 72 systems, 30 benchmarks across 18 institutions) is now on arXiv! ([Survey Hub](https://genrender-hub.github.io/) & [Awesome Repo](https://github.com/GenRender-Hub/Awesome-Generative-Renderers))"
+
+[[news]]
 date = "2026.11"
 content = "Our multimodal System-1 decision model [LightDecision-1](https://arxiv.org/abs/2611.37375) (4B & 27B) is now on arXiv! ([Project Page](https://lightdecision.github.io/) & [Code](https://github.com/LightDecision/lightdecision-1))"
 

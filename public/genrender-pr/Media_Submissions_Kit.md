@@ -32,7 +32,7 @@
 我是香港中文大学博士生李昕烨（Xinye Li），代表来自香港中文大学、香港科技大学（广州）、上海交通大学、中科院自动化所、复旦大学、新加坡国立大学等 18 所高校与研究机构的 42 位作者团队，向 AIxiv 专栏投稿一篇 82 页全景综述解读稿件：
 
 - 论文标题：Video Models as Generative Renderers: Foundations, Interfaces, Systems, and Beyond
-- arXiv 链接：https://arxiv.org/abs/2612.xxxxx（待替换正式编号，已提交 arXiv:submit/8458191）
+- arXiv 链接：https://arxiv.org/abs/2612.02428
 - 交互式官网：https://genrender-hub.github.io/
 - Awesome 论文库：https://github.com/GenRender-Hub/Awesome-Generative-Renderers
 - 独家说明：本稿目前优先向机器之心 AIxiv 投递（首发 / 可协商排期）
@@ -75,7 +75,7 @@
 2. 切入点反直觉：不是平铺“可控视频技术”，而是正面回答“既然 3D 场景在外部建好了，为什么不直接光栅化？”、“为什么代理不是越精细越好？”、“FPS 高为什么玩起来还是卡？”；
 3. 三派终局直球对决：把左端 Genie 4 / Cosmos 3（全隐式世界模型）、中间生成式渲染器、右端 Claude Fable 5.2 / Code2Video（直接写 WebGL 代码绕过视频扩散）拉到同一张台面，给出 3 条可证伪的折回条件。
 
-- 论文链接：https://arxiv.org/abs/2612.xxxxx（arXiv:submit/8458191）
+- 论文链接：https://arxiv.org/abs/2612.02428
 - 交互式官网（含 3D 白盒/写实渲染拖动卷帘对比）：https://genrender-hub.github.io/
 - Awesome 论文库（含 103 篇官方主页/代码直达）：https://github.com/GenRender-Hub/Awesome-Generative-Renderers
 - 15 秒高清宣传片（可直接嵌公众号/视频号）：随附件提供
@@ -158,7 +158,7 @@
 **传送门：**
 - 交互式官网：https://genrender-hub.github.io/
 - Awesome 论文库：https://github.com/GenRender-Hub/Awesome-Generative-Renderers
-- 论文链接：https://arxiv.org/abs/2612.xxxxx
+- 论文链接：https://arxiv.org/abs/2612.02428
 ```
 
 ---
@@ -183,7 +183,7 @@
 【新智元导读建议】
 当 Genie 4 押注全隐式世界模型、Claude Fable 5.2 直接手写 WebGL 3D 世界绕过视频扩散，Seedance 2.5、Kling 4.0、Matrix-Game 4.0、NVIDIA M2R 等 54 个系统却在 2026 下半年杀出第三条路——让视频模型退居下游，专注成为「生成式渲染器」。港中文等 18 校 42 位学者发布 82 页全景综述，用 347 篇文献与三条可证伪标尺，首次系统厘清这场视频生成与世界模型的路线大交锋！
 
-- 论文链接：https://arxiv.org/abs/2612.xxxxx（arXiv:submit/8458191）
+- 论文链接：https://arxiv.org/abs/2612.02428
 - 交互官网：https://genrender-hub.github.io/
 - Awesome 仓库：https://github.com/GenRender-Hub/Awesome-Generative-Renderers
 
@@ -265,5 +265,5 @@
 **相关链接：**
 - 交互官网：https://genrender-hub.github.io/
 - Awesome 论文库：https://github.com/GenRender-Hub/Awesome-Generative-Renderers
-- 论文链接：https://arxiv.org/abs/2612.xxxxx
+- 论文链接：https://arxiv.org/abs/2612.02428
 ```
