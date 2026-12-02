@@ -18,6 +18,14 @@ interface PublicationsListProps {
     embedded?: boolean;
 }
 
+function isVideoMedia(src: string): boolean {
+    return /\.(mp4|webm)(\?.*)?$/i.test(src);
+}
+
+function getVideoPoster(src: string): string {
+    return src.replace(/\.(mp4|webm)(\?.*)?$/i, '_poster.jpg');
+}
+
 export default function PublicationsList({ config, publications, embedded = false }: PublicationsListProps) {
     const [searchQuery, setSearchQuery] = useState('');
     const [selectedYear, setSelectedYear] = useState<number | 'all'>('all');
@@ -141,13 +149,28 @@ export default function PublicationsList({ config, publications, embedded = fals
                                             className="relative p-1 bg-white dark:bg-neutral-900 border border-[var(--hairline)] cursor-zoom-in group/img overflow-hidden"
                                             onClick={() => setLightboxImage(`/papers/${pub.preview}`)}
                                         >
-                                            <Image
-                                                src={`/papers/${pub.preview}`}
-                                                alt={pub.title}
-                                                width={340}
-                                                height={220}
-                                                className="w-full h-auto block group-hover/img:scale-[1.02] transition-transform duration-500"
-                                            />
+                                            {isVideoMedia(pub.preview) ? (
+                                                <video
+                                                    src={`/papers/${pub.preview}`}
+                                                    poster={getVideoPoster(`/papers/${pub.preview}`)}
+                                                    autoPlay
+                                                    loop
+                                                    muted
+                                                    playsInline
+                                                    preload="metadata"
+                                                    ref={(el) => { if (el) el.muted = true; }}
+                                                    aria-label={pub.title}
+                                                    className="w-full h-auto block group-hover/img:scale-[1.02] transition-transform duration-500"
+                                                />
+                                            ) : (
+                                                <Image
+                                                    src={`/papers/${pub.preview}`}
+                                                    alt={pub.title}
+                                                    width={340}
+                                                    height={220}
+                                                    className="w-full h-auto block group-hover/img:scale-[1.02] transition-transform duration-500"
+                                                />
+                                            )}
                                         </div>
                                     </div>
                                 )}
@@ -397,18 +420,33 @@ export default function PublicationsList({ config, publications, embedded = fals
                             onClick={(e) => e.stopPropagation()}
                         >
                             <button
-                                className="absolute -top-3 -right-3 w-7 h-7 flex items-center justify-center bg-primary text-background font-mono text-xs hover:bg-accent transition-colors"
+                                className="absolute -top-3 -right-3 w-7 h-7 flex items-center justify-center bg-primary text-background font-mono text-xs hover:bg-accent transition-colors z-10"
                                 onClick={() => setLightboxImage(null)}
                             >
                                 ✕
                             </button>
-                            <Image
-                                src={lightboxImage}
-                                alt="Enlarged preview"
-                                width={1200}
-                                height={800}
-                                className="max-w-full max-h-[82vh] w-auto h-auto object-contain"
-                            />
+                            {isVideoMedia(lightboxImage) ? (
+                                <video
+                                    src={lightboxImage}
+                                    poster={getVideoPoster(lightboxImage)}
+                                    autoPlay
+                                    loop
+                                    muted
+                                    playsInline
+                                    controls
+                                    ref={(el) => { if (el) el.muted = true; }}
+                                    aria-label="Enlarged preview"
+                                    className="max-w-full max-h-[82vh] w-auto h-auto object-contain"
+                                />
+                            ) : (
+                                <Image
+                                    src={lightboxImage}
+                                    alt="Enlarged preview"
+                                    width={1200}
+                                    height={800}
+                                    className="max-w-full max-h-[82vh] w-auto h-auto object-contain"
+                                />
+                            )}
                         </motion.div>
                     </motion.div>
                 )}

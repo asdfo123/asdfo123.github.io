@@ -17,6 +17,14 @@ interface SelectedPublicationsProps {
     title?: string;
 }
 
+function isVideoMedia(src: string): boolean {
+    return /\.(mp4|webm)(\?.*)?$/i.test(src);
+}
+
+function getVideoPoster(src: string): string {
+    return src.replace(/\.(mp4|webm)(\?.*)?$/i, '_poster.jpg');
+}
+
 function getAuthorshipBadge(pub: Publication): string | null {
     const highlighted = pub.authors.find(a => a.isHighlighted);
     if (!highlighted) return null;
@@ -82,13 +90,28 @@ export default function SelectedPublications({ publications, title = 'Selected P
                                         onClick={() => setLightboxImage({ src: `/papers/${pub.preview}`, alt: pub.title })}
                                         className="relative p-1 bg-white dark:bg-neutral-900 border border-[var(--hairline)] cursor-zoom-in group/img overflow-hidden"
                                     >
-                                        <Image
-                                            src={`/papers/${pub.preview}`}
-                                            alt={pub.title}
-                                            width={320}
-                                            height={220}
-                                            className="w-full h-auto block group-hover/img:scale-[1.02] transition-transform duration-500"
-                                        />
+                                        {isVideoMedia(pub.preview) ? (
+                                            <video
+                                                src={`/papers/${pub.preview}`}
+                                                poster={getVideoPoster(`/papers/${pub.preview}`)}
+                                                autoPlay
+                                                loop
+                                                muted
+                                                playsInline
+                                                preload="metadata"
+                                                ref={(el) => { if (el) el.muted = true; }}
+                                                aria-label={pub.title}
+                                                className="w-full h-auto block group-hover/img:scale-[1.02] transition-transform duration-500"
+                                            />
+                                        ) : (
+                                            <Image
+                                                src={`/papers/${pub.preview}`}
+                                                alt={pub.title}
+                                                width={320}
+                                                height={220}
+                                                className="w-full h-auto block group-hover/img:scale-[1.02] transition-transform duration-500"
+                                            />
+                                        )}
                                         <div className="absolute bottom-1.5 right-1.5 opacity-0 group-hover/img:opacity-100 transition-opacity duration-200 bg-black/75 text-white p-1">
                                             <MagnifyingGlassPlusIcon className="w-3.5 h-3.5" />
                                         </div>
@@ -328,19 +351,34 @@ export default function SelectedPublications({ publications, title = 'Selected P
                             onClick={(e) => e.stopPropagation()}
                         >
                             <button
-                                className="absolute -top-3 -right-3 w-7 h-7 flex items-center justify-center bg-primary text-background font-mono text-xs hover:bg-accent transition-colors"
+                                className="absolute -top-3 -right-3 w-7 h-7 flex items-center justify-center bg-primary text-background font-mono text-xs hover:bg-accent transition-colors z-10"
                                 onClick={() => setLightboxImage(null)}
                                 aria-label="Close preview"
                             >
                                 ✕
                             </button>
-                            <Image
-                                src={lightboxImage.src}
-                                alt={lightboxImage.alt}
-                                width={1200}
-                                height={800}
-                                className="max-w-full max-h-[82vh] w-auto h-auto object-contain"
-                            />
+                            {isVideoMedia(lightboxImage.src) ? (
+                                <video
+                                    src={lightboxImage.src}
+                                    poster={getVideoPoster(lightboxImage.src)}
+                                    autoPlay
+                                    loop
+                                    muted
+                                    playsInline
+                                    controls
+                                    ref={(el) => { if (el) el.muted = true; }}
+                                    aria-label={lightboxImage.alt}
+                                    className="max-w-full max-h-[82vh] w-auto h-auto object-contain"
+                                />
+                            ) : (
+                                <Image
+                                    src={lightboxImage.src}
+                                    alt={lightboxImage.alt}
+                                    width={1200}
+                                    height={800}
+                                    className="max-w-full max-h-[82vh] w-auto h-auto object-contain"
+                                />
+                            )}
                         </motion.div>
                     </motion.div>
                 )}

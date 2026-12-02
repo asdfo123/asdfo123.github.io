@@ -54,19 +54,42 @@ export default function Projects({ items, title = 'Open-Source Projects' }: Proj
     );
 }
 
+function isVideoMedia(src: string): boolean {
+    return /\.(mp4|webm)(\?.*)?$/i.test(src);
+}
+
+function getVideoPoster(src: string): string {
+    return src.replace(/\.(mp4|webm)(\?.*)?$/i, '_poster.jpg');
+}
+
 function ProjectCard({ item, index }: { item: ProjectItem; index: number }) {
     return (
         <div className="py-5 first:pt-1 flex flex-col sm:flex-row items-start gap-5">
             {item.image && (
                 <div className="sm:w-52 md:w-56 w-full flex-shrink-0">
                     <div className="p-1 bg-white dark:bg-neutral-900 border border-[var(--hairline)] overflow-hidden">
-                        <Image
-                            src={item.image}
-                            alt={item.name}
-                            width={360}
-                            height={180}
-                            className="w-full h-auto block object-contain hover:scale-[1.02] transition-transform duration-500"
-                        />
+                        {isVideoMedia(item.image) ? (
+                            <video
+                                src={item.image}
+                                poster={getVideoPoster(item.image)}
+                                autoPlay
+                                loop
+                                muted
+                                playsInline
+                                preload="metadata"
+                                ref={(el) => { if (el) el.muted = true; }}
+                                aria-label={item.name}
+                                className="w-full h-auto block object-contain hover:scale-[1.02] transition-transform duration-500"
+                            />
+                        ) : (
+                            <Image
+                                src={item.image}
+                                alt={item.name}
+                                width={360}
+                                height={180}
+                                className="w-full h-auto block object-contain hover:scale-[1.02] transition-transform duration-500"
+                            />
+                        )}
                     </div>
                 </div>
             )}

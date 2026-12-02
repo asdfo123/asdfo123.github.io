@@ -3,7 +3,7 @@ name = "GenRender Survey & Hub"
 date = "2026"
 highlight = "82-page comprehensive survey & interactive hub on Video Models as Generative Renderers (347 works, 72 systems, 30 benchmarks)."
 description = "A living survey and interactive visual hub mapping how frontier video generation is shifting from open-ended content invention toward faithful conditional rendering along the Specification Ladder (T0–T3b), accompanied by a searchable 347-paper library and open Awesome repository."
-image = "/papers/genrender.png"
+image = "/papers/genrender.mp4"
 github = "GenRender-Hub/Awesome-Generative-Renderers"
 tags = ["Survey", "Generative Renderers", "World Model", "Video Generation", "Neural Rendering"]
 
