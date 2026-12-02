@@ -343,7 +343,7 @@
       <button class="tab-btn" data-tab="moments">微信朋友圈 <span class="tab-pill">3 套风格</span></button>
       <button class="tab-btn" data-tab="xhs">小红书笔记 <span class="tab-pill">2 套图文</span></button>
       <button class="tab-btn" data-tab="arxiv">📄 arXiv 投稿 <span class="tab-pill">一键复制表单</span></button>
-      <button class="tab-btn" data-tab="media">素材库 <span class="tab-pill">7 图 + 视频</span></button>
+      <button class="tab-btn" data-tab="media">素材库 <span class="tab-pill">9 图表 + 视频</span></button>
     </div>
   </nav>
 
@@ -379,7 +379,7 @@
 🌐 https://genrender-hub.github.io/
 💻 https://github.com/GenRender-Hub/Awesome-Generative-Renderers
 📄 https://arxiv.org/abs/2612.02428</pre>
-        <div class="media-hint">🎬 建议配媒：首推官网 15s 开场大片 <code>videos/hero_opening.mp4</code>（或双图 <code>images/fig01_teaser.png</code> + <code>images/fig02_metro.png</code>）</div>
+        <div class="media-hint">🎬 建议配媒：首推 15s 宣传片 <code>GenRender_X_Promo_15s.mp4</code>（或图+表组合：<code>images/fig01_teaser.png</code> + <code>images/tab01_stats.png</code>）</div>
       </article>
 
       <article class="post-card">
@@ -435,7 +435,7 @@ A quick thread on what is actually shifting 🧵👇</pre>
           <pre class="post-body" id="x-en-2">1/ The surge is real: 36 of the 54 Tier-3 structure-conditioned renderers in our corpus landed between mid-Aug and late Nov 2026 (18 in October alone).
 
 Why render coarse proxies instead of rasterizing? Rasterizers need finished assets (rigging, UVs, cloth, lighting). A generative renderer turns cheap clay/box proxies into photoreal footage—huge win for one-off shots and combinatorially diverse game interactions.</pre>
-          <div class="media-hint">🖼 配图：<code>images/fig02_metro.png</code></div>
+          <div class="media-hint">🖼 配图：<code>images/fig02_metro.png</code> + 英文统计总表 <code>images/tab01_stats_en.png</code></div>
         </article>
 
         <article class="post-card">
@@ -514,6 +514,7 @@ We give 3 falsifiable fold-back conditions &amp; 6 open directions. PRs &amp; st
         </ol>
         <p>于是，在 2026 年下半年，一股极具爆发力的工程浪潮迅速汇聚：<b>把“世界状态、物理规则、时空布局与交互逻辑”移回上游的导演、Coding Agent、游戏引擎或物理仿真器，让视频模型退居下游，专门充当“生成式渲染器（Generative Renderer）”——忠实保住外部规格已经定死的内容，用强大的视频先验补全材质、光照、布料、毛发等未指定细节。</b></p>
         <figure><img src="images/fig02_metro.png" alt="图 2：四条技术谱系汇聚与 2026 下半年 Tier-3 生成式渲染器爆发" /><figcaption>图 2：2016–2026 四条研究脉络（LLM 场景编写、主体与多参考 R2V、图形与缓存合成、交互动作世界模型）在 2026 年 8–11 月汇聚成 Tier-3 生成式渲染器终端。全书收录的 54 个 Tier-3 系统中，有 36 个集中涌现于 8 月中旬之后，仅 10 月单月就出现 18 篇。</figcaption></figure>
+        <figure><img src="images/tab01_stats.png" alt="表 1：生成式视频渲染器全景统计总表" /><figcaption>表 1：综述全景统计总表——一图纵览 347 篇核验文献、72 个代表系统（规格阶梯、爆发时序、注入架构、开源基座）、30 个三阶段评测基准与 Tier-3b 实时流式标杆数据。</figcaption></figure>
         <p>读到这里，图形学背景的读者往往会立刻追问两个尖锐问题：</p>
         <h3>追问 1：既然 3D 场景已经在外部建好了，为什么不直接光栅化或路径追踪？</h3>
         <p>答案核心在于<b>资产成本</b>。传统光栅化/路径追踪必须喂给管线完整成品资产——高精度雕刻模型、UV 贴图、骨骼绑定、布料/毛发物理参数、手动打光。而在 Agent 时代，CineRecon 与 VibePrevisBench 的评测共同发现：<b>强迫 Coding Agent 去雕琢精细网格，反而会拉低它的相机控制和动态建模准确率</b>。</p>
@@ -748,7 +749,7 @@ We give 3 falsifiable fold-back conditions &amp; 6 open directions. PRs &amp; st
     <!-- ==================== TAB 3: WECHAT MOMENTS ==================== -->
     <section class="pane" id="pane-moments">
       <div class="section-note">
-        <b>配图建议（6 图或 9 图）：</b>封面第 1 页截图 → <code>fig01_teaser.png</code> → <code>fig02_metro.png</code> → <code>fig04_ladder.png</code> → <code>fig07_domains.png</code> → <code>fig17_open_problems.png</code>（官网链接与 GitHub 链接建议发在自己第一条评论区）。
+        <b>配图建议（6 图或 9 图）：</b>封面第 1 页截图 → <code>fig01_teaser.png</code> → <code>tab01_stats.png</code>（全景统计总表，极抓眼球！） → <code>fig02_metro.png</code> → <code>fig04_ladder.png</code> → <code>fig17_open_problems.png</code>（官网链接与 GitHub 链接建议发在自己第一条评论区）。
       </div>
 
       <article class="post-card">
@@ -829,7 +830,7 @@ We give 3 falsifiable fold-back conditions &amp; 6 open directions. PRs &amp; st
 我们还顺手搭了交互式官网（可拖动卷帘看 3D 代理→写实渲染对比 + 347 篇一键搜 BibTeX）和 Awesome 论文库，地址放评论区置顶，做视频生成/世界模型/具身智能的宝子强烈建议收藏！
 
 #世界模型 #视频生成 #AI论文 #科研干货 #人工智能前沿 #计算机视觉 #具身智能 #AIGC #综述论文</pre>
-        <div class="media-hint">🖼 推荐 8 图顺序：<code>fig01_teaser</code> → <code>fig02_metro</code> → <code>fig04_ladder</code> → <code>fig07_domains</code> → <code>fig11_injection</code> → <code>fig14_streaming</code> → <code>fig15_latency</code> → <code>fig17_open_problems</code></div>
+        <div class="media-hint">🖼 推荐 9 图顺序：<code>fig01_teaser</code> → <code>tab01_stats</code>（全景统计表） → <code>fig02_metro</code> → <code>fig04_ladder</code> → <code>fig07_domains</code> → <code>fig11_injection</code> → <code>fig14_streaming</code> → <code>fig15_latency</code> → <code>fig17_open_problems</code></div>
       </article>
 
       <article class="post-card">
@@ -932,6 +933,14 @@ License: arXiv.org perpetual, non-exclusive license (or CC BY 4.0)</pre>
         <div class="asset-card">
           <div class="asset-thumb"><img src="images/github_org_logo_icon_dark.png" alt="GitHub Org Logo Icon Dark" /></div>
           <div class="asset-meta"><div><strong>GitHub 组织头像 · 暗绿电影底版</strong><small>1024×1024 · 深色主题配对</small></div><a class="copy-btn" href="images/github_org_logo_icon_dark.png" download>下载 PNG</a></div>
+        </div>
+        <div class="asset-card">
+          <div class="asset-thumb"><img src="images/tab01_stats.png" alt="全景统计总表 中文版" /></div>
+          <div class="asset-meta"><div><strong>Table 1 · 全景统计总表（中文宣发版）</strong><small>tab01_stats.png · 2596×3252 · 强烈推荐</small></div><a class="copy-btn" href="images/tab01_stats.png" download>下载 PNG</a></div>
+        </div>
+        <div class="asset-card">
+          <div class="asset-thumb"><img src="images/tab01_stats_en.png" alt="Quantitative Panorama Table EN" /></div>
+          <div class="asset-meta"><div><strong>Table 1 · 全景统计总表（英文 X 版）</strong><small>tab01_stats_en.png · 2596×3399 · X/国际传播</small></div><a class="copy-btn" href="images/tab01_stats_en.png" download>下载 PNG</a></div>
         </div>
         <div class="asset-card">
           <div class="asset-thumb"><img src="images/fig01_teaser.png" alt="Fig 1" /></div>
