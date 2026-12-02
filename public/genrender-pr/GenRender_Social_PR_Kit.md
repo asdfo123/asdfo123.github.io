@@ -261,37 +261,37 @@ We list 3 falsifiable fold-back conditions and 6 open directions. Check out the 
 
 ### 5.1 Lead Author Deep-Dive（主推一作深度版 · 严格 <3,000 字符上限 · 配 `GenRender_X_Promo_15s.mp4` 或 4 图轮播）
 
-Computer graphics spent half a century separating scene construction from pixel rendering. Early text-to-video collapsed both into a single black box—and late 2026 is pulling them apart again.
+Computer graphics spent half a century separating scene construction from pixel rendering. Early text-to-video collapsed both into one black box—and late 2026 is pulling them apart again.
 
-Together with 41 collaborators across 18 institutions (CUHK, HKUST(GZ), SJTU, CASIA, Fudan, NUS, USTC, PKU, HKU, Tsinghua, and more), we are sharing our 82-page survey:
+With 41 collaborators across 18 institutions (CUHK, HKUST(GZ), SJTU, CASIA, Fudan, NUS, USTC, PKU, HKU, Tsinghua & more), we share our 82-page survey:
 
 "Video Models as Generative Renderers: Foundations, Interfaces, Systems, and Beyond"
 
-We audited 347 primary sources, 72 representative systems (including 54 Tier-3 structure-conditioned renderers), and 30 benchmarks to map a rapid architectural split in video generation and world modeling.
+We audited 347 primary sources, 72 representative systems (54 Tier-3 structure-conditioned renderers), and 30 benchmarks to map a rapid split in video generation and world modeling.
 
-Why now? Standalone video generators still hit three walls in production and simulation: brittle counterfactual physics, geometric drift across camera revisits, and costly seed re-rolling for local edits. Rather than asking one denoiser to act as physics engine, state database, and shader at once, a wave of recent work—36 of our 54 Tier-3 systems landed between mid-August and late November 2026 alone—moves state and rules upstream into engines, simulators, and coding agents, leaving the video model to render specified structure and complete unconstrained detail.
+Why now? End-to-end video generators still hit three walls: brittle counterfactual physics, geometric drift across camera revisits, and costly seed re-rolling for local edits. Rather than forcing one denoiser to be physics engine, state database, and shader at once, 36 of our 54 Tier-3 systems landed in just 3.5 months (Aug–Nov 2026)—moving state and rules upstream into engines, simulators, and coding agents while using the video model to render specified structure and complete surface detail.
 
-Five takeaways from the survey:
+Five takeaways:
 
-1. Why not just rasterize if 3D structure exists upstream?
-Traditional rasterization demands finished meshes, UVs, rigging, cloth/hair sim, and lighting. Generative renderers turn cheap clay block-outs, 3D boxes, or capsule mechanics into photorealistic footage—slashing asset cost for one-off shots and combinatorially diverse game interactions.
+1. Why not just rasterize upstream 3D?
+Rasterization demands sculpted meshes, UVs, rigging, cloth/hair sim, and lighting. Generative renderers turn cheap clay block-outs, 3D boxes, or capsule mechanics into photorealistic footage—slashing asset cost for one-off shots and diverse game interactions.
 
-2. The Specification Ladder (T0 → T3b): provenance & causality over tensor shape.
-Depth or pose extracted from existing video stays at Tier 2 (no editable world behind it). Within Tier 3, pre-fixed clips (3a) vs. live causal loops (3b) reflects state authority and timing—orthogonal to inference FPS.
+2. Specification Ladder (T0 → T3b): provenance & causality over tensor shape.
+Depth/pose extracted from existing video stays at Tier 2 (no editable world behind it). Within Tier 3, pre-fixed clips (3a) vs. live causal loops (3b) reflects state authority and timing—orthogonal to FPS.
 
-3. Finer proxies are not monotonically better.
-Over-detailed grey drafts or stiff keyframes leak flat albedo and rigid motion into the output; coarse semantic/mechanic proxies paired with visual references often yield more natural dynamics.
+3. Finer proxies aren't monotonically better.
+Over-detailed grey drafts or stiff keyframes leak flat albedo and rigid motion; coarse semantic/mechanic proxies + visual references often move more naturally.
 
-4. Steady-state FPS ≠ interactive responsiveness.
-Even at 25–83 FPS on single GPUs, input-to-photon latency is floored by multi-frame chunking and 3D causal VAEs—motivating surface-indexed KV memory (MemoRenderer, M2R) and decoder-free pixel heads.
+4. Steady-state FPS ≠ responsiveness.
+Even at 25–83 FPS on single GPUs, input-to-photon latency is floored by multi-frame chunking and 3D causal VAEs—driving surface-indexed KV memory (MemoRenderer, M2R) and decoder-free pixel heads.
 
 5. An honest three-way tension.
-We compare generative renderers against implicit generalist world models (Genie 4, Cosmos 3; plus clay-aware generalists like Seedance 2.5, Kling 4.0, MiniMax-H3) and diffusion-free code/WebGL agents (Claude Fable 5.2, Code2Video), with 3 falsifiable fold-back conditions and 6 open problems.
+We weigh generative renderers against implicit world models (Genie 4, Cosmos 3; plus clay-aware generalists Seedance 2.5, Kling 4.0, MiniMax-H3) and diffusion-free code/WebGL agents (Claude Fable 5.2, Code2Video), with 3 falsifiable fold-back conditions.
 
-Paper (arXiv): https://arxiv.org/abs/2612.02428
-Interactive Hub (EN/ZH): https://genrender-hub.github.io/
-Awesome List & BibTeX/CSV: https://github.com/GenRender-Hub/Awesome-Generative-Renderers
-Hugging Face: https://huggingface.co/papers/2612.02428
+Paper: https://arxiv.org/abs/2612.02428
+Interactive Hub: https://genrender-hub.github.io/
+GitHub & BibTeX: https://github.com/GenRender-Hub/Awesome-Generative-Renderers
+HF Page: https://huggingface.co/papers/2612.02428
 
 #ComputerVision #ComputerGraphics #VideoGeneration #WorldModels #GenerativeAI #EmbodiedAI
 
