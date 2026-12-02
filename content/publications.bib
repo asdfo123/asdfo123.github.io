@@ -31,7 +31,7 @@
     code={https://github.com/LightDecision/lightdecision-1},
     models={https://huggingface.co/shenjunhao/lightdecision-1-27b},
     venue = {arXiv preprint},
-    preview = {lightdecision1.png},
+    preview = {lightdecision1.mp4},
     abstract = {A visual agent acts on what it sees, and needs to observe at each step to make fast and scene-grounded decisions. However, existing System-1 decision models risk disrupting visual-semantic representations through reused vocabulary tokens, struggle to capture option interactions without order sensitivity, and scale poorly to large option sets. Thus, we introduce LightDecision-1, a family of 4B and 27B open-vocabulary multimodal System-1 decision models that produce a probability distribution over a variable set of natural-language options in a single forward pass. Specifically, the backbone encodes each option in a separate branch that shares the same multimodal state and query, and a permutation-equivariant attention head compares options jointly so that reordering options preserves assigned probabilities. Combining SFT with reinforcement learning for calibrated decisions (RLCD), LightDecision-1-27B achieves 41.33% progress on GameWorld and 48.67% success on EmbodiedBench-Habitat with sub-second latency and order invariance.},
     description = {A family of 4B and 27B open-vocabulary multimodal System-1 decision models with prefix-shared parallel option branches and permutation-equivariant set attention.}
 }
