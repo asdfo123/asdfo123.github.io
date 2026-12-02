@@ -11,18 +11,11 @@ import {
     MagnifyingGlassPlusIcon,
 } from '@heroicons/react/24/outline';
 import { Publication } from '@/types/publication';
+import LoopingVideo, { isVideoMedia } from '@/components/ui/LoopingVideo';
 
 interface SelectedPublicationsProps {
     publications: Publication[];
     title?: string;
-}
-
-function isVideoMedia(src: string): boolean {
-    return /\.(mp4|webm)(\?.*)?$/i.test(src);
-}
-
-function getVideoPoster(src: string): string {
-    return src.replace(/\.(mp4|webm)(\?.*)?$/i, '_poster.jpg');
 }
 
 function getAuthorshipBadge(pub: Publication): string | null {
@@ -91,16 +84,9 @@ export default function SelectedPublications({ publications, title = 'Selected P
                                         className="relative p-1 bg-white dark:bg-neutral-900 border border-[var(--hairline)] cursor-zoom-in group/img overflow-hidden"
                                     >
                                         {isVideoMedia(pub.preview) ? (
-                                            <video
+                                            <LoopingVideo
                                                 src={`/papers/${pub.preview}`}
-                                                poster={getVideoPoster(`/papers/${pub.preview}`)}
-                                                autoPlay
-                                                loop
-                                                muted
-                                                playsInline
-                                                preload="metadata"
-                                                ref={(el) => { if (el) el.muted = true; }}
-                                                aria-label={pub.title}
+                                                alt={pub.title}
                                                 className="w-full h-auto block group-hover/img:scale-[1.02] transition-transform duration-500"
                                             />
                                         ) : (
@@ -358,16 +344,10 @@ export default function SelectedPublications({ publications, title = 'Selected P
                                 ✕
                             </button>
                             {isVideoMedia(lightboxImage.src) ? (
-                                <video
+                                <LoopingVideo
                                     src={lightboxImage.src}
-                                    poster={getVideoPoster(lightboxImage.src)}
-                                    autoPlay
-                                    loop
-                                    muted
-                                    playsInline
+                                    alt={lightboxImage.alt}
                                     controls
-                                    ref={(el) => { if (el) el.muted = true; }}
-                                    aria-label={lightboxImage.alt}
                                     className="max-w-full max-h-[82vh] w-auto h-auto object-contain"
                                 />
                             ) : (

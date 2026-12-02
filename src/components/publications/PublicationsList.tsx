@@ -11,19 +11,12 @@ import {
 } from '@heroicons/react/24/outline';
 import { Publication } from '@/types/publication';
 import { PublicationPageConfig } from '@/types/page';
+import LoopingVideo, { isVideoMedia } from '@/components/ui/LoopingVideo';
 
 interface PublicationsListProps {
     config: PublicationPageConfig;
     publications: Publication[];
     embedded?: boolean;
-}
-
-function isVideoMedia(src: string): boolean {
-    return /\.(mp4|webm)(\?.*)?$/i.test(src);
-}
-
-function getVideoPoster(src: string): string {
-    return src.replace(/\.(mp4|webm)(\?.*)?$/i, '_poster.jpg');
 }
 
 export default function PublicationsList({ config, publications, embedded = false }: PublicationsListProps) {
@@ -150,16 +143,9 @@ export default function PublicationsList({ config, publications, embedded = fals
                                             onClick={() => setLightboxImage(`/papers/${pub.preview}`)}
                                         >
                                             {isVideoMedia(pub.preview) ? (
-                                                <video
+                                                <LoopingVideo
                                                     src={`/papers/${pub.preview}`}
-                                                    poster={getVideoPoster(`/papers/${pub.preview}`)}
-                                                    autoPlay
-                                                    loop
-                                                    muted
-                                                    playsInline
-                                                    preload="metadata"
-                                                    ref={(el) => { if (el) el.muted = true; }}
-                                                    aria-label={pub.title}
+                                                    alt={pub.title}
                                                     className="w-full h-auto block group-hover/img:scale-[1.02] transition-transform duration-500"
                                                 />
                                             ) : (
@@ -426,16 +412,10 @@ export default function PublicationsList({ config, publications, embedded = fals
                                 ✕
                             </button>
                             {isVideoMedia(lightboxImage) ? (
-                                <video
+                                <LoopingVideo
                                     src={lightboxImage}
-                                    poster={getVideoPoster(lightboxImage)}
-                                    autoPlay
-                                    loop
-                                    muted
-                                    playsInline
+                                    alt="Enlarged preview"
                                     controls
-                                    ref={(el) => { if (el) el.muted = true; }}
-                                    aria-label="Enlarged preview"
                                     className="max-w-full max-h-[82vh] w-auto h-auto object-contain"
                                 />
                             ) : (
