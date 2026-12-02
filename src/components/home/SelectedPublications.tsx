@@ -19,6 +19,7 @@ interface SelectedPublicationsProps {
 }
 
 function getAuthorshipBadge(pub: Publication): string | null {
+    if (pub.role) return pub.role;
     const highlighted = pub.authors.find(a => a.isHighlighted);
     if (!highlighted) return null;
     if (highlighted.isCoAuthor) return 'CO-FIRST AUTHOR';
@@ -29,6 +30,7 @@ function getAuthorshipBadge(pub: Publication): string | null {
 export default function SelectedPublications({ publications, title = 'Selected Publications' }: SelectedPublicationsProps) {
     const [lightboxImage, setLightboxImage] = useState<{ src: string; alt: string } | null>(null);
     const [expandedBibtexId, setExpandedBibtexId] = useState<string | null>(null);
+    const [expandedAuthorsIds, setExpandedAuthorsIds] = useState<Record<string, boolean>>({});
     const [expandedAbstractId, setExpandedAbstractId] = useState<string | null>(null);
     const [copiedId, setCopiedId] = useState<string | null>(null);
 
@@ -143,32 +145,66 @@ export default function SelectedPublications({ publications, title = 'Selected P
                                 </h3>
 
                                 {/* Authors */}
-                                <p className="text-xs sm:text-[13.5px] text-neutral-600 dark:text-neutral-400 mb-2 leading-relaxed">
-                                    {pub.authors.map((author, idx) => (
-                                        <span key={idx}>
-                                            <span
-                                                className={`${
-                                                    author.isHighlighted
-                                                        ? 'font-semibold text-primary underline decoration-accent decoration-1 underline-offset-4'
-                                                        : ''
-                                                } ${
-                                                    author.isCoAuthor
-                                                        ? 'underline underline-offset-4 decoration-neutral-400'
-                                                        : ''
-                                                }`}
-                                            >
-                                                {author.name}
-                                            </span>
-                                            {author.isCoAuthor && (
-                                                <sup className={`ml-0.5 ${author.isHighlighted ? 'text-accent font-bold' : 'text-neutral-500'}`}>*</sup>
+                                {(() => {
+                                    const isTruncated = Boolean(pub.displayAuthors && pub.authors.length > pub.displayAuthors);
+                                    const isExpanded = Boolean(expandedAuthorsIds[pub.id]);
+                                    const visibleAuthors = isTruncated && !isExpanded
+                                        ? pub.authors.slice(0, pub.displayAuthors)
+                                        : pub.authors;
+                                    const hiddenCount = pub.authors.length - visibleAuthors.length;
+
+                                    return (
+                                        <p className="text-xs sm:text-[13.5px] text-neutral-600 dark:text-neutral-400 mb-2 leading-relaxed">
+                                            {visibleAuthors.map((author, idx) => (
+                                                <span key={idx}>
+                                                    <span
+                                                        className={`${
+                                                            author.isHighlighted
+                                                                ? 'font-semibold text-primary underline decoration-accent decoration-1 underline-offset-4'
+                                                                : ''
+                                                        } ${
+                                                            author.isCoAuthor
+                                                                ? 'underline underline-offset-4 decoration-neutral-400'
+                                                                : ''
+                                                        }`}
+                                                    >
+                                                        {author.name}
+                                                    </span>
+                                                    {author.isCoAuthor && (
+                                                        <sup className={`ml-0.5 ${author.isHighlighted ? 'text-accent font-bold' : 'text-neutral-500'}`}>*</sup>
+                                                    )}
+                                                    {author.isCorresponding && (
+                                                        <sup className={`ml-0.5 ${author.isHighlighted ? 'text-accent font-bold' : 'text-neutral-500'}`}>†</sup>
+                                                    )}
+                                                    {idx < visibleAuthors.length - 1 && ', '}
+                                                </span>
+                                            ))}
+                                            {isTruncated && !isExpanded && (
+                                                <>
+                                                    <span>, </span>
+                                                    <span className="italic text-neutral-500">et al.</span>
+                                                    <button
+                                                        type="button"
+                                                        onClick={() => setExpandedAuthorsIds(prev => ({ ...prev, [pub.id]: true }))}
+                                                        className="ml-1.5 inline-flex items-center px-1.5 py-0.5 font-mono text-[10px] uppercase tracking-wider border border-[var(--hairline)] text-neutral-500 hover:text-accent hover:border-accent/50 transition-colors align-baseline"
+                                                        title={`Show all ${pub.authors.length} authors`}
+                                                    >
+                                                        {pub.authorNote ? `${pub.authorNote} · +${hiddenCount}` : `+${hiddenCount} authors`}
+                                                    </button>
+                                                </>
                                             )}
-                                            {author.isCorresponding && (
-                                                <sup className={`ml-0.5 ${author.isHighlighted ? 'text-accent font-bold' : 'text-neutral-500'}`}>†</sup>
+                                            {isTruncated && isExpanded && (
+                                                <button
+                                                    type="button"
+                                                    onClick={() => setExpandedAuthorsIds(prev => ({ ...prev, [pub.id]: false }))}
+                                                    className="ml-1.5 inline-flex items-center px-1.5 py-0.5 font-mono text-[10px] uppercase tracking-wider border border-[var(--hairline)] text-neutral-500 hover:text-accent hover:border-accent/50 transition-colors align-baseline"
+                                                >
+                                                    Collapse
+                                                </button>
                                             )}
-                                            {idx < pub.authors.length - 1 && ', '}
-                                        </span>
-                                    ))}
-                                </p>
+                                        </p>
+                                    );
+                                })()}
 
                                 {pub.description && (
                                     <p className="text-xs sm:text-sm text-neutral-500 dark:text-neutral-400 line-clamp-2 mb-3 leading-relaxed">

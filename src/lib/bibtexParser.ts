@@ -62,6 +62,10 @@ export function parseBibTeX(bibtexContent: string): Publication[] {
     // Parse preview field (remove braces if present)
     const preview = tags.preview?.replace(/[{}]/g, '');
     const video = tags.video?.replace(/[{}]/g, '');
+    const role = cleanBibTeXString(tags.role) || undefined;
+    const parsedDisplayAuthors = tags.display_authors ? parseInt(tags.display_authors.replace(/[{}]/g, ''), 10) : NaN;
+    const displayAuthors = Number.isFinite(parsedDisplayAuthors) && parsedDisplayAuthors > 0 ? parsedDisplayAuthors : undefined;
+    const authorNote = cleanBibTeXString(tags.author_note) || undefined;
 
     // Create publication object
     const publication: Publication = {
@@ -94,6 +98,9 @@ export function parseBibTeX(bibtexContent: string): Publication[] {
       selected,
       preview,
       video,
+      role,
+      displayAuthors,
+      authorNote,
       venue: cleanBibTeXString(tags.venue),
 
       // Store original BibTeX (excluding custom fields)
@@ -101,6 +108,9 @@ export function parseBibTeX(bibtexContent: string): Publication[] {
         'selected',
         'preview',
         'video',
+        'role',
+        'display_authors',
+        'author_note',
         'description',
         'keywords',
         'code',

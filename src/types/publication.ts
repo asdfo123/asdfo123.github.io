@@ -47,6 +47,9 @@ export interface Publication {
   selected?: boolean;
   preview?: string;
   video?: string;
+  role?: string;
+  displayAuthors?: number;
+  authorNote?: string;
   summary?: string;
   researchArea: ResearchArea;
   description?: string;
