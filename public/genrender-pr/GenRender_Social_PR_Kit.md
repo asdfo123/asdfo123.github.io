@@ -1,4 +1,4 @@
-# GenRender Survey 全平台宣发 Kit（X / 朋友圈 / 小红书 / 公众号）
+# GenRender Survey 全平台宣发 Kit（X / 知乎 / 朋友圈 / 小红书 / 公众号）
 
 > 对应论文：*Video Models as Generative Renderers: Foundations, Interfaces, Systems, and Beyond*（82 页 / 347 篇验证文献 / 72 代表系统 / 54 Tier-3 / 30 基准 / 18 校 42 位作者）
 > 交互官网：https://genrender-hub.github.io/
@@ -8,7 +8,7 @@
 
 ## 一、X / Twitter（匹配 @vclee8 Xinye Victor Li 真实风格）
 
-### 1.1 `@vclee8` 原味主帖（中英混排单帖版 · 强烈推荐配 15s 开场视频 `hero_opening.mp4` 或 Fig. 1 + Fig. 2）
+### 1.1 `@vclee8` 原味主帖（中英混排单帖版 · 强烈推荐配 15s 宣传片 `GenRender_X_Promo_15s.mp4`，或 `fig01_teaser.png` + `tab01_stats.png`）
 
 践行一下大粉理论，宣传一下最近和 18 所高校 42 位合作者一起肝出来的 82 页全景综述 ⚡️**Video Models as Generative Renderers**
 
@@ -62,7 +62,7 @@ Paper: https://arxiv.org/abs/2612.02428
 
 A quick thread on what is actually shifting 🧵👇
 
-#### Tweet 2/5（配 `fig02_metro.png`）
+#### Tweet 2/5（配 `fig02_metro.png` + `tab01_stats_en.png`）
 1/ The surge is real: 36 of the 54 Tier-3 structure-conditioned renderers in our corpus landed between mid-August and late November 2026 (18 in October alone).
 
 Why render coarse proxies instead of rasterizing? Rasterizers need finished assets (rigging, UVs, cloth, lighting). A generative renderer turns cheap clay/box proxies into photoreal footage—huge win for one-off shots and combinatorially diverse game interactions.
@@ -189,3 +189,69 @@ We list 3 falsifiable fold-back conditions and 6 open directions. Check out the 
 所有 72 个系统矩阵、30 个基准和 347 条带官方主页/GitHub 链接的文献都已经整理成交互网页和开源 CSV/JSON，评论区自取，欢迎提 Issue/PR 一起共建！
 
 `#科研日常 #博士日常 #顶会论文 #AI前沿 #视频生成 #世界模型 #深度学习`
+
+---
+
+## 四、知乎专栏与高赞回答配套（配合 `GenRender_Survey_Zhihu.md` 一键导入）
+
+> **一键导入提示**：`GenRender_Survey_Zhihu.md` 已专门按知乎编辑器规则排版——全篇采用**一作第一人称视角**，全部 9 张高清图表均绑定线上公开 HTTPS 链接（导入时知乎会自动抓取上传至知乎图床，**无需手动逐张传图**），图注直接写入 `![图注](url)` 自动映射为知乎原生灰字图注，公式统一采用知乎原生 `$...$` / `$$...$$` 语法，文末附可复制 `BibTeX` 代码块。
+>
+> **操作路径**：打开 `https://zhuanlan.zhihu.com/write` → 点击顶部工具栏「文档导入」→ 选择 `GenRender_Survey_Zhihu.md` → 选定封面图（推荐 `fig01_teaser.png` 或 `fig02_metro.png`）并绑定下方 5 个话题即可直接发布。
+
+### 4.1 知乎专栏备选标题（5 选 1）
+
+1. **【问题驱动 · 最推荐】** `视频模型的终局是“世界模型”还是“生成式渲染器”？82 页综述梳理 347 篇文献与 72 个系统`
+2. **【现象切入 · 高点击】** `三个半月涌现 36 篇：为什么大家突然把“世界状态”搬出视频模型？82 页生成式渲染器综述全拆解`
+3. **【路线交锋 · 强讨论】** `隐式基模、生成式渲染器与代码直出：347 篇文献看懂 2026 世界模型的“三方终局”`
+4. **【硬核框架 · 收藏向】** `当视频模型成为生成式渲染器：从五级规格阶梯（T0–T3b）到 83 FPS 实时流式系统的 82 页全景综述`
+5. **【图形×AI 跨界向】** `图形学拆开半个世纪的“建场与渲染”，为什么在 2026 视频生成里重新分家了？`
+
+### 4.2 知乎绑定话题（Topics，上限 5 个）
+
+- 必选核心词：`世界模型`、`视频生成`、`计算机视觉`、`计算机图形学`、`扩散模型（Diffusion Model）`
+- 备选替换词：`具身智能`、`人工智能`、`深度学习`、`AIGC`
+
+### 4.3 知乎「关联问题回答」引流模板（发完专栏后顺手答 2–3 个高关注问题，流量翻倍）
+
+**适合关联搜索的问题方向**：
+- *如何评价 2026 年世界模型（World Model）的技术路线分化？*
+- *视频生成模型距离真正的物理世界模拟器还有多远？*
+- *Sora / Genie 之后，可控视频生成和神经渲染有哪些值得关注的新方向？*
+
+#### 回答模板 A：路线之争问题下（精炼观点 + 挂专栏卡片）
+
+泻药。利益相关：刚和港中文、港科大（广州）、上交、自动化所、复旦、NUS、清华、北大等 18 所高校的 41 位合作者一起写完一篇 82 页的长篇综述 ***Video Models as Generative Renderers***（`arXiv:2612.02428`，梳理了 347 篇核验文献和 72 个系统），正好正面回答这个问题。
+
+今年下半年最核心的一个现象是：**在我们统计的 54 个 Tier-3 结构条件渲染器里，有 36 个集中在 8 月中旬到 11 月底这短短三个半月冒出来（10 月单月 18 篇）。** 为什么大家突然不让一个端到端视频模型硬扛一切了？因为实测撞上了三堵墙：
+
+1. **临界物理推演不过关**：在毫米级偏移就会反转结局的 FlipTest 上，最强闭源模型配对准确率只有 18.3%（低于随机盲猜的 25%）；
+2. **静态几何都会漂**：StrideWorld 测了 15 个开源交互世界模型，14 个转一圈镜头静态场景就变形了，唯一稳住的是带显式 3D 缓存的；
+3. **局部改稿抽卡太贵**：导演只想让撞击晚半秒、其余机位打光全锁死，纯靠改 Prompt 重摇种子根本没法进工业管线。
+
+于是社区迅速裂变成了现在的**三方拉锯**：
+- **左端（全隐式通用派）**：Genie 4、Cosmos 3，外加把白盒代理收编成“原生可选模式”的 Seedance 2.5、Kling 4.0、MiniMax-H3；
+- **中间（生成式渲染器派）**：上游用引擎 / 物理仿真器 / Coding Agent 管状态和规则，下游视频模型吃廉价白盒灰模或包围盒，专心补材质光影，单卡已经卷到 41–83 FPS（Matrix-Game 4.0、EdenLive、NVIDIA M2R、MemoRenderer、CWM 2.0）；
+- **右端（代码原生无扩散派）**：Claude Fable 5.2、Code2Video 直接写单文件 WebGL2 / Manim 代码，干脆绕开视频扩散。
+
+但这绝不意味着“外置状态稳赢”——代理过细会导致灰模底色泄露和动作僵硬（精度–补全权衡），多帧 Chunk 和 3D VAE 卡死了端到端按键响应延迟 $T_{\text{ITP}}$，而实体销毁后的视觉记忆擦除至今没彻底解决。我们在综述第 9–10 章专门列出了 **3 条可证伪的折回条件**和未来视频模型在世界栈里的 **4 种候选终局角色**。
+
+详细拆解和 72 个系统的完整对比，我整理成了一篇长文，感兴趣的朋友可以直接看这篇专栏（同步开源了交互式官网和 347 篇一键 BibTeX 仓库）：
+
+[在此处粘贴你刚发布的知乎专栏文章链接，知乎会自动转为卡片]
+
+- 论文：[https://arxiv.org/abs/2612.02428](https://arxiv.org/abs/2612.02428)
+- 交互官网：[https://genrender-hub.github.io/](https://genrender-hub.github.io/)
+- GitHub Awesome 库：[https://github.com/GenRender-Hub/Awesome-Generative-Renderers](https://github.com/GenRender-Hub/Awesome-Generative-Renderers)
+
+#### 回答模板 B：文献盘点 / 入门指南问题下（干货导读 + 挂专栏卡片）
+
+刚和 18 所高校 42 位作者联合在 arXiv 上线了一篇 82 页的全景综述 ***Video Models as Generative Renderers***（[arXiv:2612.02428](https://arxiv.org/abs/2612.02428)），把 2016–2026 年间的 **347 篇核验文献、72 个代表系统（54 个 Tier-3 + 18 个 Tier 1–2）和 30 个评测基准**做了一次系统拉通，可以直接当这个方向的检索地图用：
+
+- **想理清分类边界（Ch. 2）**：提出了五级**规格阶梯（T0 → T3b）**，重点划清“录屏提取深度/姿态留在 Tier 2，外部可编辑构造才进 Tier 3”以及“Tier 3a/3b 看因果闭环、与 FPS 正交”两条硬规则；
+- **想看工程实现细节（Ch. 4–7）**：拆解了 54 个系统的四类注入通路（输入融合 18 / 控制分支 13 / H3 原生参考序列 14 + 其他上下文 4 / 交叉注意力 3）、不损控制力的结构引导少步蒸馏、实体/网格表面索引 KV 记忆（Mallea / MemoRenderer / M2R），以及去 3D VAE 的低延迟像素直出方案；
+- **想找 Benchmark 和代码（Ch. 8 & GitHub）**：30 个基准按“规格构造 → 规格渲染 → 终局体验”三阶段切分，全部官方主页、代码链接与 CSV 总表已开源在 [Awesome-Generative-Renderers](https://github.com/GenRender-Hub/Awesome-Generative-Renderers)，交互式检索主页见 [genrender-hub.github.io](https://genrender-hub.github.io/)。
+
+核心结论与图表导读可以看我刚发的这篇知乎长文：
+
+[在此处粘贴你刚发布的知乎专栏文章链接]
+

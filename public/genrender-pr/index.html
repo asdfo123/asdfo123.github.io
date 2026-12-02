@@ -327,6 +327,7 @@
         <a class="dl-btn" href="https://arxiv.org/abs/2612.02428" target="_blank">📄 arXiv:2612.02428 <small>已正式上线</small></a>
         <a class="dl-btn" href="GenRender-Survey-arxiv.zip" download>⬇ 下载 arXiv 上传包 <small>40.5 MiB</small></a>
         <a class="dl-btn" href="main.pdf" target="_blank">📄 查看终稿 PDF <small>82 页 · 0 警告</small></a>
+        <a class="dl-btn" href="GenRender_Survey_Zhihu.md" download>📘 下载知乎 Markdown <small>自动抓图</small></a>
         <a class="dl-btn" href="GenRender_Survey_WeChat.md" download>📝 下载公众号 Markdown</a>
         <a class="dl-btn" href="https://genrender-hub.github.io/" target="_blank">🌐 线上官网 Hub ↗</a>
         <a class="dl-btn" href="https://github.com/GenRender-Hub/Awesome-Generative-Renderers" target="_blank">💻 Awesome Repo ↗</a>
@@ -338,6 +339,7 @@
   <nav class="tabs-wrap">
     <div class="tabs" role="tablist">
       <button class="tab-btn active" data-tab="x">𝕏 X / Twitter <span class="tab-pill">@vclee8 风 + 英文连推</span></button>
+      <button class="tab-btn" data-tab="zhihu">📘 知乎专栏 <span class="tab-pill">直导 MD + 回答模板</span></button>
       <button class="tab-btn" data-tab="wechat">公众号长文 <span class="tab-pill">深度 + 精简</span></button>
       <button class="tab-btn" data-tab="media_sub">📮 媒体投稿 <span class="tab-pill">量子位/机器之心/新智元</span></button>
       <button class="tab-btn" data-tab="moments">微信朋友圈 <span class="tab-pill">3 套风格</span></button>
@@ -478,6 +480,77 @@ We give 3 falsifiable fold-back conditions &amp; 6 open directions. PRs &amp; st
           <div class="media-hint">🖼 配图：<code>images/fig17_open_problems.png</code></div>
         </article>
       </div>
+    </section>
+
+    <!-- ==================== TAB: ZHIHU COLUMN & ANSWERS ==================== -->
+    <section class="pane" id="pane-zhihu">
+      <div class="section-note" style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;">
+        <span><b>知乎一作专栏长文（零手动传图 · 一键导入）：</b><code>GenRender_Survey_Zhihu.md</code> 采用一作第一人称视角，全部 9 张高清图表已绑定线上 HTTPS 链接、公式统一为知乎原生 <code>$...$</code> / <code>$$...$$</code>、图注自动映射知乎灰字说明、文末带可复制 BibTeX。在 <code>zhuanlan.zhihu.com/write</code> 点击「文档导入 → Markdown」即可自动抓齐全部配图。</span>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <button class="copy-btn" id="copy-zhihu-md">复制知乎全文 MD</button>
+          <a class="copy-btn secondary" href="GenRender_Survey_Zhihu.md" download style="text-decoration:none;">下载 GenRender_Survey_Zhihu.md</a>
+        </div>
+      </div>
+
+      <article class="post-card">
+        <div class="post-head">
+          <div class="post-title"><span class="tag">知乎爆款标题</span> 5 套备选标题 &amp; 推荐绑定话题（Topics 上限 5 个）</div>
+        </div>
+        <div class="title-chips">
+          <div class="title-chip-row"><span><b>1. 问题驱动（最推荐）：</b>视频模型的终局是“世界模型”还是“生成式渲染器”？82 页综述梳理 347 篇文献与 72 个系统</span><button class="copy-btn secondary" data-copy-text="视频模型的终局是“世界模型”还是“生成式渲染器”？82 页综述梳理 347 篇文献与 72 个系统">复制</button></div>
+          <div class="title-chip-row"><span><b>2. 现象切入（高点击）：</b>三个半月涌现 36 篇：为什么大家突然把“世界状态”搬出视频模型？82 页生成式渲染器综述全拆解</span><button class="copy-btn secondary" data-copy-text="三个半月涌现 36 篇：为什么大家突然把“世界状态”搬出视频模型？82 页生成式渲染器综述全拆解">复制</button></div>
+          <div class="title-chip-row"><span><b>3. 路线交锋（强讨论）：</b>隐式基模、生成式渲染器与代码直出：347 篇文献看懂 2026 世界模型的“三方终局”</span><button class="copy-btn secondary" data-copy-text="隐式基模、生成式渲染器与代码直出：347 篇文献看懂 2026 世界模型的“三方终局”">复制</button></div>
+          <div class="title-chip-row"><span><b>4. 硬核框架（收藏向）：</b>当视频模型成为生成式渲染器：从五级规格阶梯（T0–T3b）到 83 FPS 实时流式系统的 82 页全景综述</span><button class="copy-btn secondary" data-copy-text="当视频模型成为生成式渲染器：从五级规格阶梯（T0–T3b）到 83 FPS 实时流式系统的 82 页全景综述">复制</button></div>
+          <div class="title-chip-row"><span><b>5. 图形×AI 跨界：</b>图形学拆开半个世纪的“建场与渲染”，为什么在 2026 视频生成里重新分家了？</span><button class="copy-btn secondary" data-copy-text="图形学拆开半个世纪的“建场与渲染”，为什么在 2026 视频生成里重新分家了？">复制</button></div>
+        </div>
+        <div class="media-hint">🏷 推荐绑定话题：<code>世界模型</code> <code>视频生成</code> <code>计算机视觉</code> <code>计算机图形学</code> <code>扩散模型（Diffusion Model）</code> ｜ 封面图：<code>images/fig01_teaser.png</code> 或 <code>images/fig02_metro.png</code></div>
+      </article>
+
+      <article class="post-card">
+        <div class="post-head">
+          <div class="post-title"><span class="tag gold">关联问题回答 A</span> 路线之争问题下引流回答（发完专栏后顺手答 2–3 题，推荐权重翻倍）</div>
+          <div class="post-actions"><span class="char-cnt" data-cnt-for="zhihu-ans-a"></span><button class="copy-btn" data-copy="zhihu-ans-a">复制回答 A</button></div>
+        </div>
+        <pre class="post-body" id="zhihu-ans-a">泻药。利益相关：刚和港中文、港科大（广州）、上交、自动化所、复旦、NUS、清华、北大等 18 所高校的 41 位合作者一起写完一篇 82 页的长篇综述 Video Models as Generative Renderers（arXiv:2612.02428，梳理了 347 篇核验文献和 72 个系统），正好正面回答这个问题。
+
+今年下半年最核心的一个现象是：在我们统计的 54 个 Tier-3 结构条件渲染器里，有 36 个集中在 8 月中旬到 11 月底这短短三个半月冒出来（10 月单月 18 篇）。为什么大家突然不让一个端到端视频模型硬扛一切了？因为实测撞上了三堵墙：
+
+1. 临界物理推演不过关：在毫米级偏移就会反转结局的 FlipTest 上，最强闭源模型配对准确率只有 18.3%（低于随机盲猜的 25%）；
+2. 静态几何都会漂：StrideWorld 测了 15 个开源交互世界模型，14 个转一圈镜头静态场景就变形了，唯一稳住的是带显式 3D 缓存的；
+3. 局部改稿抽卡太贵：导演只想让撞击晚半秒、其余机位打光全锁死，纯靠改 Prompt 重摇种子根本没法进工业管线。
+
+于是社区迅速裂变成了现在的三方拉锯：
+- 左端（全隐式通用派）：Genie 4、Cosmos 3，外加把白盒代理收编成“原生可选模式”的 Seedance 2.5、Kling 4.0、MiniMax-H3；
+- 中间（生成式渲染器派）：上游用引擎 / 物理仿真器 / Coding Agent 管状态和规则，下游视频模型吃廉价白盒灰模或包围盒，专心补材质光影，单卡已经卷到 41–83 FPS（Matrix-Game 4.0、EdenLive、NVIDIA M2R、MemoRenderer、CWM 2.0）；
+- 右端（代码原生无扩散派）：Claude Fable 5.2、Code2Video 直接写单文件 WebGL2 / Manim 代码，干脆绕开视频扩散。
+
+但这绝不意味着“外置状态稳赢”——代理过细会导致灰模底色泄露和动作僵硬（精度–补全权衡），多帧 Chunk 和 3D VAE 卡死了端到端按键响应延迟，而实体销毁后的视觉记忆擦除至今没彻底解决。我们在综述第 9–10 章专门列出了 3 条可证伪的折回条件和未来视频模型在世界栈里的 4 种候选终局角色。
+
+详细拆解和 72 个系统的完整对比，我整理成了一篇长文，感兴趣的朋友可以直接看这篇专栏（同步开源了交互式官网和 347 篇一键 BibTeX 仓库）：
+
+[在此处粘贴你刚发布的知乎专栏文章链接，知乎会自动转为卡片]
+
+- 论文：https://arxiv.org/abs/2612.02428
+- 交互官网：https://genrender-hub.github.io/
+- GitHub Awesome 库：https://github.com/GenRender-Hub/Awesome-Generative-Renderers</pre>
+        <div class="media-hint">💡 适合检索回答问题：《如何评价 2026 年世界模型的技术路线分化？》《视频生成模型距离真正的物理世界模拟器还有多远？》</div>
+      </article>
+
+      <article class="post-card">
+        <div class="post-head">
+          <div class="post-title"><span class="tag plum">关联问题回答 B</span> 综述盘点 / 入门指南问题下回答</div>
+          <div class="post-actions"><span class="char-cnt" data-cnt-for="zhihu-ans-b"></span><button class="copy-btn" data-copy="zhihu-ans-b">复制回答 B</button></div>
+        </div>
+        <pre class="post-body" id="zhihu-ans-b">刚和 18 所高校 42 位作者联合在 arXiv 上线了一篇 82 页的全景综述 Video Models as Generative Renderers（https://arxiv.org/abs/2612.02428），把 2016–2026 年间的 347 篇核验文献、72 个代表系统（54 个 Tier-3 + 18 个 Tier 1–2）和 30 个评测基准做了一次系统拉通，可以直接当这个方向的检索地图用：
+
+- 想理清分类边界（Ch. 2）：提出了五级规格阶梯（T0 → T3b），重点划清“录屏提取深度/姿态留在 Tier 2，外部可编辑构造才进 Tier 3”以及“Tier 3a/3b 看因果闭环、与 FPS 正交”两条硬规则；
+- 想看工程实现细节（Ch. 4–7）：拆解了 54 个系统的四类注入通路（输入融合 18 / 控制分支 13 / H3 原生参考序列 14 + 其他上下文 4 / 交叉注意力 3）、不损控制力的结构引导少步蒸馏、实体/网格表面索引 KV 记忆（Mallea / MemoRenderer / M2R），以及去 3D VAE 的低延迟像素直出方案；
+- 想找 Benchmark 和代码（Ch. 8 &amp; GitHub）：30 个基准按“规格构造 → 规格渲染 → 终局体验”三阶段切分，全部官方主页、代码链接与 CSV 总表已开源在 Awesome-Generative-Renderers（https://github.com/GenRender-Hub/Awesome-Generative-Renderers），中英双语交互主页见 https://genrender-hub.github.io/。
+
+核心结论与图表导读可以看我刚发的这篇知乎长文：
+
+[在此处粘贴你刚发布的知乎专栏文章链接]</pre>
+      </article>
     </section>
 
     <!-- ==================== TAB 2: WECHAT ARTICLE ==================== -->
@@ -1019,7 +1092,12 @@ License: arXiv.org perpetual, non-exclusive license (or CC BY 4.0)</pre>
       btn.addEventListener('click', () => doCopy(btn.dataset.copyText, btn));
     });
 
-    // Copy raw WeChat Markdown (deep & short)
+    // Copy raw Zhihu & WeChat Markdown
+    document.getElementById('copy-zhihu-md').addEventListener('click', async (e) => {
+      const res = await fetch('GenRender_Survey_Zhihu.md');
+      const md = await res.text();
+      doCopy(md, e.target);
+    });
     document.getElementById('copy-wechat-md').addEventListener('click', async (e) => {
       const res = await fetch('GenRender_Survey_WeChat.md');
       const md = await res.text();
