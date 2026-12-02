@@ -1,4 +1,12 @@
 [[news]]
+date = "2026.11"
+content = "Our multimodal System-1 decision model [LightDecision-1](https://arxiv.org/abs/2611.37375) (4B & 27B) is now on arXiv! ([Project Page](https://lightdecision.github.io/) & [Code](https://github.com/LightDecision/lightdecision-1))"
+
+[[news]]
+date = "2026.11"
+content = "Our programmable filmmaking agent [VOL-Agent](https://arxiv.org/abs/2611.23950) (Video Orchestration Language) is now on arXiv!"
+
+[[news]]
 date = "2026.09"
 content = "Our benchmark paper [OPIS](https://arxiv.org/abs/2609.35052) for evaluating multi-object memory in video world models is now on arXiv! ([Code](https://github.com/SSStarain/OPIS) & [Dataset](https://huggingface.co/datasets/Kirito-Lab/OPIS-dataset))"
 

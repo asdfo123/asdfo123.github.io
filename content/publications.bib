@@ -1,3 +1,38 @@
+@misc{lightdecision2026,
+    selected={true},
+    title={LightDecision-1: An Open-Vocabulary Probabilistic Multimodal Decision Model},
+    author={LightDecision-1 Team and Junhao Shen and Mingqi Gao and Zishan Xu and Enjun Du and Zirong Chen and Xinye Li and Jinyang Huang and Zhanqiu Zhang* and Yiwen Guo* and Hong Cheng},
+    year={2026},
+    month = nov,
+    eprint={2611.37375},
+    archivePrefix={arXiv},
+    primaryClass={cs.LG},
+    url={https://arxiv.org/abs/2611.37375},
+    website={https://lightdecision.github.io/},
+    code={https://github.com/LightDecision/lightdecision-1},
+    models={https://huggingface.co/shenjunhao/lightdecision-1-27b},
+    venue = {arXiv preprint},
+    preview = {lightdecision1.png},
+    abstract = {A visual agent acts on what it sees, and needs to observe at each step to make fast and scene-grounded decisions. However, existing System-1 decision models risk disrupting visual-semantic representations through reused vocabulary tokens, struggle to capture option interactions without order sensitivity, and scale poorly to large option sets. Thus, we introduce LightDecision-1, a family of 4B and 27B open-vocabulary multimodal System-1 decision models that produce a probability distribution over a variable set of natural-language options in a single forward pass. Specifically, the backbone encodes each option in a separate branch that shares the same multimodal state and query, and a permutation-equivariant attention head compares options jointly so that reordering options preserves assigned probabilities. Combining SFT with reinforcement learning for calibrated decisions (RLCD), LightDecision-1-27B achieves 41.33% progress on GameWorld and 48.67% success on EmbodiedBench-Habitat with sub-second latency and order invariance.},
+    description = {A family of 4B and 27B open-vocabulary multimodal System-1 decision models with prefix-shared parallel option branches and permutation-equivariant set attention.}
+}
+
+@misc{yang2026volagent,
+    selected={true},
+    title={VOL-Agent: Programming Your Film via Video Orchestration Language Agentic System},
+    author={Hongji Yang and Yucheng Zhou and Lingting Zhu and Shengju Qian and Xinye Li and Huan Zheng and Dongyue Lu and Wei Chow and Xin Wang and Cheng-zhong Xu and Jianbing Shen*},
+    year={2026},
+    month = nov,
+    eprint={2611.23950},
+    archivePrefix={arXiv},
+    primaryClass={cs.CV},
+    url={https://arxiv.org/abs/2611.23950},
+    venue = {arXiv preprint},
+    preview = {volagent.png},
+    abstract = {Recent video foundation models generate high-quality and limited-length clips, but orchestrating them into minute-level, story-coherent films remains an open problem. Existing video agents rely heavily on natural-language planning or predefined workflows, making production hard to program, customize, and extend. We introduce VOL-Agent, a programmable video agent built on a Video Orchestration Language (VOL) that decouples static structural compilation and validation (CODING and BUILD) from skill-driven dynamic runtime execution (RUN). Combined with a structural multimodal memory that tracks entity and world states across shots, VOL-Agent generates minute-scale story-coherent films with strong quality and controlled cost.},
+    description = {A programmable video agent built on Video Orchestration Language (VOL) with static compilation, skill-driven execution, and structural multimodal memory for minute-scale filmmaking.}
+}
+
 @misc{wang2026opis,
     selected={true},
     title={OPIS: An Input-Grounded Benchmark for Multi-Object Memory in Video World Models},
