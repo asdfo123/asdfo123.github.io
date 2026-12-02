@@ -1,4 +1,4 @@
-# GenRender Survey 全平台宣发 Kit（X / 知乎 / 朋友圈 / 小红书 / 公众号）
+# GenRender Survey 全平台宣发 Kit（X / LinkedIn / 知乎 / 朋友圈 / 小红书 / 公众号）
 
 > 对应论文：*Video Models as Generative Renderers: Foundations, Interfaces, Systems, and Beyond*（82 页 / 347 篇验证文献 / 72 代表系统 / 54 Tier-3 / 30 基准 / 18 校 42 位作者）
 > 交互官网：https://genrender-hub.github.io/
@@ -254,4 +254,83 @@ We list 3 falsifiable fold-back conditions and 6 open directions. Check out the 
 核心结论与图表导读可以看我刚发的这篇知乎长文：
 
 [在此处粘贴你刚发布的知乎专栏文章链接]
+
+---
+
+## 五、LinkedIn 英文文案（国际学术与工业界版 · 零 GPT 套话）
+
+### 5.1 Lead Author Deep-Dive（主推一作深度版 · 配 `GenRender_X_Promo_15s.mp4` 或 `fig01_teaser.png` + `tab01_stats_en.png` + `fig02_metro.png` + `fig17_open_problems.png`）
+
+Computer graphics spent half a century separating scene construction from pixel rendering. Early text-to-video collapsed both into a single black box—and late 2026 is pulling them apart again.
+
+Together with 41 collaborators across 18 institutions (CUHK, HKUST(GZ), SJTU, CASIA, Fudan, NUS, USTC, PKU, HKU, Tsinghua, and more), we are sharing our 82-page survey:
+
+"Video Models as Generative Renderers: Foundations, Interfaces, Systems, and Beyond"
+
+Over the past few months, we audited 347 primary sources, 72 representative systems (including 54 Tier-3 structure-conditioned renderers), and 30 benchmarks to map what is rapidly becoming a core architectural split in video generation and world modeling.
+
+Why is this happening now?
+Standalone video generators have made remarkable leaps in visual priors, yet continue to hit three hard walls in production and simulation: brittle counterfactual physics, geometric drift across camera revisits, and the prohibitive cost of re-rolling seeds for local shot edits. Instead of asking one denoiser to simultaneously act as physics engine, state database, and shader, a wave of recent systems—36 of our 54 Tier-3 renderers landed between mid-August and late November 2026 alone—moves state and rules back upstream into game engines, physics simulators, and coding agents, leaving the video model to faithfully render specified structure and complete unconstrained surface detail.
+
+Five technical takeaways from the survey:
+
+1. Why not just rasterize if 3D structure already exists upstream?
+Finished rasterization requires sculpted meshes, UV maps, rigging, secondary cloth/hair simulation, and lighting. Generative renderers turn inexpensive clay block-outs, 3D boxes, or capsule mechanics into photorealistic footage—dramatically cutting asset cost for one-off shots and combinatorially diverse game interactions.
+
+2. The Specification Ladder (T0 → T3b): provenance and causality over tensor shape.
+Depth or pose extracted from recorded footage stays at Tier 2 because there is no editable world behind it. Within Tier 3, pre-fixed clips (3a) vs. live causal streams (3b) is a question of state authority and timing, completely orthogonal to wall-clock FPS.
+
+3. Finer proxies are not monotonically better (the precision–completion trade-off).
+Overly detailed grey-shaded drafts or rigid placeholder keyframes leak flat albedo and stiff articulation into the final video, whereas coarse semantic/mechanic proxies paired with visual references often let the video prior move more naturally.
+
+4. Steady-state FPS ≠ interactive responsiveness.
+At Tier 3b (now reaching 25–83 FPS on single GPUs), input-to-photon latency is floored by multi-frame chunk buffering and 3D causal VAE decoding—driving entity/surface-indexed KV memory banks (e.g., MemoRenderer, M2R) and decoder-free pixel-space heads.
+
+5. An honest three-way tension—not a foregone conclusion.
+We place generative renderers in direct conversation with implicit generalist world models on the left (Genie 4, Cosmos 3, plus convergent generalists like Seedance 2.5, Kling 4.0, and MiniMax-H3 that natively accept clay proxies) and code-native WebGL/procedural agents on the right (Claude Fable 5.2, Code2Video) that bypass video diffusion altogether, laying out 3 falsifiable fold-back conditions and 6 open problems.
+
+Paper (arXiv): https://arxiv.org/abs/2612.02428
+Interactive Survey Hub (EN/ZH): https://genrender-hub.github.io/
+Awesome List & Verified BibTeX/CSV: https://github.com/GenRender-Hub/Awesome-Generative-Renderers
+Hugging Face Paper Page: https://huggingface.co/papers/2612.02428
+
+Feedback, discussions, and PRs for new works are very welcome!
+
+#ComputerVision #ComputerGraphics #VideoGeneration #WorldModels #GenerativeAI #EmbodiedAI #DeepLearning
+
+---
+
+### 5.2 Concise Edition（精炼快读版 · 配 `tab01_stats_en.png` + `fig02_metro.png`）
+
+36 structure-conditioned video renderers appeared in just 3.5 months between mid-August and late November 2026 (18 in October alone). Something fundamental is shifting in how video models and world models are built.
+
+With 41 co-authors across 18 institutions, we put together an 82-page survey—"Video Models as Generative Renderers"—synthesizing 347 verified references, 72 systems, and 30 benchmarks into one framework.
+
+The core shift: instead of forcing a single end-to-end video model to hold long-horizon memory, exact game rules, and counterfactual physics inside latent tokens, systems are moving state upstream into engines, physics simulators, and coding agents—using the video model strictly as a generative renderer over cheap clay block-outs, G-buffers, or 3D proxies.
+
+What we cover inside:
+• A 5-tier Specification Ladder (T0 → T3b) separating provenance from tensor format, and causal state loops (3b) from inference FPS (3a)
+• Architectural pathways across all 54 Tier-3 systems, selective proxy reading, and control-preserving few-step distillation
+• Real-time streaming systems (up to 83 FPS), surface-indexed KV memory, and breaking the 3D VAE input-to-photon latency floor
+• The emerging three-way tension among implicit world models (Genie 4, Cosmos 3), generative renderers, and code-native WebGL agents (Claude Fable 5.2)—with 3 falsifiable fold-back conditions
+
+📄 Paper: https://arxiv.org/abs/2612.02428
+🌐 Interactive Hub: https://genrender-hub.github.io/
+💻 GitHub Awesome List: https://github.com/GenRender-Hub/Awesome-Generative-Renderers
+
+#VideoGeneration #WorldModels #ComputerGraphics #ComputerVision #GenerativeAI
+
+---
+
+### 5.3 First-Comment Link Card（防 LinkedIn 外链降权的首评模板）
+
+Links & open-source resources for "Video Models as Generative Renderers" (82 pages, 347 verified works, 72 systems, 30 benchmarks):
+
+• arXiv (2612.02428): https://arxiv.org/abs/2612.02428
+• Interactive Survey Hub (with live 3D proxy-to-render wipe comparisons, interactive roadmap & searchable library): https://genrender-hub.github.io/
+• GitHub Awesome Repository (machine-readable CSVs + one-click BibTeX): https://github.com/GenRender-Hub/Awesome-Generative-Renderers
+• Hugging Face Daily Papers: https://huggingface.co/papers/2612.02428
+
+If we missed your recent work or if you have updated latency/benchmark numbers, feel free to open an issue or PR on GitHub!
+
 

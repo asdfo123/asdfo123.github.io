@@ -339,6 +339,7 @@
   <nav class="tabs-wrap">
     <div class="tabs" role="tablist">
       <button class="tab-btn active" data-tab="x">𝕏 X / Twitter <span class="tab-pill">@vclee8 风 + 英文连推</span></button>
+      <button class="tab-btn" data-tab="linkedin">💼 LinkedIn (EN) <span class="tab-pill">3 套英文 + 首评链接</span></button>
       <button class="tab-btn" data-tab="zhihu">📘 知乎专栏 <span class="tab-pill">直导 MD + 回答模板</span></button>
       <button class="tab-btn" data-tab="wechat">公众号长文 <span class="tab-pill">深度 + 精简</span></button>
       <button class="tab-btn" data-tab="media_sub">📮 媒体投稿 <span class="tab-pill">量子位/机器之心/新智元</span></button>
@@ -480,6 +481,107 @@ We give 3 falsifiable fold-back conditions &amp; 6 open directions. PRs &amp; st
           <div class="media-hint">🖼 配图：<code>images/fig17_open_problems.png</code></div>
         </article>
       </div>
+    </section>
+
+    <!-- ==================== TAB: LINKEDIN (EN) ==================== -->
+    <section class="pane" id="pane-linkedin">
+      <div class="section-note">
+        <b>LinkedIn 国际学术与工业界发帖校准（上限 3,000 字符）：</b>前两行（~210 字符）卡在 <code>...see more</code> 折叠线前直接抛出核心洞察，完全去除了 “Thrilled / humbled 🚀✨” 等典型 GPT 套话；贴合北美/欧洲大厂 Research Scientist 与教授阅读习惯。推荐上传原生视频 <code>GenRender_X_Promo_15s.mp4</code> 或多图轮播（<code>fig01_teaser.png</code> + <code>tab01_stats_en.png</code> + <code>fig02_metro.png</code> + <code>fig17_open_problems.png</code>）。
+      </div>
+
+      <article class="post-card">
+        <div class="post-head">
+          <div class="post-title"><span class="tag">主推 · Lead Author Deep-Dive</span> 深度观点版（适合一作首发 · 约 2,050 字符）</div>
+          <div class="post-actions">
+            <span class="char-cnt" data-cnt-for="li-en-deep"></span>
+            <button class="copy-btn" data-copy="li-en-deep">一键复制</button>
+          </div>
+        </div>
+        <pre class="post-body" id="li-en-deep">Computer graphics spent half a century separating scene construction from pixel rendering. Early text-to-video collapsed both into a single black box—and late 2026 is pulling them apart again.
+
+Together with 41 collaborators across 18 institutions (CUHK, HKUST(GZ), SJTU, CASIA, Fudan, NUS, USTC, PKU, HKU, Tsinghua, and more), we are sharing our 82-page survey:
+
+"Video Models as Generative Renderers: Foundations, Interfaces, Systems, and Beyond"
+
+Over the past few months, we audited 347 primary sources, 72 representative systems (including 54 Tier-3 structure-conditioned renderers), and 30 benchmarks to map what is rapidly becoming a core architectural split in video generation and world modeling.
+
+Why is this happening now?
+Standalone video generators have made remarkable leaps in visual priors, yet continue to hit three hard walls in production and simulation: brittle counterfactual physics, geometric drift across camera revisits, and the prohibitive cost of re-rolling seeds for local shot edits. Instead of asking one denoiser to simultaneously act as physics engine, state database, and shader, a wave of recent systems—36 of our 54 Tier-3 renderers landed between mid-August and late November 2026 alone—moves state and rules back upstream into game engines, physics simulators, and coding agents, leaving the video model to faithfully render specified structure and complete unconstrained surface detail.
+
+Five technical takeaways from the survey:
+
+1. Why not just rasterize if 3D structure already exists upstream?
+Finished rasterization requires sculpted meshes, UV maps, rigging, secondary cloth/hair simulation, and lighting. Generative renderers turn inexpensive clay block-outs, 3D boxes, or capsule mechanics into photorealistic footage—dramatically cutting asset cost for one-off shots and combinatorially diverse game interactions.
+
+2. The Specification Ladder (T0 → T3b): provenance and causality over tensor shape.
+Depth or pose extracted from recorded footage stays at Tier 2 because there is no editable world behind it. Within Tier 3, pre-fixed clips (3a) vs. live causal streams (3b) is a question of state authority and timing, completely orthogonal to wall-clock FPS.
+
+3. Finer proxies are not monotonically better (the precision–completion trade-off).
+Overly detailed grey-shaded drafts or rigid placeholder keyframes leak flat albedo and stiff articulation into the final video, whereas coarse semantic/mechanic proxies paired with visual references often let the video prior move more naturally.
+
+4. Steady-state FPS ≠ interactive responsiveness.
+At Tier 3b (now reaching 25–83 FPS on single GPUs), input-to-photon latency is floored by multi-frame chunk buffering and 3D causal VAE decoding—driving entity/surface-indexed KV memory banks (e.g., MemoRenderer, M2R) and decoder-free pixel-space heads.
+
+5. An honest three-way tension—not a foregone conclusion.
+We place generative renderers in direct conversation with implicit generalist world models on the left (Genie 4, Cosmos 3, plus convergent generalists like Seedance 2.5, Kling 4.0, and MiniMax-H3 that natively accept clay proxies) and code-native WebGL/procedural agents on the right (Claude Fable 5.2, Code2Video) that bypass video diffusion altogether, laying out 3 falsifiable fold-back conditions and 6 open problems.
+
+Paper (arXiv): https://arxiv.org/abs/2612.02428
+Interactive Survey Hub (EN/ZH): https://genrender-hub.github.io/
+Awesome List &amp; Verified BibTeX/CSV: https://github.com/GenRender-Hub/Awesome-Generative-Renderers
+Hugging Face Paper Page: https://huggingface.co/papers/2612.02428
+
+Feedback, discussions, and PRs for new works are very welcome!
+
+#ComputerVision #ComputerGraphics #VideoGeneration #WorldModels #GenerativeAI #EmbodiedAI #DeepLearning</pre>
+        <div class="media-hint">🎬 最佳附件：直接上传 <code>GenRender_X_Promo_15s.mp4</code>，或 4 图轮播 <code>fig01_teaser.png</code> + <code>tab01_stats_en.png</code> + <code>fig02_metro.png</code> + <code>fig17_open_problems.png</code></div>
+      </article>
+
+      <article class="post-card">
+        <div class="post-head">
+          <div class="post-title"><span class="tag gold">精炼高传播版</span> Concise Edition（移动端 45 秒快读 · 约 1,050 字符）</div>
+          <div class="post-actions">
+            <span class="char-cnt" data-cnt-for="li-en-short"></span>
+            <button class="copy-btn" data-copy="li-en-short">一键复制</button>
+          </div>
+        </div>
+        <pre class="post-body" id="li-en-short">36 structure-conditioned video renderers appeared in just 3.5 months between mid-August and late November 2026 (18 in October alone). Something fundamental is shifting in how video models and world models are built.
+
+With 41 co-authors across 18 institutions, we put together an 82-page survey—"Video Models as Generative Renderers"—synthesizing 347 verified references, 72 systems, and 30 benchmarks into one framework.
+
+The core shift: instead of forcing a single end-to-end video model to hold long-horizon memory, exact game rules, and counterfactual physics inside latent tokens, systems are moving state upstream into engines, physics simulators, and coding agents—using the video model strictly as a generative renderer over cheap clay block-outs, G-buffers, or 3D proxies.
+
+What we cover inside:
+• A 5-tier Specification Ladder (T0 → T3b) separating provenance from tensor format, and causal state loops (3b) from inference FPS (3a)
+• Architectural pathways across all 54 Tier-3 systems, selective proxy reading, and control-preserving few-step distillation
+• Real-time streaming systems (up to 83 FPS), surface-indexed KV memory, and breaking the 3D VAE input-to-photon latency floor
+• The emerging three-way tension among implicit world models (Genie 4, Cosmos 3), generative renderers, and code-native WebGL agents (Claude Fable 5.2)—with 3 falsifiable fold-back conditions
+
+📄 Paper: https://arxiv.org/abs/2612.02428
+🌐 Interactive Hub: https://genrender-hub.github.io/
+💻 GitHub Awesome List: https://github.com/GenRender-Hub/Awesome-Generative-Renderers
+
+#VideoGeneration #WorldModels #ComputerGraphics #ComputerVision #GenerativeAI</pre>
+        <div class="media-hint">🖼 最佳附件：<code>images/tab01_stats_en.png</code> + <code>images/fig02_metro.png</code>（英文高清统计总表 + 四脉络演化图）</div>
+      </article>
+
+      <article class="post-card">
+        <div class="post-head">
+          <div class="post-title"><span class="tag plum">合作者转发模板 + 首评链接卡</span> Co-Author Post &amp; First-Comment Boost（防外链降权备选）</div>
+          <div class="post-actions">
+            <span class="char-cnt" data-cnt-for="li-en-comment"></span>
+            <button class="copy-btn" data-copy="li-en-comment">复制首评链接卡</button>
+          </div>
+        </div>
+        <pre class="post-body" id="li-en-comment">Links &amp; open-source resources for "Video Models as Generative Renderers" (82 pages, 347 verified works, 72 systems, 30 benchmarks):
+
+• arXiv (2612.02428): https://arxiv.org/abs/2612.02428
+• Interactive Survey Hub (with live 3D proxy-to-render wipe comparisons, interactive roadmap &amp; searchable library): https://genrender-hub.github.io/
+• GitHub Awesome Repository (machine-readable CSVs + one-click BibTeX): https://github.com/GenRender-Hub/Awesome-Generative-Renderers
+• Hugging Face Daily Papers: https://huggingface.co/papers/2612.02428
+
+If we missed your recent work or if you have updated latency/benchmark numbers, feel free to open an issue or PR on GitHub!</pre>
+        <div class="media-hint">💡 LinkedIn 小技巧：若想最大化冷启动推荐流曝光，可把主帖末尾的 4 行 URL 删掉，发帖后立刻将上方这段话贴在 <b>第 1 条评论（First Comment）</b>。</div>
+      </article>
     </section>
 
     <!-- ==================== TAB: ZHIHU COLUMN & ANSWERS ==================== -->
