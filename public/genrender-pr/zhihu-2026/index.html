@@ -1,0 +1,494 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>2026 年度总结 & 大 Bench 理论 — 知乎双篇特稿工作台 (Xinye Li)</title>
+  <style>
+    :root {
+      --bg: #F6F4EE; --card: #FFFFFF; --ink: #15221E; --muted: #5C6C67;
+      --line: #E2DDD2; --teal: #1E5246; --teal-soft: #E8F3EF; --blue: #355E84;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: 'PingFang SC', 'Noto Sans SC', -apple-system, BlinkMacSystemFont, sans-serif; background: var(--bg); color: var(--ink); line-height: 1.75; }
+    .top { background: #14211D; color: #F4F7F5; padding: 28px 24px 22px; border-bottom: 1px solid #263A34; }
+    .wrap { max-width: 1040px; margin: 0 auto; }
+    .kicker { font-size: 12px; letter-spacing: 1.5px; text-transform: uppercase; color: #8AD4BC; font-weight: 700; }
+    .top h1 { margin: 6px 0 8px; font-size: 26px; line-height: 1.3; }
+    .top p { margin: 0; color: #B9C8C3; font-size: 14px; }
+    .tabs { display: flex; gap: 10px; margin-top: 18px; flex-wrap: wrap; }
+    .tab-btn { border: 1px solid rgba(255,255,255,0.2); background: rgba(255,255,255,0.06); color: #E7F0ED; padding: 9px 16px; border-radius: 999px; font-size: 14px; font-weight: 600; cursor: pointer; }
+    .tab-btn.active { background: #8AD4BC; color: #10201B; border-color: #8AD4BC; }
+    .main { max-width: 1040px; margin: 26px auto 64px; padding: 0 20px; }
+    .pane { display: none; }
+    .pane.active { display: block; }
+    .bar { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 14px 18px; margin-bottom: 18px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; }
+    .bar-note { font-size: 13.5px; color: var(--muted); }
+    .btn-row { display: flex; gap: 8px; flex-wrap: wrap; }
+    .btn { background: var(--teal); color: #FFF; border: 0; padding: 8px 15px; border-radius: 8px; font-size: 13px; font-weight: 600; cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; }
+    .btn.sec { background: var(--teal-soft); color: var(--teal); }
+    .zhihu-paper { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 40px 48px; box-shadow: 0 8px 28px rgba(20,33,29,0.04); }
+    .zhihu-paper h1 { font-size: 26px; line-height: 1.38; margin: 0 0 20px; color: #121212; }
+    .zhihu-paper h2 { font-size: 20px; line-height: 1.45; margin: 32px 0 14px; padding-left: 12px; border-left: 4px solid var(--teal); color: #121212; }
+    .zhihu-paper h3 { font-size: 16.5px; margin: 22px 0 10px; color: #1E332D; }
+    .zhihu-paper p, .zhihu-paper li { font-size: 15.8px; color: #262626; line-height: 1.85; }
+    .zhihu-paper p { margin: 0 0 16px; }
+    .zhihu-paper ul, .zhihu-paper ol { margin: 0 0 18px; padding-left: 22px; }
+    .zhihu-paper li { margin-bottom: 8px; }
+    .zhihu-paper code { background: #F2F4F3; padding: 2px 6px; border-radius: 4px; font-size: 0.9em; color: #1E5246; }
+    .zhihu-paper a { color: #175199; text-decoration: none; border-bottom: 1px solid rgba(23,81,153,0.3); }
+    .zhihu-paper hr { border: 0; border-top: 1px solid #EBE8E0; margin: 28px 0; }
+    .zhihu-paper figure { margin: 24px 0; text-align: center; }
+    .zhihu-paper figure img { max-width: 100%; border-radius: 10px; border: 1px solid #E5E1D8; }
+    .zhihu-paper figcaption { font-size: 13px; color: #8590A6; margin-top: 8px; }
+    .gallery { display: grid; grid-template-columns: repeat(auto-fill, minmax(440px, 1fr)); gap: 18px; }
+    .g-card { background: #FFF; border: 1px solid var(--line); border-radius: 12px; overflow: hidden; }
+    .g-card img { width: 100%; display: block; border-bottom: 1px solid var(--line); }
+    .g-foot { padding: 10px 14px; display: flex; justify-content: space-between; align-items: center; font-size: 13px; }
+    .dl-lnk { color: var(--teal); font-weight: 700; text-decoration: none; }
+    @media (max-width: 720px) { .zhihu-paper { padding: 24px 20px; } .gallery { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <header class="top">
+    <div class="wrap">
+      <div class="kicker">ZHIHU INVITED ANSWERS & ARTICLES · XINYE LI (@VCLEE8)</div>
+      <h1>知乎邀答双篇特稿工作台：2026 年度总结 × 「大 Bench 理论」深度展开</h1>
+      <p>全部 7 张高清配图已绑定线上 HTTPS 图床链接，在知乎编辑器选择「文档导入 → Markdown」即可自动拉取全套图片与排版。返回 <a href="../" style="color:#8AD4BC;">GenRender 宣发主页 ↗</a></p>
+      <div class="tabs">
+        <button class="tab-btn active" data-t="p1">📝 第一篇：如何总结你的 2026？（PhD × 实习视角）</button>
+        <button class="tab-btn" data-t="p2">🧭 第二篇：基模时代的「大 Bench 理论」方法论</button>
+        <button class="tab-btn" data-t="p3">🖼 全部 7 张高清配图 & 实测统计原图下载</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="main">
+    <section class="pane active" id="p1">
+      <div class="bar">
+        <span class="bar-note"><b>适用问题：</b>《作为一名科技从业者，如何总结你的 2026？》｜ 共配 5 张定制信息图与真实网页/推文实况图</span>
+        <div class="btn-row">
+          <button class="btn" data-copy="raw-md1">一键复制知乎 Markdown（含自动图床）</button>
+          <a class="btn sec" href="Zhihu_1_2026_Summary_PhD.md" download>下载 .md 文件</a>
+        </div>
+      </div>
+      <article class="zhihu-paper"><h1>作为一名科技从业者，如何总结你的 2026？——从本科到 PhD、在工业界与开源社区之间重新校准科研坐标</h1>
+<p>如果非要用一句话总结我的 2026，大概是：<b>在这一年里，我完成了从本科生到博士生的身份切换，却也几乎同时祛魅了“躲在象牙塔里闭门憋顶会”的传统读博叙事。</b></p>
+<p>今年春天，我结束在哈工大（威海）的本科阶段，拿到香港中文大学（CUHK）的 PhD Offer；与此同时，我全年几乎没有离开过工业界一线——上半年在腾讯 PCG 实习，8 月入选「青云计划」转入腾讯游戏光子工作室群，做视频生成与交互式世界模型。</p>
+<p>一边是刚踏入学术体系的 PhD 新生，一边是算力、数据与业务需求按周滚动的工业界实习生。站在深港往返的折叠视角里回头看，2026 给我的体感只有两个字：<b>太快</b>。快到年初立下的方向年中就开始重构，年中爆火的概念到了年底已经在激辩存废；也快到逼着我不得不重新思考：<b>在基模吞噬一切的时代，一个刚起步的 PhD 到底该把时间投向哪里？</b></p>
+<figure><img src="images/fig1_2026_arc.png" alt="我的 2026 科研与认知转向轨迹：从闭门等审稿到高频正反馈" loading="lazy"/><figcaption>我的 2026 科研与认知转向轨迹：从闭门等审稿到高频正反馈</figcaption></figure>
+<hr/>
+<h2>一、年初的迷茫与转向：从旧舒适区跳进 World Model</h2>
+<p>说实话，2026 年刚开年的时候，我是有点迷茫的。</p>
+<p>本科期间我最早做的是大语言模型的知识编辑（Knowledge / Model Editing）与推理评估，手头攒下的两篇工作后来也顺利中了 ACL 2026 主会。按理说顺着这条线继续水到渠成地往下发论文是最稳妥的选择，但身处模型迭代一线，你能极其清晰地感受到一种寒意：<b>很多建立在中小模型局部缺陷上的修补式方向，正在被基模预训练和后训练的算力压路机成片抹平。</b> 继续留在舒适区里雕花，哪怕还能发几篇会，也很难说服自己这事在一年后还有人关心。</p>
+<p>转机出现在今年三四月。当时多模态社区里，从单纯的 <b>Video Generation（视频生成）</b> 迈向可交互 <b>World Model（世界模型）</b> 的呼声越来越高——不再只是抽卡式地生成一段 5 秒钟好看但不可控的视频，而是让模型实时响应键盘、鼠标甚至物理动作，去模拟一个可交互的数字世界。</p>
+<p>为了逼自己快速摸清这个新领域的脉络，我在 4 月初把从 <code>Diffusion Forcing</code>、<code>CausVid</code>、<code>Self Forcing</code>、<code>Causal Forcing</code> 到 <code>GameFactory</code>、<code>Matrix-Game</code>、<code>Solaris</code> 的整条自回归视频扩散蒸馏技术线啃了一遍，没有留在本地当私密笔记，而是直接整理成了一篇长文技术博客《World Model 初探》挂到了个人主页上。现在回想起来，那是今年养成的一个好习惯的起点：<b>把输入变成公开的结构化输出，先和真实世界建立连接。</b></p>
+<hr/>
+<h2>二、第一次正反馈冲击：不等漫长的顶会流程，先开源一套 8 卡方案</h2>
+<p>真正让我对“科研该怎么做”产生根本动摇的，是今年 5 月底做 <b><code>ForgeWM</code></b> 的经历。</p>
+<p>当时刚进 World Model 领域，我想动手训一个真正能用键鼠实时操控的可玩视频世界模型，结果一圈代码翻下来发现门槛高得劝退：主流效果好的工作大多只放推理权重、不放完整训练管线和配对动作数据；而动辄上百张卡的私有训练配置，对普通高校博士生来说根本无从下手。</p>
+<p>那时候摆在面前的有两条路：</p>
+<ul>
+<li><b>传统路径</b>：把跑通的四阶段渐进式因果训练配方捂在手里，等攒够消融实验投一个大半年后才出结果的顶会，在盲审周期里祈祷别撞车、别过时；</li>
+<li><b>开源先行路径</b>：趁社区最缺一套“普通实验室也能跑起来”的基线时，直接把基于开源数据的 <b>8 张卡端到端可复现训练管线</b>、1/2/4 步蒸馏权重（单卡一步去噪跑到 72 FPS，支持键鼠与手柄跨游戏迁移）全部开源出去。</li>
+</ul>
+<p>我选了后者。5 月底仓库上线，8 月补齐技术报告挂上 arXiv（<a href="https://arxiv.org/abs/2608.14022" target="_blank" rel="noopener">arXiv:2608.14022</a>）。</p>
+<figure><img src="images/fig2_opensource_flywheel.png" alt="2026 年两次开源实践的正向反馈闭环：ForgeWM 与 GenRender Survey Hub" loading="lazy"/><figcaption>2026 年两次开源实践的正向反馈闭环：ForgeWM 与 GenRender Survey Hub</figcaption></figure>
+<p>后面发生的事情给了我极大的触动：没有任何顶会背书，GitHub 仓库很快涨到了 <b>120+ Stars</b>，有完全不认识的同行自发把整套英文 README 逐句翻译成中文教程放进知识库，也有不少研究者顺着代码来提 Issue、交流因果蒸馏里的曝光偏差细节，还有技术媒体主动写了深度拆解。</p>
+<p>那种<b>“今天把东西做出来推上去，这周就能看到别人真正在跑你的代码、给你提改进意见”</b>的即时正反馈，是等八个月收三封冷冰冰的审稿意见完全给不了的。这件事让我彻底想通了一件事：<b>在今天这个技术半衰期按月甚至按周计算的时代，哪怕是已经提速过的学术会议周期，也依然太慢了。</b> 写高信息密度的 Blog、做低门槛能复现的开源、甚至认真经营自己在技术社区里的受众和号召力——在这个时代，<b>真实的 Impact 和 Attention，往往比关起门来多攒一篇滞后的会议论文重要得多。</b></p>
+<hr/>
+<h2>三、写完 82 页综述后的冷思考：半年之内，World Model 已历沧海桑田</h2>
+<p>到了下半年，这种“时代狂飙”的体感变得更加剧烈。</p>
+<p>前两天，我作为第一作者兼 Project Lead，和来自港中文、港科大（广州）、上交、自动化所、复旦、NUS、中科大、北大、港大、清华等 18 所高校与机构的 41 位合作者一起，把肝了几个月的 82 页全景综述 <b><i>Video Models as Generative Renderers</i></b>（<a href="https://arxiv.org/abs/2612.02428" target="_blank" rel="noopener">arXiv:2612.02428</a>）连同中英双语交互式主页（<a href="https://genrender-hub.github.io/" target="_blank" rel="noopener">genrender-hub.github.io</a>）和开源仓库一起放了出来。</p>
+<p>社区的反馈依然快得惊人：上线短短两天，Hugging Face Daily Papers 上拿到了 <b>120+ Upvotes</b>，配套的 Awesome 仓库突破 <b>110+ Stars</b>，X 上的发布帖刷出了 <b>10.8 万+ 浏览</b>，甚至当天就有 NVIDIA Spatial Intelligence Lab 的一作主动跑来 GitHub 提 Issue 讨论并补充他们的新系统。</p>
+<p>但在整理这 <b>347 篇核验文献、72 个代表系统和 30 个评测基准</b> 的过程中，最让我后背发凉的，其实是学术风向变迁的速度——</p>
+<figure><img src="images/fig3_wm_bifurcation.png" alt="年中还在众星捧月的 World Model，下半年迅速陷入三方存废激辩" loading="lazy"/><figcaption>年中还在众星捧月的 World Model，下半年迅速陷入三方存废激辩</figcaption></figure>
+<p>年中大家还在狂热追捧“一个端到端视频模型学会全部物理规律与世界状态”的宏大叙事；结果撞上反事实物理脆弱、相机转一圈静态几何就变形、局部改稿抽卡成本极高这三堵硬墙后，短短下半年（我们统计的 54 个结构条件渲染系统里，<b>有 36 个集中在 8 月中旬到 11 月底这三个半月扎堆冒出来</b>），风向迅速裂变出了两种极其尖锐的论调：</p>
+<ol>
+<li><b>第一种论调认为，World Model 正在“退化”成渲染器（Generative Renderer）</b>：既然端到端黑盒守不住精确规则和长程状态，不如把状态、物理和碰撞判定退回给上游的游戏引擎、物理仿真器或 Coding Agent，让视频模型退居下游，专心吃粗糙白盒灰模或 G-buffer 去补全光影和材质；</li>
+<li><b>第二种论调则更加激进——认为独立的世界模型干脆会被两头夹击取代</b>：左边是原生多模态基模越来越恐怖的 3D 空间建模与多参考吞吐能力（直接把白盒控制内化成基模的一个普通模式）；右边则是以 <code>Claude Fable 5.2</code>、<code>Code2Video</code> 乃至最新一波国产基模为代表的 <b>网页端 Code-to-Video（Vibe Video）</b> 路线——Agent 直接写单文件 WebGL / HTML5 / Blender 代码并多轮视觉自检，在大量非写实动画与交互场景里连视频扩散模型都直接绕过去了。</li>
+</ol>
+<p>你看，年中才刚追上的风口，到了年底已经在严肃讨论“它是退化成下游挂件，还是被基模直接吞掉”。如果一个博士生还抱着“博一选定一个窄模型结构、心无旁骛改三年网络模块等毕业”的旧剧本，大概率还没等论文投出去，整条赛道的前提假设就已经不存在了。</p>
+<hr/>
+<h2>四、「大 Bench 理论」的意外破圈：基模时代，PhD 到底该做什么？</h2>
+<p>也正是在这种强烈的危机感和一线观察下，今年 10 月和 11 月，我在 X（<code>@vclee8</code>）上先后写下了两条随感——一条被大家叫做 <b>「大实习理论」</b>，另一条置顶帖被叫做 <b>「大 Bench 理论」</b>。</p>
+<p>原本只是深夜对自己研究处境的半调侃式复盘，没想到直接戳中了整个简中 AI 博士圈的集体痛点：「大 Bench 理论」单帖拿到了 <b>近 28 万浏览、450+ 点赞与 300+ 收藏</b>，给我涨了不少关注；后来社区甚至专门搭了一个《大理论合订本》网站（<code>big-theory.github.io/Big-Blog/</code>），把这波关于「大 Bench / 大实习 / 大粉 / 大斜率 / 小 Bench / 大偏导」的争鸣全部归档了进去。</p>
+<figure><img src="images/fig4_x_bigbench_cards.png" alt="X 上的「大实习理论」与「大 Bench 理论」原帖实况" loading="lazy"/><figcaption>X 上的「大实习理论」与「大 Bench 理论」原帖实况</figcaption></figure>
+<figure><img src="images/fig5_bigtheory_stats.png" alt="简中科研圈「大理论」讨论热度与 2026 年末 Benchmark 供给统计" loading="lazy"/><figcaption>简中科研圈「大理论」讨论热度与 2026 年末 Benchmark 供给统计</figcaption></figure>
+<p>剥掉玩梗和自嘲的外壳，如果让我把这一整年的试错、实习体感和社区讨论沉淀下来，我对 <b>“基模时代 PhD 到底应该做什么”</b> 的答案其实非常清晰，只有三件事：</p>
+<h3>1. 更加贴近产业：首先，去一线实习</h3>
+<p>AI 已经把读论文、写代码、配环境、调基础超参的门槛彻底拉平了——你能读到的 arXiv，所有人当天都能读到；你能让 Coding Agent 改出来的模块，别人半小时也能跑出来。今天真正还在拉开差距的，只剩一件事：<b>你有没有在真实的算力规模、真实的数据泥潭和真实的用户痛点里拿到过反馈。</b></p>
+<p>去工业界核心团队实习（注意，不是进去当纯可替代的流水线洗数据工，而是看懂前人为什么这么做、真实管线究竟卡在哪一步），是博士生对抗“闭门造假问题”最低成本的解药。读博的头衔本身不再是杠杆，你在真实战场里交过的卷、拿回来的反馈才是。</p>
+<h3>2. 用基模真正需要的方式做贡献：自己造 Bench，而且要造「好 Bench」</h3>
+<p>当高校实验室在算力和私有数据上无法与基模大厂正面硬刚预训练时，跟在后面给小模型加花哨插件，大概率会被下一代基模顺手碾过。但基模越强，越缺两样东西：<b>Taste（定义下一个前沿真问题的品味）</b> 和 <b>Verifier（高区分度、难被刷爆的真实评测与奖励环境）</b>。</p>
+<p>与其悲叹自己的细分方向快变成“基模挂件”，不如主动转身：把你所在领域的专业壁垒、跨界场景和真实痛点，提炼成基模听得懂、测得出差距、甚至能拿去指导后训练演进的 <b>高质量 Benchmark</b>。方法论文可能会在半年后被新 SOTA 覆盖，但一把精准丈量能力边界的标尺，会让每一代新模型在发布时都绕不开你。（今年 9 月我们参与构建的世界模型多物体记忆基准 <code>OPIS</code>，包括后来在社区看到 <code>RSI-Infra Bench</code> 甚至影视飓风下场做 <code>CameraLog</code> 评测，都在反复验证这件事。）</p>
+<h3>3. 主动争取更大的 Impact：闭门攒论文的旧模式已经 Out of Date 了</h3>
+<p>酒香也怕巷子深，在每天几百篇新 arXiv 倾泻而下的 2026 年尤其如此。传统的“在校闭门造车 → 投顶会等半年 → 开会贴张海报结束”的线性流程，信息传递效率已经远远跟不上工业界与开源社区的节奏。</p>
+<p>把技术博客写扎实，把开源仓库做成别人 8 张卡就能跑通的样子，给长文综述配上人人能交互检索的网页，然后在 X、GitHub、Hugging Face、知乎、小红书上坦诚地把你的洞察讲出来——<b>去争夺真实的 Attention，去链接同频的合作者，去让你的工作真正被人用起来。</b></p>
+<figure><img src="images/fig7_phd_leverage_triangle.png" alt="基模时代 PhD 的新三支点：大实习 × 大 Bench × 大影响力" loading="lazy"/><figcaption>基模时代 PhD 的新三支点：大实习 × 大 Bench × 大影响力</figcaption></figure>
+<hr/>
+<h2>写在最后：在不确定里保留自己的选择权</h2>
+<p>回看 2026 年初那个看着方向洗牌有点不知所措的大四学生，到今天在港中文和光子两边连轴转的博一新生，焦虑其实并没有消失——毕竟基模演进的车轮不会因为任何人的焦虑而减速。</p>
+<p>但这一年最大的收获，是终于不再执着于寻找一个“能保吃三年老本的安全小坑”，而是学会了在高速流动的潮水里建立自己的<b>快反馈闭环</b>：<b>去离真实问题最近的地方实习，去定义基模真正卡壳的好问题与好 Bench，去用开源和公开表达把每一次思考变成看得见的回响。</b></p>
+<p>2026 教会我最重要的一课大抵如此：把身段放下来，把作品推出去，把真实反馈拿回来，把选择权留在自己手里。2027，继续在牌桌上见。</p></article>
+      <textarea id="raw-md1" style="display:none;"># 作为一名科技从业者，如何总结你的 2026？——从本科到 PhD、在工业界与开源社区之间重新校准科研坐标
+
+如果非要用一句话总结我的 2026，大概是：**在这一年里，我完成了从本科生到博士生的身份切换，却也几乎同时祛魅了“躲在象牙塔里闭门憋顶会”的传统读博叙事。**
+
+今年春天，我结束在哈工大（威海）的本科阶段，拿到香港中文大学（CUHK）的 PhD Offer；与此同时，我全年几乎没有离开过工业界一线——上半年在腾讯 PCG 实习，8 月入选「青云计划」转入腾讯游戏光子工作室群，做视频生成与交互式世界模型。
+
+一边是刚踏入学术体系的 PhD 新生，一边是算力、数据与业务需求按周滚动的工业界实习生。站在深港往返的折叠视角里回头看，2026 给我的体感只有两个字：**太快**。快到年初立下的方向年中就开始重构，年中爆火的概念到了年底已经在激辩存废；也快到逼着我不得不重新思考：**在基模吞噬一切的时代，一个刚起步的 PhD 到底该把时间投向哪里？**
+
+![我的 2026 科研与认知转向轨迹：从闭门等审稿到高频正反馈](https://asdfo123.github.io/genrender-pr/zhihu-2026/images/fig1_2026_arc.png)
+
+---
+
+## 一、年初的迷茫与转向：从旧舒适区跳进 World Model
+
+说实话，2026 年刚开年的时候，我是有点迷茫的。
+
+本科期间我最早做的是大语言模型的知识编辑（Knowledge / Model Editing）与推理评估，手头攒下的两篇工作后来也顺利中了 ACL 2026 主会。按理说顺着这条线继续水到渠成地往下发论文是最稳妥的选择，但身处模型迭代一线，你能极其清晰地感受到一种寒意：**很多建立在中小模型局部缺陷上的修补式方向，正在被基模预训练和后训练的算力压路机成片抹平。** 继续留在舒适区里雕花，哪怕还能发几篇会，也很难说服自己这事在一年后还有人关心。
+
+转机出现在今年三四月。当时多模态社区里，从单纯的 **Video Generation（视频生成）** 迈向可交互 **World Model（世界模型）** 的呼声越来越高——不再只是抽卡式地生成一段 5 秒钟好看但不可控的视频，而是让模型实时响应键盘、鼠标甚至物理动作，去模拟一个可交互的数字世界。
+
+为了逼自己快速摸清这个新领域的脉络，我在 4 月初把从 `Diffusion Forcing`、`CausVid`、`Self Forcing`、`Causal Forcing` 到 `GameFactory`、`Matrix-Game`、`Solaris` 的整条自回归视频扩散蒸馏技术线啃了一遍，没有留在本地当私密笔记，而是直接整理成了一篇长文技术博客《World Model 初探》挂到了个人主页上。现在回想起来，那是今年养成的一个好习惯的起点：**把输入变成公开的结构化输出，先和真实世界建立连接。**
+
+---
+
+## 二、第一次正反馈冲击：不等漫长的顶会流程，先开源一套 8 卡方案
+
+真正让我对“科研该怎么做”产生根本动摇的，是今年 5 月底做 **`ForgeWM`** 的经历。
+
+当时刚进 World Model 领域，我想动手训一个真正能用键鼠实时操控的可玩视频世界模型，结果一圈代码翻下来发现门槛高得劝退：主流效果好的工作大多只放推理权重、不放完整训练管线和配对动作数据；而动辄上百张卡的私有训练配置，对普通高校博士生来说根本无从下手。
+
+那时候摆在面前的有两条路：
+- **传统路径**：把跑通的四阶段渐进式因果训练配方捂在手里，等攒够消融实验投一个大半年后才出结果的顶会，在盲审周期里祈祷别撞车、别过时；
+- **开源先行路径**：趁社区最缺一套“普通实验室也能跑起来”的基线时，直接把基于开源数据的 **8 张卡端到端可复现训练管线**、1/2/4 步蒸馏权重（单卡一步去噪跑到 72 FPS，支持键鼠与手柄跨游戏迁移）全部开源出去。
+
+我选了后者。5 月底仓库上线，8 月补齐技术报告挂上 arXiv（[arXiv:2608.14022](https://arxiv.org/abs/2608.14022)）。
+
+![2026 年两次开源实践的正向反馈闭环：ForgeWM 与 GenRender Survey Hub](https://asdfo123.github.io/genrender-pr/zhihu-2026/images/fig2_opensource_flywheel.png)
+
+后面发生的事情给了我极大的触动：没有任何顶会背书，GitHub 仓库很快涨到了 **120+ Stars**，有完全不认识的同行自发把整套英文 README 逐句翻译成中文教程放进知识库，也有不少研究者顺着代码来提 Issue、交流因果蒸馏里的曝光偏差细节，还有技术媒体主动写了深度拆解。
+
+那种**“今天把东西做出来推上去，这周就能看到别人真正在跑你的代码、给你提改进意见”**的即时正反馈，是等八个月收三封冷冰冰的审稿意见完全给不了的。这件事让我彻底想通了一件事：**在今天这个技术半衰期按月甚至按周计算的时代，哪怕是已经提速过的学术会议周期，也依然太慢了。** 写高信息密度的 Blog、做低门槛能复现的开源、甚至认真经营自己在技术社区里的受众和号召力——在这个时代，**真实的 Impact 和 Attention，往往比关起门来多攒一篇滞后的会议论文重要得多。**
+
+---
+
+## 三、写完 82 页综述后的冷思考：半年之内，World Model 已历沧海桑田
+
+到了下半年，这种“时代狂飙”的体感变得更加剧烈。
+
+前两天，我作为第一作者兼 Project Lead，和来自港中文、港科大（广州）、上交、自动化所、复旦、NUS、中科大、北大、港大、清华等 18 所高校与机构的 41 位合作者一起，把肝了几个月的 82 页全景综述 ***Video Models as Generative Renderers***（[arXiv:2612.02428](https://arxiv.org/abs/2612.02428)）连同中英双语交互式主页（[genrender-hub.github.io](https://genrender-hub.github.io/)）和开源仓库一起放了出来。
+
+社区的反馈依然快得惊人：上线短短两天，Hugging Face Daily Papers 上拿到了 **120+ Upvotes**，配套的 Awesome 仓库突破 **110+ Stars**，X 上的发布帖刷出了 **10.8 万+ 浏览**，甚至当天就有 NVIDIA Spatial Intelligence Lab 的一作主动跑来 GitHub 提 Issue 讨论并补充他们的新系统。
+
+但在整理这 **347 篇核验文献、72 个代表系统和 30 个评测基准** 的过程中，最让我后背发凉的，其实是学术风向变迁的速度——
+
+![年中还在众星捧月的 World Model，下半年迅速陷入三方存废激辩](https://asdfo123.github.io/genrender-pr/zhihu-2026/images/fig3_wm_bifurcation.png)
+
+年中大家还在狂热追捧“一个端到端视频模型学会全部物理规律与世界状态”的宏大叙事；结果撞上反事实物理脆弱、相机转一圈静态几何就变形、局部改稿抽卡成本极高这三堵硬墙后，短短下半年（我们统计的 54 个结构条件渲染系统里，**有 36 个集中在 8 月中旬到 11 月底这三个半月扎堆冒出来**），风向迅速裂变出了两种极其尖锐的论调：
+
+1. **第一种论调认为，World Model 正在“退化”成渲染器（Generative Renderer）**：既然端到端黑盒守不住精确规则和长程状态，不如把状态、物理和碰撞判定退回给上游的游戏引擎、物理仿真器或 Coding Agent，让视频模型退居下游，专心吃粗糙白盒灰模或 G-buffer 去补全光影和材质；
+2. **第二种论调则更加激进——认为独立的世界模型干脆会被两头夹击取代**：左边是原生多模态基模越来越恐怖的 3D 空间建模与多参考吞吐能力（直接把白盒控制内化成基模的一个普通模式）；右边则是以 `Claude Fable 5.2`、`Code2Video` 乃至最新一波国产基模为代表的 **网页端 Code-to-Video（Vibe Video）** 路线——Agent 直接写单文件 WebGL / HTML5 / Blender 代码并多轮视觉自检，在大量非写实动画与交互场景里连视频扩散模型都直接绕过去了。
+
+你看，年中才刚追上的风口，到了年底已经在严肃讨论“它是退化成下游挂件，还是被基模直接吞掉”。如果一个博士生还抱着“博一选定一个窄模型结构、心无旁骛改三年网络模块等毕业”的旧剧本，大概率还没等论文投出去，整条赛道的前提假设就已经不存在了。
+
+---
+
+## 四、「大 Bench 理论」的意外破圈：基模时代，PhD 到底该做什么？
+
+也正是在这种强烈的危机感和一线观察下，今年 10 月和 11 月，我在 X（`@vclee8`）上先后写下了两条随感——一条被大家叫做 **「大实习理论」**，另一条置顶帖被叫做 **「大 Bench 理论」**。
+
+原本只是深夜对自己研究处境的半调侃式复盘，没想到直接戳中了整个简中 AI 博士圈的集体痛点：「大 Bench 理论」单帖拿到了 **近 28 万浏览、450+ 点赞与 300+ 收藏**，给我涨了不少关注；后来社区甚至专门搭了一个《大理论合订本》网站（`big-theory.github.io/Big-Blog/`），把这波关于「大 Bench / 大实习 / 大粉 / 大斜率 / 小 Bench / 大偏导」的争鸣全部归档了进去。
+
+![X 上的「大实习理论」与「大 Bench 理论」原帖实况](https://asdfo123.github.io/genrender-pr/zhihu-2026/images/fig4_x_bigbench_cards.png)
+
+![简中科研圈「大理论」讨论热度与 2026 年末 Benchmark 供给统计](https://asdfo123.github.io/genrender-pr/zhihu-2026/images/fig5_bigtheory_stats.png)
+
+剥掉玩梗和自嘲的外壳，如果让我把这一整年的试错、实习体感和社区讨论沉淀下来，我对 **“基模时代 PhD 到底应该做什么”** 的答案其实非常清晰，只有三件事：
+
+### 1. 更加贴近产业：首先，去一线实习
+AI 已经把读论文、写代码、配环境、调基础超参的门槛彻底拉平了——你能读到的 arXiv，所有人当天都能读到；你能让 Coding Agent 改出来的模块，别人半小时也能跑出来。今天真正还在拉开差距的，只剩一件事：**你有没有在真实的算力规模、真实的数据泥潭和真实的用户痛点里拿到过反馈。**
+
+去工业界核心团队实习（注意，不是进去当纯可替代的流水线洗数据工，而是看懂前人为什么这么做、真实管线究竟卡在哪一步），是博士生对抗“闭门造假问题”最低成本的解药。读博的头衔本身不再是杠杆，你在真实战场里交过的卷、拿回来的反馈才是。
+
+### 2. 用基模真正需要的方式做贡献：自己造 Bench，而且要造「好 Bench」
+当高校实验室在算力和私有数据上无法与基模大厂正面硬刚预训练时，跟在后面给小模型加花哨插件，大概率会被下一代基模顺手碾过。但基模越强，越缺两样东西：**Taste（定义下一个前沿真问题的品味）** 和 **Verifier（高区分度、难被刷爆的真实评测与奖励环境）**。
+
+与其悲叹自己的细分方向快变成“基模挂件”，不如主动转身：把你所在领域的专业壁垒、跨界场景和真实痛点，提炼成基模听得懂、测得出差距、甚至能拿去指导后训练演进的 **高质量 Benchmark**。方法论文可能会在半年后被新 SOTA 覆盖，但一把精准丈量能力边界的标尺，会让每一代新模型在发布时都绕不开你。（今年 9 月我们参与构建的世界模型多物体记忆基准 `OPIS`，包括后来在社区看到 `RSI-Infra Bench` 甚至影视飓风下场做 `CameraLog` 评测，都在反复验证这件事。）
+
+### 3. 主动争取更大的 Impact：闭门攒论文的旧模式已经 Out of Date 了
+酒香也怕巷子深，在每天几百篇新 arXiv 倾泻而下的 2026 年尤其如此。传统的“在校闭门造车 → 投顶会等半年 → 开会贴张海报结束”的线性流程，信息传递效率已经远远跟不上工业界与开源社区的节奏。
+
+把技术博客写扎实，把开源仓库做成别人 8 张卡就能跑通的样子，给长文综述配上人人能交互检索的网页，然后在 X、GitHub、Hugging Face、知乎、小红书上坦诚地把你的洞察讲出来——**去争夺真实的 Attention，去链接同频的合作者，去让你的工作真正被人用起来。**
+
+![基模时代 PhD 的新三支点：大实习 × 大 Bench × 大影响力](https://asdfo123.github.io/genrender-pr/zhihu-2026/images/fig7_phd_leverage_triangle.png)
+
+---
+
+## 写在最后：在不确定里保留自己的选择权
+
+回看 2026 年初那个看着方向洗牌有点不知所措的大四学生，到今天在港中文和光子两边连轴转的博一新生，焦虑其实并没有消失——毕竟基模演进的车轮不会因为任何人的焦虑而减速。
+
+但这一年最大的收获，是终于不再执着于寻找一个“能保吃三年老本的安全小坑”，而是学会了在高速流动的潮水里建立自己的**快反馈闭环**：**去离真实问题最近的地方实习，去定义基模真正卡壳的好问题与好 Bench，去用开源和公开表达把每一次思考变成看得见的回响。**
+
+2026 教会我最重要的一课大抵如此：把身段放下来，把作品推出去，把真实反馈拿回来，把选择权留在自己手里。2027，继续在牌桌上见。
+</textarea>
+    </section>
+
+    <section class="pane" id="p2">
+      <div class="bar">
+        <span class="bar-note"><b>适用问题：</b>Benchmark / 评测基准专题问题 & 知乎专栏投稿 ｜ 含 X 原帖实况 + Big-Blog 与 HF 11月全量统计图</span>
+        <div class="btn-row">
+          <button class="btn" data-copy="raw-md2">一键复制知乎 Markdown（含自动图床）</button>
+          <a class="btn sec" href="Zhihu_2_Big_Bench_Theory.md" download>下载 .md 文件</a>
+        </div>
+      </div>
+      <article class="zhihu-paper"><h1>从「大 Bench 理论」聊开去：基模吞噬一切的时代，什么才是真正立得住的好 Benchmark？</h1>
+<p>上个月（11 月 10 日），我在 X（<code>@vclee8</code>）上发了一条带点自嘲的帖子，开头第一句是：<b>“基模吞噬一切的情况下，PhD 感觉真的只能造 bench。”</b></p>
+<p>发出去的时候真没想到会引起这么大动静——那条推文在短短两周里刷出了 <b>近 28 万浏览、450+ 点赞、310+ 收藏</b>，后来被大家戏称为 <b>「大 Bench 理论」</b>，连同我十月份写的「大实习理论」一起被社区收进了《大理论合订本》（<code>big-theory.github.io/Big-Blog/</code>）。再往后两周，整个简中 AI 圈围绕这个话题展开了一场非常精彩的接力思辨：NUS 尤洋老师提出了 <b>「大偏导理论」</b>，Billy 提出了对偶的 <b>「小 Bench 理论」</b>，James 写了二十多万阅读的 <b>《大 bench 时代生存指南》</b>，李博杰老师从产品视角补充了 <b>“应用 Bench 本质是可执行 PRD”</b>，甚至月底刷 Hugging Face Daily Papers 时，我发现连 <b>影视飓风</b> 都跨界下场发了一篇 <code>MediaStormBench-CameraLog</code>。</p>
+<figure><img src="images/fig4_x_bigbench_cards.png" alt="X 上的「大 Bench 理论」原帖与影视飓风跨界造 Bench 讨论实况" loading="lazy"/><figcaption>X 上的「大 Bench 理论」原帖与影视飓风跨界造 Bench 讨论实况</figcaption></figure>
+<p>趁着这次知乎邀答的机会，我想把当时推文里受字数限制没彻底展开的思考，结合最近半个月社区同行的犀利交锋、以及我自己今年做交互世界模型评测（<code>OPIS</code>）和梳理 82 页生成式渲染综述（<code>GenRender</code>，涵括 30 个基准）的一手体感，系统聊一聊：<b>当所有人都在喊造 Bench 的时候，为什么 99% 的新榜单发完即死？到底怎样才能造出一个真正被工业界尊重、甚至能反向改变基模演进方向的「好 Bench」？</b></p>
+<hr/>
+<h2>一、先泼一盆冷水：「大 Bench」的本意，绝不是鼓励大家去批发生态野榜</h2>
+<p>在聊“怎么做”之前，必须先澄清一个最大的误解。</p>
+<p>很多人看到“PhD 只能造 Bench”，第一反应是：“做模型卷不动大厂算力了，造个数据集门槛低、好水论文，赶紧拿 GPT/Claude 批量改写几万道题凑个新榜投顶会。”</p>
+<p><b>如果你抱着这个心态进场，2026 年末的数据会给你一记非常响亮的耳光。</b></p>
+<p>为了直观看看现在的 Benchmark 供给到底膨胀到了什么地步，我拉了一下今年 11 月（<code>2026.11.01–12.02</code>，共 23 个发布日）Hugging Face Daily Papers 的全量数据，同时参考了当时在我评论区交流的开源项目 <code>Benchmark Radar</code> 的追踪统计：</p>
+<figure><img src="images/fig5_bigtheory_stats.png" alt="简中科研圈「大 Bench」话题热度统计与 2026 年末 Benchmark 供给真相" loading="lazy"/><figcaption>简中科研圈「大 Bench」话题热度统计与 2026 年末 Benchmark 供给真相</figcaption></figure>
+<p>两组数字放在一起看非常震撼：</p>
+<ol>
+<li><b>日均 6 篇的井喷速度</b>：仅 2026 年 11 月一个月，登上 HF Daily Papers 的 940 篇高关注论文里，<b>标题直接包含 <code>Bench / Benchmark / Eval</code> 的就有 139 篇，占比高达 14.8%（平均每个发布日 6.0 篇）</b>——这还没算大量把新评测集藏在副标题或正文里的工作；</li>
+<li><b>不足 1% 的真实采纳率</b>：<code>Benchmark Radar</code> 从 41 个公开源累计追踪了 <b>60,000+ 条</b> AI 评测与数据集记录，但真正能进入 OpenAI、Anthropic、Google、Qwen、DeepSeek、Seed、Kimi 等前沿团队 <b>Frontier Model Card（技术报告核心打榜表）</b> 的基准，连 <b>1% 都不到</b>。</li>
+</ol>
+<p>这就是当下最残酷的 <b>「野榜通胀悖论」</b>：在算力压路机面前，给小模型缝缝补补的水论文确实没出路了；但用低质合成数据堆出来的“水榜（Wild Leaderboard）”，同样发完 arXiv 当天就宣告死亡。</p>
+<p>所以我说的 <b>「大 Bench 理论」</b>，核心从来不是样本规模意义上的“大”（在这点上我完全赞同「小 Bench 理论」强调的<b>高斜率、难饱和、高信噪比</b>），而是指三件事的格局要大：</p>
+<ol>
+<li><b>紧贴基模的实际应用</b>，从“如何让基模在真实工作流里更好被利用”倒推问题定义；</li>
+<li><b>深耕学科交叉与真实任务场景</b>，坚决拒绝纯靠 Synthetic Data 左脚踩右脚；</li>
+<li><b>把工程易用性与多平台宣传当成科研本身</b>，打通从“离线打分”到“影响基模权重”的最后一公里。</li>
+</ol>
+<figure><img src="images/fig6_bench_paradigm_matrix.png" alt="野榜堆砌 vs. 基模时代的「真 · 大 Bench」三维方法论" loading="lazy"/><figcaption>野榜堆砌 vs. 基模时代的「真 · 大 Bench」三维方法论</figcaption></figure>
+<p>下面把这三条掰开细讲。</p>
+<hr/>
+<h2>二、核心准则一：紧贴基模真实应用，从「怎么让基模更好被用起来」倒推设计</h2>
+<p>今天很多学院派 Benchmark 最大的毛病，是<b>“出题人思维”太重，而“用模人思维”太轻</b>——为了证明前沿模型“还不行”，刻意拼凑一堆反直觉的文字陷阱或脱离上下文的脑筋急转弯，测出来 Frontier 模型 <code>Pass@1</code> 只有 5%，发论文画雷达图很好看，但工业界看一眼就关掉了。</p>
+<p>为什么？因为<b>这种低分不对应任何真实的生产价值溢出</b>。基模团队每天面临的是极其具体的演进抉择：下一轮 Pre-train / Mid-train 该补哪类混合语料？Post-training 的 RL 环境该奖励什么行为？产品接入 Agent 时到底卡在哪个长程断点？</p>
+<p>因此，造好 Bench 的第一性原理，是站在基模研发者与真实调用者的视角提问：<b>“如果模型在我的这个 Bench 上涨了 15 个点，它在真实世界里到底能多干成哪件以前干不成的事？”</b></p>
+<p>具体落到设计上，有两个非常关键的平衡点：</p>
+<h3>1. 接口做成「基模友好型」，但内核必须死守「原领域真难点」</h3>
+<p>我在原帖里提过一个词叫 <b>「基模友好型（Foundation-Model Friendly）」</b>——很多传统垂直领域或交叉学科的任务，原本依赖极重度、封闭的专有中间表示或人工主观打分，基模既没法直接吃进去测，也没法拿来做后训练对齐。谁能率先把这个垂类痛点翻译成<b>输入输出干净、验证逻辑确定可复现（Verifiable / 锚定参考体系）</b>的标准任务，谁就掌握了给基模“定义能力维度”的话语权。</p>
+<p>但当时评论区有位朋友（<code>@heyshiwen</code>）提了一个极其精准的提醒，我深以为然：<b>“做成基模友好型时，输入格式可以适配，但任务里的难点最好保留。不然新模型很快刷满分，原领域真正卡人的问题却还在。”</b></p>
+<p>举两个我今年亲身经历的例子：</p>
+<ul>
+<li><b>做世界模型记忆评测（<code>OPIS</code>，arXiv:2609.35052）时</b>：以前很多视频记忆评测直接拿模型自己生成的历史帧或挑好的重访机位去测，真假混杂，很容易被模型用模糊背景混过去。我们在 <code>OPIS</code> 里把接口收敛得非常干净——严格以首帧真实观测里的 <b>12,672 个刚体、铰接体与柔性物体实例</b> 为唯一锚点，分层拆解检验遮挡与视角切换后的<b>存在性（Presence）、身份（Identity）和结构（Structure）</b>。输入对所有视频模型一视同仁，但考的是实打实的跨视角状态持久性；</li>
+<li><b>梳理生成式渲染 30 个基准（<code>GenRender Survey</code> 第 8 章）时</b>：我们发现如果只拿最终生成视频评一个笼统的 FVD 或审美分，根本分不清到底是上游 Coding Agent 搭错了 3D 场景（Stage 1：规格构造），还是下游视频模型没按结构图画对光影（Stage 2：规格渲染），抑或是闭环延迟毁了交互手感（Stage 3：终局体验）。<b>能帮模型开发者精准定位“哪一层坏了”的诊断型 Bench，远比只给一个黑盒总分的榜单吃香。</b></li>
+</ul>
+<h3>2. 把「约束预算」与「不完全信息」放进考场</h3>
+<p>真实应用从来不是不计成本、题面完美的真空做题。比如最近让我眼前一亮的 <b><code>RSI-Infra Bench</code></b>，直接给 AI Agent <b>固定的 10 小时墙钟时间预算</b>，让它去优化涵盖预训练、SFT、RL 的 8 个真实大模型基础设施负载——这一下子就把“模型推理吞吐速度”和“代码优化质量”绑在了同一把尺子上，完美契合工业界对自我进化（RSI）的真实诉求。同理，在应用层 Agent 评测里，真实用户极少像 <code>Terminal-Bench</code> 那样一次性写出滴水不漏的两段英文需求；模型在模糊需求下<b>会不会主动追问、会不会在工具状态脏掉后自检恢复</b>，恰恰是下一波高价值应用 Bench 真正该去定义的新领地。</p>
+<hr/>
+<h2>三、核心准则二：深耕学科交叉与真实场景，拒绝纯靠 Synthetic Data 堆砌</h2>
+<p>如果让我给准备开题做 Benchmark 的同学提一条最硬的避坑建议，那就是：<b>千万不要坐在实验室里，单纯靠大模型左脚踩右脚生成 Synthetic Data（纯合成数据）来攒题库。</b></p>
+<p>纯合成数据堆砌出来的 Benchmark，在 2026 年几乎注定短命，原因有三层：</p>
+<ol>
+<li><b>强烈的评测感知（Eval Awareness）与同源分布偏差</b>：现在的前沿基模聪明得可怕，大模型自己编出来的题面往往带着隐性的句式先验和思维链痕迹。模型在合成题上跑出惊艳高分，一放到真实脏数据里立刻原形毕露；</li>
+<li><b>验证器漏洞与 Reward Hacking（奖励黑客）</b>：没有领域专家死磕边界条件时，AI 自动生成的 Rubric 或固定 Mock 环境极易出现漏洞——在最近的科研与推荐评测里大家已经反复观察到，模型只完成了 80% 的表面要求，或者学会在回答里塞满权威引用话术（如 <code>BiasRecBench</code> 揭示的包装偏见），就能把粗糙的 Judge LLM 骗得团团转拿到满分；</li>
+<li><b>在密集 RL 后训练面前极速饱和</b>：只要一道合成题的生成逻辑是封闭模板化的，大厂后训练管线一旦对准这个分布做几轮强化学习，榜单半衰期可能连两个月都撑不过去。</li>
+</ol>
+<p><b>那么，真正高壁垒、抗刷榜的数据和题目从哪来？答案藏在两个地方：</b></p>
+<h3>来源 A：跨学科与垂直行业的「隐性专业知识（Domain Craft）」</h3>
+<p>几天前刷 HF Daily Papers 看到 <b>影视飓风（<code>@mediastorm_en</code>）</b> 发布 <b><code>MediaStormBench-CameraLog</code></b>（arXiv:2611.32172）时，我当场转发感叹了一句：“大 Bench 时代，每个人都可以把自己的专业知识做成 Bench。”</p>
+<p>为什么这个例子特别典型？因为在专业影视后期工业里，拿到一段未调色的灰片素材，准确分辨它是索尼 <code>S-Log3</code>、佳能 <code>C-Log</code> 还是 <code>ARRI LogC</code>，是决定后续色彩还原管线能不能对得上的基本功；但你让一群纯计算机系背景、每天只刷 COCO 和 WebVid 的多模态研究员在屋里空想十年，也绝不可能凭空编出这道题，更没有跨越真实摄影机型号与布光条件的原片资产。</p>
+<p>这就是<b>学科交叉不可替代的护城河</b>。无论是影视工业、游戏战斗帧数判定、量化投研归因、临床医学影像、芯片验证，还是法律尽调——<b>当通用数学和刷题 Coding 的红利被基模吃干抹净后，下一个阶段的智力定义权，恰恰握在那些既懂 AI 评测范式、又握有真实跨界行业 Know-how 的人手里。</b> 哪怕用真实用户海量 Query 定需求分布、再请资深领域博士手工打磨 100 道高含金量真题（如 <code>DeepResearch Bench</code> 的做法），其生命力也远胜十万道大模型流水线合成题。</p>
+<h3>来源 B：真实生产中的「百轮失败纠偏轨迹（Wild Failure Traces）」</h3>
+<p>前几天看 James 写如何从日常 Agent 使用轨迹里挖考题，我最大的共鸣就是：<b>我们自己电脑硬盘里攒下的那些和 Coding Agent / 视频模型斗智斗勇几十上百轮才调通的失败轨迹，简直是一座没开采的金矿。</b></p>
+<p>注意，<b>成功一次就过的轨迹毫无区分度，真正值钱的是“失败—报错—瞎改—人类介入纠偏”的折磨过程</b>。你在真实科研或公司实习项目里，让最强闭源模型连续栽跟头、工具链一长环境没复位就开始胡说八道的那个现场，脱敏清洗成一个干净可复现的公共沙盒环境、由人重新写清无歧义的验收标准（注意剥离特定工具链耦合，只验最终产物 Outcome），天然就是一道让所有 Frontier 模型出汗的顶级好题。</p>
+<hr/>
+<h2>四、核心准则三：把工程易用性与宣传推广当成科研本身——Attention 最终会改写模型权重</h2>
+<p>很多做学术出身的同学对“宣传”两个字有天然的洁癖，觉得只要论文挂上 arXiv、代码往 GitHub 一丢，全世界的基模团队自然会排着队来跑你的榜。</p>
+<p>说句扎心的大实话：<b>在每天新增 6 篇 HF 热门 Bench、存量超过 6 万个评测集的今天，没人跑的 Benchmark 就是一堆静态 JSON，它的学术价值还没有真正开始兑现。</b></p>
+<p>我在「大 Bench 理论」第三条里半开玩笑地写过一句：<b>“宣传策略上也要贴合基模，be like 基模能直接改模型权重这种。Attention is all you need。”</b> 展开来说，一个好 Bench 想要真正立住脚、成为行业共识，必须在<b>工程体验（DX）</b>和<b>多平台叙事</b>上做到极致：</p>
+<h3>1. 工程侧：拼命帮评测者省时间、省经费</h3>
+<p>基模团队的后训练研究员每天忙得脚不沾地，决定他们采不采纳一个新 Bench 的往往不是论文写得多华丽，而是<b>跑通它的摩擦成本有多低</b>：</p>
+<ul>
+<li>能不能 <code>pip install</code> 或一行 Docker / Harbor 命令在 5 分钟内拉起零外部脏依赖的干净环境？</li>
+<li>有没有主动做好主流开源评测套件（如 <code>lm-eval-harness</code>、<code>Inspect</code>、<code>VLMEvalKit</code>、<code>Harbor</code> 等）的官方适配 PR？</li>
+<li>单次全量评测的墙钟耗时和 API 账单是不是控制在合理区间（或者像 <code>LiveCraft</code> 等工作一样贴心提供高信噪比的 <code>Lite</code> 子集供日常迭代、全集供发版打榜）？</li>
+<li>Verifier 重跑一百次结果是否严格一致、零随机超时崩溃？</li>
+</ul>
+<p><b>替别人省掉三个小时配环境的痛苦，别人就会用未来三年持续的引用和打榜回报你。</b></p>
+<h3>2. 传播侧：用直观的可视化与多平台触达建立「行业心智」</h3>
+<p>这也是我今年做开源和写综述体会最深的一点：论文 PDF 只是存档格式，不是传播媒介。</p>
+<ul>
+<li><b>做一眼看懂的 Failure Case 展示页</b>：与其放一张密密麻麻全是数字的大表，不如搭一个干净的交互式 Project Page，把最强闭源模型在你这个真实场景下“翻车”的具体案例摆在最显眼的位置——基模研究员最受不了看到自家旗舰模型在真实且合理的问题上出洋相，只要案例够真、够痛，截图当天就会出现在各大厂内部的研发群里；</li>
+<li><b>海内外多平台立体发声</b>：X（Twitter）直接触达北美与国内一线基模 Core Contributors，Hugging Face Daily Papers 与 GitHub Trending 承接开发者与开源生态，知乎长文把问题定义的方法论讲深讲透，小红书用轻量直观的图文破圈连接跨学科合作者。</li>
+</ul>
+<p>当你把一个真实、硬核、易复现的 Benchmark 推到聚光灯下，让每一个新发布的基模为了证明自己在某个关键场景的实力而不得不贴出你的分数时——<b>你的工作就不再是一篇孤立的论文，而是实质性地参与塑造了下一代基础模型的优化方向与权重分布。</b></p>
+<hr/>
+<h2>结语：从「追着 SOTA 跑」到「给 SOTA 立标尺」</h2>
+<p>回到最初那个问题：为什么在 2026 年底，“造好 Bench”会引发这么多年轻研究者的强烈共鸣？</p>
+<p>因为在一个单点算法 Trick 半衰期只有几个月、连独立热门赛道都可能在半年内被基模收编的时代，<b>“把已有问题再刷高 1.5 个点”的边际价值正在急剧坍缩；而“洞察真实世界里尚未被形式化的硬骨头，并用严谨、优美、可验证的方式把它定义出来”，恰恰是今天 AI 依然无法替代人类的最高阶品味（Taste）。</b></p>
+<p>做方法论文的快乐，往往停留在刷赢 baseline 的那一刻，随后便要面对被下一代更大模型迅速超越的宿命；而做一个真正扎根真实应用、融合跨界壁垒、工程干净且广为人知的好 Benchmark，你会看着整个社区一代又一代的新模型在你的试金石上交卷、迭代、突破。</p>
+<p>与其在算力压路机前焦虑没招，不如走到前面去，亲手为下一程的技术演进画下刻度。共勉。</p></article>
+      <textarea id="raw-md2" style="display:none;"># 从「大 Bench 理论」聊开去：基模吞噬一切的时代，什么才是真正立得住的好 Benchmark？
+
+上个月（11 月 10 日），我在 X（`@vclee8`）上发了一条带点自嘲的帖子，开头第一句是：**“基模吞噬一切的情况下，PhD 感觉真的只能造 bench。”**
+
+发出去的时候真没想到会引起这么大动静——那条推文在短短两周里刷出了 **近 28 万浏览、450+ 点赞、310+ 收藏**，后来被大家戏称为 **「大 Bench 理论」**，连同我十月份写的「大实习理论」一起被社区收进了《大理论合订本》（`big-theory.github.io/Big-Blog/`）。再往后两周，整个简中 AI 圈围绕这个话题展开了一场非常精彩的接力思辨：NUS 尤洋老师提出了 **「大偏导理论」**，Billy 提出了对偶的 **「小 Bench 理论」**，James 写了二十多万阅读的 **《大 bench 时代生存指南》**，李博杰老师从产品视角补充了 **“应用 Bench 本质是可执行 PRD”**，甚至月底刷 Hugging Face Daily Papers 时，我发现连 **影视飓风** 都跨界下场发了一篇 `MediaStormBench-CameraLog`。
+
+![X 上的「大 Bench 理论」原帖与影视飓风跨界造 Bench 讨论实况](https://asdfo123.github.io/genrender-pr/zhihu-2026/images/fig4_x_bigbench_cards.png)
+
+趁着这次知乎邀答的机会，我想把当时推文里受字数限制没彻底展开的思考，结合最近半个月社区同行的犀利交锋、以及我自己今年做交互世界模型评测（`OPIS`）和梳理 82 页生成式渲染综述（`GenRender`，涵括 30 个基准）的一手体感，系统聊一聊：**当所有人都在喊造 Bench 的时候，为什么 99% 的新榜单发完即死？到底怎样才能造出一个真正被工业界尊重、甚至能反向改变基模演进方向的「好 Bench」？**
+
+---
+
+## 一、先泼一盆冷水：「大 Bench」的本意，绝不是鼓励大家去批发生态野榜
+
+在聊“怎么做”之前，必须先澄清一个最大的误解。
+
+很多人看到“PhD 只能造 Bench”，第一反应是：“做模型卷不动大厂算力了，造个数据集门槛低、好水论文，赶紧拿 GPT/Claude 批量改写几万道题凑个新榜投顶会。”
+
+**如果你抱着这个心态进场，2026 年末的数据会给你一记非常响亮的耳光。**
+
+为了直观看看现在的 Benchmark 供给到底膨胀到了什么地步，我拉了一下今年 11 月（`2026.11.01–12.02`，共 23 个发布日）Hugging Face Daily Papers 的全量数据，同时参考了当时在我评论区交流的开源项目 `Benchmark Radar` 的追踪统计：
+
+![简中科研圈「大 Bench」话题热度统计与 2026 年末 Benchmark 供给真相](https://asdfo123.github.io/genrender-pr/zhihu-2026/images/fig5_bigtheory_stats.png)
+
+两组数字放在一起看非常震撼：
+1. **日均 6 篇的井喷速度**：仅 2026 年 11 月一个月，登上 HF Daily Papers 的 940 篇高关注论文里，**标题直接包含 `Bench / Benchmark / Eval` 的就有 139 篇，占比高达 14.8%（平均每个发布日 6.0 篇）**——这还没算大量把新评测集藏在副标题或正文里的工作；
+2. **不足 1% 的真实采纳率**：`Benchmark Radar` 从 41 个公开源累计追踪了 **60,000+ 条** AI 评测与数据集记录，但真正能进入 OpenAI、Anthropic、Google、Qwen、DeepSeek、Seed、Kimi 等前沿团队 **Frontier Model Card（技术报告核心打榜表）** 的基准，连 **1% 都不到**。
+
+这就是当下最残酷的 **「野榜通胀悖论」**：在算力压路机面前，给小模型缝缝补补的水论文确实没出路了；但用低质合成数据堆出来的“水榜（Wild Leaderboard）”，同样发完 arXiv 当天就宣告死亡。
+
+所以我说的 **「大 Bench 理论」**，核心从来不是样本规模意义上的“大”（在这点上我完全赞同「小 Bench 理论」强调的**高斜率、难饱和、高信噪比**），而是指三件事的格局要大：
+1. **紧贴基模的实际应用**，从“如何让基模在真实工作流里更好被利用”倒推问题定义；
+2. **深耕学科交叉与真实任务场景**，坚决拒绝纯靠 Synthetic Data 左脚踩右脚；
+3. **把工程易用性与多平台宣传当成科研本身**，打通从“离线打分”到“影响基模权重”的最后一公里。
+
+![野榜堆砌 vs. 基模时代的「真 · 大 Bench」三维方法论](https://asdfo123.github.io/genrender-pr/zhihu-2026/images/fig6_bench_paradigm_matrix.png)
+
+下面把这三条掰开细讲。
+
+---
+
+## 二、核心准则一：紧贴基模真实应用，从「怎么让基模更好被用起来」倒推设计
+
+今天很多学院派 Benchmark 最大的毛病，是**“出题人思维”太重，而“用模人思维”太轻**——为了证明前沿模型“还不行”，刻意拼凑一堆反直觉的文字陷阱或脱离上下文的脑筋急转弯，测出来 Frontier 模型 `Pass@1` 只有 5%，发论文画雷达图很好看，但工业界看一眼就关掉了。
+
+为什么？因为**这种低分不对应任何真实的生产价值溢出**。基模团队每天面临的是极其具体的演进抉择：下一轮 Pre-train / Mid-train 该补哪类混合语料？Post-training 的 RL 环境该奖励什么行为？产品接入 Agent 时到底卡在哪个长程断点？
+
+因此，造好 Bench 的第一性原理，是站在基模研发者与真实调用者的视角提问：**“如果模型在我的这个 Bench 上涨了 15 个点，它在真实世界里到底能多干成哪件以前干不成的事？”**
+
+具体落到设计上，有两个非常关键的平衡点：
+
+### 1. 接口做成「基模友好型」，但内核必须死守「原领域真难点」
+我在原帖里提过一个词叫 **「基模友好型（Foundation-Model Friendly）」**——很多传统垂直领域或交叉学科的任务，原本依赖极重度、封闭的专有中间表示或人工主观打分，基模既没法直接吃进去测，也没法拿来做后训练对齐。谁能率先把这个垂类痛点翻译成**输入输出干净、验证逻辑确定可复现（Verifiable / 锚定参考体系）**的标准任务，谁就掌握了给基模“定义能力维度”的话语权。
+
+但当时评论区有位朋友（`@heyshiwen`）提了一个极其精准的提醒，我深以为然：**“做成基模友好型时，输入格式可以适配，但任务里的难点最好保留。不然新模型很快刷满分，原领域真正卡人的问题却还在。”**
+
+举两个我今年亲身经历的例子：
+- **做世界模型记忆评测（`OPIS`，arXiv:2609.35052）时**：以前很多视频记忆评测直接拿模型自己生成的历史帧或挑好的重访机位去测，真假混杂，很容易被模型用模糊背景混过去。我们在 `OPIS` 里把接口收敛得非常干净——严格以首帧真实观测里的 **12,672 个刚体、铰接体与柔性物体实例** 为唯一锚点，分层拆解检验遮挡与视角切换后的**存在性（Presence）、身份（Identity）和结构（Structure）**。输入对所有视频模型一视同仁，但考的是实打实的跨视角状态持久性；
+- **梳理生成式渲染 30 个基准（`GenRender Survey` 第 8 章）时**：我们发现如果只拿最终生成视频评一个笼统的 FVD 或审美分，根本分不清到底是上游 Coding Agent 搭错了 3D 场景（Stage 1：规格构造），还是下游视频模型没按结构图画对光影（Stage 2：规格渲染），抑或是闭环延迟毁了交互手感（Stage 3：终局体验）。**能帮模型开发者精准定位“哪一层坏了”的诊断型 Bench，远比只给一个黑盒总分的榜单吃香。**
+
+### 2. 把「约束预算」与「不完全信息」放进考场
+真实应用从来不是不计成本、题面完美的真空做题。比如最近让我眼前一亮的 **`RSI-Infra Bench`**，直接给 AI Agent **固定的 10 小时墙钟时间预算**，让它去优化涵盖预训练、SFT、RL 的 8 个真实大模型基础设施负载——这一下子就把“模型推理吞吐速度”和“代码优化质量”绑在了同一把尺子上，完美契合工业界对自我进化（RSI）的真实诉求。同理，在应用层 Agent 评测里，真实用户极少像 `Terminal-Bench` 那样一次性写出滴水不漏的两段英文需求；模型在模糊需求下**会不会主动追问、会不会在工具状态脏掉后自检恢复**，恰恰是下一波高价值应用 Bench 真正该去定义的新领地。
+
+---
+
+## 三、核心准则二：深耕学科交叉与真实场景，拒绝纯靠 Synthetic Data 堆砌
+
+如果让我给准备开题做 Benchmark 的同学提一条最硬的避坑建议，那就是：**千万不要坐在实验室里，单纯靠大模型左脚踩右脚生成 Synthetic Data（纯合成数据）来攒题库。**
+
+纯合成数据堆砌出来的 Benchmark，在 2026 年几乎注定短命，原因有三层：
+
+1. **强烈的评测感知（Eval Awareness）与同源分布偏差**：现在的前沿基模聪明得可怕，大模型自己编出来的题面往往带着隐性的句式先验和思维链痕迹。模型在合成题上跑出惊艳高分，一放到真实脏数据里立刻原形毕露；
+2. **验证器漏洞与 Reward Hacking（奖励黑客）**：没有领域专家死磕边界条件时，AI 自动生成的 Rubric 或固定 Mock 环境极易出现漏洞——在最近的科研与推荐评测里大家已经反复观察到，模型只完成了 80% 的表面要求，或者学会在回答里塞满权威引用话术（如 `BiasRecBench` 揭示的包装偏见），就能把粗糙的 Judge LLM 骗得团团转拿到满分；
+3. **在密集 RL 后训练面前极速饱和**：只要一道合成题的生成逻辑是封闭模板化的，大厂后训练管线一旦对准这个分布做几轮强化学习，榜单半衰期可能连两个月都撑不过去。
+
+**那么，真正高壁垒、抗刷榜的数据和题目从哪来？答案藏在两个地方：**
+
+### 来源 A：跨学科与垂直行业的「隐性专业知识（Domain Craft）」
+几天前刷 HF Daily Papers 看到 **影视飓风（`@mediastorm_en`）** 发布 **`MediaStormBench-CameraLog`**（arXiv:2611.32172）时，我当场转发感叹了一句：“大 Bench 时代，每个人都可以把自己的专业知识做成 Bench。”
+
+为什么这个例子特别典型？因为在专业影视后期工业里，拿到一段未调色的灰片素材，准确分辨它是索尼 `S-Log3`、佳能 `C-Log` 还是 `ARRI LogC`，是决定后续色彩还原管线能不能对得上的基本功；但你让一群纯计算机系背景、每天只刷 COCO 和 WebVid 的多模态研究员在屋里空想十年，也绝不可能凭空编出这道题，更没有跨越真实摄影机型号与布光条件的原片资产。
+
+这就是**学科交叉不可替代的护城河**。无论是影视工业、游戏战斗帧数判定、量化投研归因、临床医学影像、芯片验证，还是法律尽调——**当通用数学和刷题 Coding 的红利被基模吃干抹净后，下一个阶段的智力定义权，恰恰握在那些既懂 AI 评测范式、又握有真实跨界行业 Know-how 的人手里。** 哪怕用真实用户海量 Query 定需求分布、再请资深领域博士手工打磨 100 道高含金量真题（如 `DeepResearch Bench` 的做法），其生命力也远胜十万道大模型流水线合成题。
+
+### 来源 B：真实生产中的「百轮失败纠偏轨迹（Wild Failure Traces）」
+前几天看 James 写如何从日常 Agent 使用轨迹里挖考题，我最大的共鸣就是：**我们自己电脑硬盘里攒下的那些和 Coding Agent / 视频模型斗智斗勇几十上百轮才调通的失败轨迹，简直是一座没开采的金矿。**
+
+注意，**成功一次就过的轨迹毫无区分度，真正值钱的是“失败—报错—瞎改—人类介入纠偏”的折磨过程**。你在真实科研或公司实习项目里，让最强闭源模型连续栽跟头、工具链一长环境没复位就开始胡说八道的那个现场，脱敏清洗成一个干净可复现的公共沙盒环境、由人重新写清无歧义的验收标准（注意剥离特定工具链耦合，只验最终产物 Outcome），天然就是一道让所有 Frontier 模型出汗的顶级好题。
+
+---
+
+## 四、核心准则三：把工程易用性与宣传推广当成科研本身——Attention 最终会改写模型权重
+
+很多做学术出身的同学对“宣传”两个字有天然的洁癖，觉得只要论文挂上 arXiv、代码往 GitHub 一丢，全世界的基模团队自然会排着队来跑你的榜。
+
+说句扎心的大实话：**在每天新增 6 篇 HF 热门 Bench、存量超过 6 万个评测集的今天，没人跑的 Benchmark 就是一堆静态 JSON，它的学术价值还没有真正开始兑现。**
+
+我在「大 Bench 理论」第三条里半开玩笑地写过一句：**“宣传策略上也要贴合基模，be like 基模能直接改模型权重这种。Attention is all you need。”** 展开来说，一个好 Bench 想要真正立住脚、成为行业共识，必须在**工程体验（DX）**和**多平台叙事**上做到极致：
+
+### 1. 工程侧：拼命帮评测者省时间、省经费
+基模团队的后训练研究员每天忙得脚不沾地，决定他们采不采纳一个新 Bench 的往往不是论文写得多华丽，而是**跑通它的摩擦成本有多低**：
+- 能不能 `pip install` 或一行 Docker / Harbor 命令在 5 分钟内拉起零外部脏依赖的干净环境？
+- 有没有主动做好主流开源评测套件（如 `lm-eval-harness`、`Inspect`、`VLMEvalKit`、`Harbor` 等）的官方适配 PR？
+- 单次全量评测的墙钟耗时和 API 账单是不是控制在合理区间（或者像 `LiveCraft` 等工作一样贴心提供高信噪比的 `Lite` 子集供日常迭代、全集供发版打榜）？
+- Verifier 重跑一百次结果是否严格一致、零随机超时崩溃？
+
+**替别人省掉三个小时配环境的痛苦，别人就会用未来三年持续的引用和打榜回报你。**
+
+### 2. 传播侧：用直观的可视化与多平台触达建立「行业心智」
+这也是我今年做开源和写综述体会最深的一点：论文 PDF 只是存档格式，不是传播媒介。
+- **做一眼看懂的 Failure Case 展示页**：与其放一张密密麻麻全是数字的大表，不如搭一个干净的交互式 Project Page，把最强闭源模型在你这个真实场景下“翻车”的具体案例摆在最显眼的位置——基模研究员最受不了看到自家旗舰模型在真实且合理的问题上出洋相，只要案例够真、够痛，截图当天就会出现在各大厂内部的研发群里；
+- **海内外多平台立体发声**：X（Twitter）直接触达北美与国内一线基模 Core Contributors，Hugging Face Daily Papers 与 GitHub Trending 承接开发者与开源生态，知乎长文把问题定义的方法论讲深讲透，小红书用轻量直观的图文破圈连接跨学科合作者。
+
+当你把一个真实、硬核、易复现的 Benchmark 推到聚光灯下，让每一个新发布的基模为了证明自己在某个关键场景的实力而不得不贴出你的分数时——**你的工作就不再是一篇孤立的论文，而是实质性地参与塑造了下一代基础模型的优化方向与权重分布。**
+
+---
+
+## 结语：从「追着 SOTA 跑」到「给 SOTA 立标尺」
+
+回到最初那个问题：为什么在 2026 年底，“造好 Bench”会引发这么多年轻研究者的强烈共鸣？
+
+因为在一个单点算法 Trick 半衰期只有几个月、连独立热门赛道都可能在半年内被基模收编的时代，**“把已有问题再刷高 1.5 个点”的边际价值正在急剧坍缩；而“洞察真实世界里尚未被形式化的硬骨头，并用严谨、优美、可验证的方式把它定义出来”，恰恰是今天 AI 依然无法替代人类的最高阶品味（Taste）。**
+
+做方法论文的快乐，往往停留在刷赢 baseline 的那一刻，随后便要面对被下一代更大模型迅速超越的宿命；而做一个真正扎根真实应用、融合跨界壁垒、工程干净且广为人知的好 Benchmark，你会看着整个社区一代又一代的新模型在你的试金石上交卷、迭代、突破。
+
+与其在算力压路机前焦虑没招，不如走到前面去，亲手为下一程的技术演进画下刻度。共勉。
+</textarea>
+    </section>
+
+    <section class="pane" id="p3">
+      <div class="bar">
+        <span class="bar-note"><b>高清配图包（2x Retina PNG）：</b>若在知乎回答框手动插图，可直接点击下方按钮下载单张原图上传。</span>
+      </div>
+      <div class="gallery"><div class="g-card"><a href="images/fig1_2026_arc.png" target="_blank"><img src="images/fig1_2026_arc.png" alt="图 1 · 2026 科研与认知转向四阶段轨迹"/></a><div class="g-foot"><span>图 1 · 2026 科研与认知转向四阶段轨迹</span><a href="images/fig1_2026_arc.png" download class="dl-lnk">下载高清 PNG</a></div></div><div class="g-card"><a href="images/fig2_opensource_flywheel.png" target="_blank"><img src="images/fig2_opensource_flywheel.png" alt="图 2 · ForgeWM × GenRender 开源快反馈飞轮"/></a><div class="g-foot"><span>图 2 · ForgeWM × GenRender 开源快反馈飞轮</span><a href="images/fig2_opensource_flywheel.png" download class="dl-lnk">下载高清 PNG</a></div></div><div class="g-card"><a href="images/fig3_wm_bifurcation.png" target="_blank"><img src="images/fig3_wm_bifurcation.png" alt="图 3 · World Model 下半年三方分化与存废激辩"/></a><div class="g-foot"><span>图 3 · World Model 下半年三方分化与存废激辩</span><a href="images/fig3_wm_bifurcation.png" download class="dl-lnk">下载高清 PNG</a></div></div><div class="g-card"><a href="images/fig4_x_bigbench_cards.png" target="_blank"><img src="images/fig4_x_bigbench_cards.png" alt="图 4 · X 原帖实况：大实习理论 × 大 Bench 理论 (278.6K) × 影视飓风"/></a><div class="g-foot"><span>图 4 · X 原帖实况：大实习理论 × 大 Bench 理论 (278.6K) × 影视飓风</span><a href="images/fig4_x_bigbench_cards.png" download class="dl-lnk">下载高清 PNG</a></div></div><div class="g-card"><a href="images/fig5_bigtheory_stats.png" target="_blank"><img src="images/fig5_bigtheory_stats.png" alt="图 5 · 简中大理论声量统计 & 2026.11 HF Benchmark 供给实测"/></a><div class="g-foot"><span>图 5 · 简中大理论声量统计 & 2026.11 HF Benchmark 供给实测</span><a href="images/fig5_bigtheory_stats.png" download class="dl-lnk">下载高清 PNG</a></div></div><div class="g-card"><a href="images/fig6_bench_paradigm_matrix.png" target="_blank"><img src="images/fig6_bench_paradigm_matrix.png" alt="图 6 · 野榜堆砌 vs. 真·大 Bench 三维方法论"/></a><div class="g-foot"><span>图 6 · 野榜堆砌 vs. 真·大 Bench 三维方法论</span><a href="images/fig6_bench_paradigm_matrix.png" download class="dl-lnk">下载高清 PNG</a></div></div><div class="g-card"><a href="images/fig7_phd_leverage_triangle.png" target="_blank"><img src="images/fig7_phd_leverage_triangle.png" alt="图 7 · 基模时代 PhD 的新三支点"/></a><div class="g-foot"><span>图 7 · 基模时代 PhD 的新三支点</span><a href="images/fig7_phd_leverage_triangle.png" download class="dl-lnk">下载高清 PNG</a></div></div></div>
+    </section>
+  </main>
+
+  <script>
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+        document.querySelectorAll('.pane').forEach(p => p.classList.remove('active'));
+        btn.classList.add('active');
+        document.getElementById(btn.dataset.t).classList.add('active');
+      });
+    });
+    document.querySelectorAll('[data-copy]').forEach(btn => {
+      btn.addEventListener('click', async () => {
+        const val = document.getElementById(btn.dataset.copy).value;
+        try { await navigator.clipboard.writeText(val); } catch {
+          const ta = document.createElement('textarea');
+          ta.value = val; document.body.appendChild(ta); ta.select(); document.execCommand('copy'); ta.remove();
+        }
+        const old = btn.textContent;
+        btn.textContent = '已复制 Markdown ✓';
+        setTimeout(() => btn.textContent = old, 1600);
+      });
+    });
+  </script>
+</body>
+</html>
