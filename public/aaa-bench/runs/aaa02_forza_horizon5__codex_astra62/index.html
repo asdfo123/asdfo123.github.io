@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+    <meta name="theme-color" content="#182328" />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='8' fill='%23ffbd42'/%3E%3Cpath d='m5 30 13-21h6L11 30zm11 0L29 9h6L22 30z' fill='%23242b2b'/%3E%3C/svg%3E"
+    />
+    <link
+      rel="preload"
+      href="./assets/BarlowCondensed-BoldItalic.ttf"
+      as="font"
+      type="font/ttf"
+      crossorigin
+    />
+    <link rel="stylesheet" href="./style.css" />
+    <title>Costa del Sol Sprint · Solstice Motor Festival</title>
+  </head>
+  <body>
+    <main id="game" aria-label="Costa del Sol Sprint driving game">
+      <canvas id="view" aria-label="3D race course"></canvas>
+      <div class="shade"></div>
+      <header class="identity">
+        <div class="brand">
+          <svg viewBox="0 0 40 25" aria-hidden="true">
+            <path d="M0 23 14 2h7L7 23zm12 0L26 2h6L18 23zm11 0L37 2h3L26 23z" />
+          </svg>
+          SOLSTICE <i></i> MOTOR FESTIVAL
+        </div>
+        <h1>Costa del Sol <em>Sprint</em></h1>
+        <div class="location">
+          <svg viewBox="0 0 16 18" aria-hidden="true">
+            <path
+              d="M8 17s6-7.2 6-10A6 6 0 1 0 2 7c0 2.8 6 10 6 10Z"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.8"
+            />
+            <circle cx="8" cy="7" r="2" fill="currentColor" />
+          </svg>
+          SONORA, MÉXICO <span></span> ROAD RACING
+        </div>
+      </header>
+      <section class="standing" aria-label="Race position and time">
+        <div class="placeinfo">
+          <div class="micro">POSITION</div>
+          <div class="rank"><strong id="pos">6</strong><i>/</i><b>6</b></div>
+        </div>
+        <div class="timeblock">
+          <div class="micro">RACE TIME</div>
+          <strong id="time">00:00.000</strong>
+          <div class="progress-label">COURSE <b id="percent">0%</b></div>
+          <div class="progress"><i id="trackfill"></i></div>
+        </div>
+      </section>
+      <div id="waypoint" class="waypoint">
+        <span class="way-values"
+          ><b id="waydist">108 <small>M</small></b
+          ><i id="waylabel">CHECKPOINT</i></span
+        ><span class="way-stem"></span><span class="way-diamond"></span>
+      </div>
+      <div id="notice" role="status"></div>
+      <section class="navigation" aria-label="Course navigation">
+        <div class="map-title">
+          <span class="active-dot"></span><b>ROUTE GPS</b><i></i><span id="mapnorth">N</span>
+        </div>
+        <canvas id="map" width="450" height="270" aria-label="Live route minimap"></canvas>
+        <div class="checkpoint">
+          <span class="gateicon"><i></i><i></i></span> CHECKPOINT
+          <strong id="cp">01 <em>/ 10</em></strong>
+        </div>
+      </section>
+      <section class="telemetry" aria-label="Car telemetry">
+        <div class="type">
+          <svg viewBox="0 0 36 10" aria-hidden="true">
+            <path d="m0 10 7-10h5L5 10zm10 0 7-10h5l-7 10zm10 0 7-10h5l-7 10z" />
+          </svg>
+          GT <i></i> 07
+        </div>
+        <div class="speed">
+          <span class="gear"><b id="gear">N</b><small>GEAR</small></span
+          ><strong id="speed">000</strong>
+        </div>
+        <div class="tach"><div id="rpm"></div></div>
+        <div class="gaugefoot">
+          <span>RPM <i>×1000</i></span
+          ><b>KM/H</b>
+        </div>
+      </section>
+      <div id="launch" class="launch">
+        <div class="goal"><span></span> FINISH IN THE TOP 3 <span></span></div>
+        <div><kbd>W</kbd> or <kbd>↑</kbd> to launch</div>
+      </div>
+      <footer class="controls" aria-label="Controls">
+        <span><kbd>W</kbd><kbd>S</kbd> Pedals</span><span><kbd>A</kbd><kbd>D</kbd> Steer</span
+        ><span><kbd>SPACE</kbd> Handbrake</span
+        ><button id="help" title="Pause and show controls"><kbd>P</kbd> Menu</button>
+      </footer>
+      <div class="touch" aria-label="Touch controls">
+        <div>
+          <button data-input="left" aria-label="Steer left">‹</button
+          ><button data-input="right" aria-label="Steer right">›</button>
+        </div>
+        <div>
+          <button data-input="brake" aria-label="Brake">BRK</button
+          ><button data-input="throttle" aria-label="Accelerate">GAS</button>
+        </div>
+      </div>
+      <div id="modal" hidden>
+        <section class="panel" aria-labelledby="panel-title">
+          <div class="panel-stripes">///</div>
+          <div class="brand panel-brand">SOLSTICE MOTOR FESTIVAL</div>
+          <h2 id="panel-title">Race paused</h2>
+          <p id="panel-sub"></p>
+          <div id="panel-body"></div>
+          <button id="primary">Resume race <span>↗</span></button
+          ><button id="secondary">Restart sprint</button>
+          <div id="best"></div>
+        </section>
+      </div>
+    </main>
+    <script type="module" src="./main.js"></script>
+  </body>
+</html>

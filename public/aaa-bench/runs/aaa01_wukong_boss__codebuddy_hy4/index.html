@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>STONE WARDEN — 石卫</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><circle cx='16' cy='16' r='15' fill='%23111'/><text x='16' y='22' font-size='18' text-anchor='middle' fill='%23e8cf8e'>猴</text></svg>">
+<style>
+  :root{
+    --gold:#e8cf8e; --gold-dim:#9c8452; --ink:#0b0d0a; --paper:#efe7d2;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html,body{width:100%;height:100%;overflow:hidden;background:#0b0d0a;
+    font-family:"Trebuchet MS","Noto Sans SC",system-ui,sans-serif;color:var(--paper);
+    -webkit-user-select:none;user-select:none;cursor:crosshair}
+  #gl{position:fixed;inset:0;width:100%;height:100%;display:block}
+  /* vignette + film grain overlays */
+  #vignette{position:fixed;inset:0;pointer-events:none;
+    background:radial-gradient(ellipse at 50% 44%,rgba(0,0,0,0) 28%,rgba(0,0,0,0.35) 64%,rgba(0,0,0,0.82) 100%);
+    mix-blend-mode:multiply}
+  #grain{position:fixed;inset:0;pointer-events:none;opacity:.05;
+    background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='120' height='120'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+    mix-blend-mode:overlay}
+  #white{position:fixed;inset:0;pointer-events:none;background:#fff;opacity:0}
+  #dmgv{position:fixed;inset:0;pointer-events:none;opacity:0;
+    background:radial-gradient(ellipse at 50% 50%,rgba(0,0,0,0) 45%,rgba(150,12,6,0.8) 100%)}
+
+  #hud{position:fixed;inset:0;pointer-events:none;z-index:5}
+  .hidden{display:none!important}
+
+  /* ---- boss bar (bottom center) ---- */
+  #bossWrap{position:absolute;left:50%;bottom:13%;transform:translateX(-50%);width:min(52vw,640px);text-align:center}
+  #bossName{font-size:13px;letter-spacing:.42em;color:var(--gold);
+    text-shadow:0 2px 8px #000,0 0 14px rgba(232,207,142,.35);margin-bottom:8px;
+    font-family:Georgia,"Noto Serif SC",serif}
+  #bossBar{position:relative;height:9px;
+    background:linear-gradient(180deg,rgba(10,10,9,.9),rgba(30,28,22,.75));
+    border:1px solid rgba(232,207,142,.45);border-radius:2px;
+    box-shadow:0 2px 14px rgba(0,0,0,.8),inset 0 0 8px #000}
+  #bossBar::before,#bossBar::after{content:"";position:absolute;top:-4px;width:14px;height:16px;
+    background:radial-gradient(circle,var(--gold),transparent 70%);opacity:.65}
+  #bossBar::before{left:-8px}#bossBar::after{right:-8px}
+  #bossFill{position:absolute;left:1px;top:1px;bottom:1px;width:100%;
+    background:linear-gradient(90deg,#e9e4d2,#fff7e2);
+    box-shadow:0 0 10px rgba(255,240,200,.6);transition:width .18s linear;
+    border-radius:1px}
+
+  /* ---- bottom left: gourd + bars + skills ---- */
+  #vitals{position:absolute;left:3.2vw;bottom:5vh;display:flex;align-items:flex-end;gap:14px}
+  #gourd{width:62px;height:74px;position:relative;filter:drop-shadow(0 3px 6px #000)}
+  #gourd svg{width:100%;height:100%}
+  #bars{display:flex;flex-direction:column;gap:7px;padding-bottom:6px;width:min(20vw,230px)}
+  .bar{height:9px;background:rgba(8,9,7,.85);border:1px solid rgba(220,210,180,.35);
+    border-radius:2px;position:relative;box-shadow:inset 0 0 6px #000,0 2px 8px #000}
+  .bar>i{position:absolute;left:1px;top:1px;bottom:1px;display:block;border-radius:1px;transition:width .12s linear}
+  #hpFill{background:linear-gradient(90deg,#f2ece0,#ffffff);box-shadow:0 0 8px rgba(255,255,255,.5)}
+  #stamFill{background:linear-gradient(90deg,#4a86b8,#8fd0f0);box-shadow:0 0 8px rgba(130,200,240,.5)}
+  #stamBar{height:6px}
+  #focusDots{display:flex;gap:6px;margin-top:2px}
+  #focusDots i{width:13px;height:13px;transform:rotate(45deg);
+    border:1px solid rgba(232,207,142,.5);background:rgba(10,10,8,.7);transition:all .2s}
+  #focusDots i.on{background:radial-gradient(circle,#ffe9a8,#d99a2e);
+    box-shadow:0 0 10px rgba(255,200,90,.9);border-color:#ffe9a8}
+  #skills{position:absolute;left:3vw;bottom:18vh;display:grid;
+    grid-template-columns:repeat(2,34px);grid-template-rows:repeat(2,34px);gap:6px;
+    transform:rotate(0deg)}
+  #skills .sk{width:34px;height:34px;border:1px solid rgba(232,207,142,.3);
+    background:radial-gradient(circle at 50% 40%,rgba(60,56,40,.5),rgba(8,9,7,.75));
+    clip-path:polygon(50% 0,93% 25%,93% 75%,50% 100%,7% 75%,7% 25%);
+    display:flex;align-items:center;justify-content:center;font-size:15px;color:rgba(232,207,142,.55)}
+  #skills .sk:nth-child(2){grid-column:2;grid-row:1}
+  #skills .sk:nth-child(3){grid-column:1;grid-row:2}
+  #skills .sk:nth-child(4){grid-column:2;grid-row:2}
+
+  /* ---- bottom right: spirit emblem ---- */
+  #spirit{position:absolute;right:3vw;bottom:4vh;width:96px;height:96px;opacity:.92;
+    filter:drop-shadow(0 2px 8px #000)}
+  #spirit svg{width:100%;height:100%}
+  #spiritDots{position:absolute;right:2.3vw;bottom:3.4vh;display:flex;gap:6px}
+  #spiritDots i{width:8px;height:8px;border-radius:50%;background:rgba(232,207,142,.25);
+    border:1px solid rgba(232,207,142,.5)}
+  #spiritDots i:first-child{background:#ffe6a0;box-shadow:0 0 10px #ffcf6a}
+
+  /* ---- center warnings / combo / phase ---- */
+  #warn{position:absolute;left:50%;top:19%;transform:translate(-50%,0);
+    font-size:15px;letter-spacing:.32em;color:#ff9a5a;
+    text-shadow:0 0 16px rgba(255,90,30,.9),0 2px 6px #000;
+    opacity:0;transition:opacity .15s;font-weight:bold}
+  #warn.show{opacity:1;animation:warnPulse .5s infinite alternate}
+  @keyframes warnPulse{from{text-shadow:0 0 10px rgba(255,90,30,.7),0 2px 6px #000}to{text-shadow:0 0 24px rgba(255,120,40,1),0 2px 6px #000}}
+  #combo{position:absolute;right:8vw;top:42%;font-family:Georgia,serif;
+    font-size:20px;letter-spacing:.18em;color:var(--gold);
+    text-shadow:0 0 18px rgba(255,190,80,.7),0 2px 6px #000;opacity:0}
+  #combo.show{animation:comboPop .8s ease-out}
+  @keyframes comboPop{0%{opacity:0;transform:scale(.7) translateY(10px)}18%{opacity:1;transform:scale(1.08)}70%{opacity:1;transform:scale(1)}100%{opacity:0;transform:scale(1) translateY(-14px)}}
+  #phase{position:absolute;left:50%;top:34%;transform:translateX(-50%);
+    font-family:Georgia,"Noto Serif SC",serif;font-size:26px;letter-spacing:.4em;
+    color:#ffd98a;opacity:0;text-shadow:0 0 30px rgba(255,140,40,.9),0 3px 10px #000;
+    transition:opacity .4s;white-space:nowrap}
+  #phase.show{opacity:1;animation:phaseGlow 1.6s ease-out}
+  @keyframes phaseGlow{0%{letter-spacing:.9em;opacity:0}25%{opacity:1}100%{letter-spacing:.4em;opacity:0}}
+
+  /* ---- top-left title ---- */
+  #brand{position:absolute;left:2.6vw;top:2.4vh;font-family:Georgia,"Noto Serif SC",serif}
+  #brand b{font-size:19px;letter-spacing:.5em;color:var(--gold);font-weight:normal;
+    text-shadow:0 2px 10px #000}
+  #brand span{display:block;font-size:11px;letter-spacing:.35em;color:rgba(232,207,142,.6);margin-top:5px}
+  #keys{position:absolute;right:2.6vw;top:2.6vh;text-align:right;font-size:11px;
+    letter-spacing:.14em;color:rgba(232,207,142,.55);line-height:1.9;text-shadow:0 1px 4px #000}
+  #keys b{color:var(--gold);font-weight:normal}
+
+  /* ---- title / end overlays ---- */
+  .overlay{position:fixed;inset:0;z-index:20;display:flex;flex-direction:column;
+    align-items:center;justify-content:center;text-align:center;pointer-events:auto;cursor:pointer;
+    background:radial-gradient(ellipse at 50% 45%,rgba(12,15,11,.55),rgba(4,5,4,.92))}
+  .overlay h1{font-family:Georgia,"Noto Serif SC",serif;font-weight:normal;
+    font-size:clamp(38px,7vw,86px);letter-spacing:.28em;color:var(--gold);
+    text-shadow:0 0 40px rgba(232,180,90,.45),0 4px 18px #000;
+    margin-bottom:6px}
+  .overlay .zh{font-family:"Noto Serif SC",Georgia,serif;font-size:clamp(20px,3vw,34px);
+    letter-spacing:.6em;color:rgba(232,207,142,.7);margin-bottom:34px}
+  .overlay p{font-size:14px;letter-spacing:.16em;color:rgba(239,231,210,.75);line-height:2.1;max-width:640px}
+  .overlay .cta{margin-top:38px;font-size:15px;letter-spacing:.35em;color:#0b0d0a;
+    background:linear-gradient(180deg,#f0dca2,#c9a558);padding:13px 34px;border-radius:2px;
+    box-shadow:0 0 30px rgba(232,180,90,.4);animation:ctaPulse 1.8s infinite alternate}
+  @keyframes ctaPulse{from{box-shadow:0 0 18px rgba(232,180,90,.3)}to{box-shadow:0 0 38px rgba(232,180,90,.75)}}
+  .overlay .keyrow{margin-top:26px;font-size:12px;letter-spacing:.12em;color:rgba(232,207,142,.6)}
+  .overlay .keyrow b{color:var(--gold);border:1px solid rgba(232,207,142,.4);padding:2px 8px;border-radius:3px;margin:0 3px;font-weight:normal}
+  #endTitle{font-size:clamp(44px,8vw,96px)}
+  #endTitle.victory{color:#ffe6a0;text-shadow:0 0 50px rgba(255,210,110,.7),0 4px 18px #000}
+  #endTitle.defeat{color:#c96a5a;text-shadow:0 0 50px rgba(200,60,40,.6),0 4px 18px #000}
+  #endSub{margin-top:18px}
+</style>
+</head>
+<body>
+<canvas id="gl"></canvas>
+<div id="vignette"></div>
+<div id="grain"></div>
+<div id="dmgv"></div>
+<div id="white"></div>
+
+<div id="hud">
+  <div id="brand"><b>STONE WARDEN</b><span>石 卫 · 一 场 对 决</span></div>
+  <div id="keys">
+    <b>WASD</b> move &nbsp; <b>MOUSE</b> orbit<br>
+    <b>LMB / J</b> staff combo &nbsp; <b>RMB / K</b> heavy<br>
+    <b>SPACE / SHIFT</b> dodge &nbsp; <b>Q</b> lock-on &nbsp; <b>R</b> restart
+  </div>
+
+  <div id="bossWrap">
+    <div id="bossName">石卫  ·  THE STONE WARDEN</div>
+    <div id="bossBar"><div id="bossFill"></div></div>
+  </div>
+
+  <div id="skills">
+    <div class="sk">☯</div><div class="sk">定</div><div class="sk">身</div><div class="sk">变</div>
+  </div>
+  <div id="vitals">
+    <div id="gourd">
+      <svg viewBox="0 0 62 74" xmlns="http://www.w3.org/2000/svg">
+        <defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e9e0c4"/><stop offset="1" stop-color="#8a7c58"/></linearGradient></defs>
+        <path d="M31 6 C24 6 22 13 22 19 C22 24 26 26 20 31 C11 38 8 48 10 58 C12 68 22 71 31 71 C40 71 50 68 52 58 C54 48 51 38 42 31 C36 26 40 24 40 19 C40 13 38 6 31 6 Z" fill="url(#g)" stroke="#3a3320" stroke-width="1.5"/>
+        <path d="M22 19 Q31 23 40 19" fill="none" stroke="#6b5c38" stroke-width="1.5"/>
+        <ellipse cx="31" cy="9" rx="7" ry="3.5" fill="#5a4c2e" stroke="#2a2412" stroke-width="1"/>
+        <path d="M18 44 Q31 40 44 44" fill="none" stroke="rgba(90,70,40,.5)" stroke-width="1"/>
+        <circle cx="31" cy="52" r="6" fill="none" stroke="rgba(60,48,28,.55)" stroke-width="1.2"/>
+      </svg>
+    </div>
+    <div id="bars">
+      <div class="bar"><i id="hpFill" style="width:100%"></i></div>
+      <div class="bar" id="stamBar"><i id="stamFill" style="width:100%"></i></div>
+      <div id="focusDots"><i></i><i></i><i></i></div>
+    </div>
+  </div>
+
+  <div id="spirit">
+    <svg viewBox="0 0 96 96" xmlns="http://www.w3.org/2000/svg">
+      <circle cx="48" cy="48" r="42" fill="rgba(8,9,7,.55)" stroke="rgba(232,207,142,.45)" stroke-width="1.5"/>
+      <path d="M48 8 A40 40 0 0 1 48 88 A20 20 0 0 0 48 48 A20 20 0 0 1 48 8 Z" fill="#e9e2cf"/>
+      <path d="M48 8 A40 40 0 0 0 48 88 A20 20 0 0 1 48 48 A20 20 0 0 0 48 8 Z" fill="#171a14"/>
+      <circle cx="48" cy="28" r="4.5" fill="#171a14"/><circle cx="48" cy="68" r="4.5" fill="#e9e2cf"/>
+      <circle cx="48" cy="48" r="44" fill="none" stroke="rgba(255,220,140,.25)" stroke-width="3"/>
+    </svg>
+  </div>
+  <div id="spiritDots"><i></i><i></i><i></i></div>
+
+  <div id="warn">⚠  GROUND SLAM</div>
+  <div id="combo"></div>
+  <div id="phase"></div>
+</div>
+
+<!-- title -->
+<div id="title" class="overlay">
+  <h1>STONE WARDEN</h1>
+  <div class="zh">石 卫</div>
+  <p>Mist clings to the old forest. A colossal stone guardian stirs among the moss and broken stupas.<br>
+     You are the monkey warrior, armed only with the iron staff. Circle it, strike, and dodge its fury.</p>
+  <div class="keyrow"><b>WASD</b> move <b>LMB/J</b> combo <b>RMB/K</b> heavy <b>SPACE</b> dodge <b>R</b> restart</div>
+  <div class="cta">CLICK / ENTER / SPACE TO BEGIN</div>
+</div>
+
+<!-- end -->
+<div id="end" class="overlay hidden">
+  <h1 id="endTitle">VICTORY</h1>
+  <p id="endSub"></p>
+  <div class="cta">PRESS R OR CLICK TO FIGHT AGAIN</div>
+</div>
+
+<script type="module" src="./game.js"></script>
+</body>
+</html>

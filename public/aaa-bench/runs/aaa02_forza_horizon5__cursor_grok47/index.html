@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Desert Horizon</title>
+<style>
+  html, body { margin: 0; height: 100%; background: #8fb4d4; overflow: hidden; }
+  #c { display: block; width: 100%; height: 100%; }
+  #vignette {
+    position: fixed; inset: 0; pointer-events: none;
+    background: radial-gradient(ellipse at 50% 42%, transparent 42%, rgba(16, 18, 22, 0.38) 100%);
+    opacity: 0.55;
+  }
+  #hud { position: fixed; inset: 0; pointer-events: none; color: #f7f4ee; font-family: "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+  #pos {
+    position: absolute; top: 22px; left: 26px;
+    text-shadow: 0 2px 10px rgba(0,0,0,0.45);
+  }
+  #posNum { font-family: Impact, "Arial Narrow", sans-serif; font-size: clamp(54px, 7vw, 84px); line-height: 0.85; letter-spacing: -0.03em; }
+  #posSuf { font-size: 28px; margin-left: 2px; opacity: 0.85; }
+  #lapLine { margin-top: 4px; letter-spacing: 0.16em; font-size: 13px; font-weight: 700; opacity: 0.9; }
+  #timeLine {
+    position: absolute; top: 26px; right: 26px;
+    font-variant-numeric: tabular-nums; font-weight: 700; font-size: 22px;
+    letter-spacing: 0.04em; text-shadow: 0 2px 8px rgba(0,0,0,0.45);
+  }
+  #msg {
+    position: absolute; top: 18%; left: 0; right: 0; text-align: center;
+    font-family: Impact, "Arial Narrow", sans-serif;
+    font-size: clamp(42px, 8vw, 92px); letter-spacing: 0.08em;
+    text-shadow: 0 6px 24px rgba(0,0,0,0.45);
+    color: #fff8ea;
+  }
+  #msg.warn { color: #ffb15a; }
+  #msg.draft { color: #9eebff; font-size: 42px; letter-spacing: 0.28em; }
+  #speedbox {
+    position: absolute; right: 26px; bottom: 28px; text-align: right;
+    text-shadow: 0 2px 10px rgba(0,0,0,0.5);
+  }
+  #gear {
+    display: inline-block; min-width: 28px; margin-right: 8px;
+    font-family: Impact, sans-serif; font-size: 28px; color: #f0c14a; vertical-align: 18px;
+  }
+  #spd {
+    font-family: Impact, "Arial Narrow", sans-serif;
+    font-size: clamp(48px, 6vw, 76px); letter-spacing: -0.04em; line-height: 0.85;
+  }
+  #unit { display: block; font-size: 12px; letter-spacing: 0.22em; opacity: 0.8; margin-top: 2px; }
+  #boost {
+    position: absolute; right: 28px; bottom: 118px; width: 150px; height: 8px;
+    background: rgba(0,0,0,0.35); border-radius: 99px; overflow: hidden;
+    box-shadow: inset 0 0 0 1px rgba(255,255,255,0.25);
+  }
+  #boostFill { height: 100%; width: 100%; background: linear-gradient(90deg, #f0c14a, #fff1c2); border-radius: 99px; }
+  #boostLabel {
+    position: absolute; right: 28px; bottom: 130px; font-size: 10px; letter-spacing: 0.22em; opacity: 0.8;
+  }
+  #map {
+    position: absolute; left: 22px; bottom: 22px; width: 150px; height: 150px;
+    border-radius: 50%; background: rgba(10, 14, 18, 0.35);
+    box-shadow: 0 0 0 2px rgba(255,255,255,0.35), 0 8px 24px rgba(0,0,0,0.25);
+  }
+  #hint {
+    position: absolute; left: 190px; bottom: 28px; font-size: 12px; letter-spacing: 0.08em;
+    opacity: 0.85; text-shadow: 0 2px 6px rgba(0,0,0,0.6);
+  }
+  #title {
+    position: fixed; inset: 0; pointer-events: auto;
+    background: linear-gradient(180deg, rgba(8,12,16,0.45), transparent 34%);
+  }
+  #title .panel {
+    margin: 6vh 0 0 6vw; max-width: 460px; color: #f6f1e6;
+    font-family: "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    text-shadow: 0 2px 16px rgba(0,0,0,0.45);
+  }
+  #title .kicker { letter-spacing: 0.34em; font-size: 12px; font-weight: 700; color: #f0c14a; }
+  #title h1 {
+    font-family: Impact, "Arial Narrow", sans-serif; font-weight: 400;
+    font-size: clamp(64px, 9vw, 104px); line-height: 0.86; margin: 8px 0 12px; letter-spacing: 0.01em;
+  }
+  #title p { margin: 0 0 18px; max-width: 360px; font-size: 16px; line-height: 1.45; color: #efe8da; }
+  #title .go {
+    display: inline-block; padding: 10px 16px; border: 1px solid rgba(240,193,74,0.8);
+    letter-spacing: 0.18em; font-size: 13px; font-weight: 700; color: #f0c14a;
+  }
+  #title .keys { margin-top: 14px; font-size: 12px; letter-spacing: 0.06em; opacity: 0.85; }
+  #result {
+    position: fixed; inset: 0; display: flex; align-items: center; justify-content: center;
+    pointer-events: none; background: linear-gradient(180deg, rgba(6,8,10,0.15), rgba(6,8,10,0.35));
+  }
+  #result.hidden { display: none; }
+  #result .card {
+    pointer-events: auto; text-align: center; color: #f7f3ea;
+    background: rgba(12, 14, 16, 0.62); padding: 28px 42px 24px; min-width: 280px;
+    border: 1px solid rgba(240,193,74,0.45);
+    font-family: "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  }
+  #resKicker { letter-spacing: 0.28em; font-size: 11px; color: #f0c14a; }
+  #resTitle { font-family: Impact, sans-serif; font-size: 64px; margin: 6px 0; letter-spacing: 0.04em; }
+  #resSub { font-variant-numeric: tabular-nums; margin-bottom: 16px; }
+  #resBtn {
+    background: #f0c14a; color: #1a1408; border: 0; padding: 10px 18px;
+    font-weight: 800; letter-spacing: 0.14em; cursor: pointer;
+  }
+  #resBtn:hover { filter: brightness(1.05); }
+</style>
+</head>
+<body>
+<canvas id="c"></canvas>
+<div id="vignette"></div>
+<div id="hud">
+  <div id="pos"><span id="posNum">4</span><span id="posSuf">th</span><div id="lapLine">LAP 1 / 2</div></div>
+  <div id="timeLine">0:00.00</div>
+  <div id="msg"></div>
+  <div id="boostLabel">BOOST</div>
+  <div id="boost"><div id="boostFill"></div></div>
+  <div id="speedbox"><span id="gear">N</span><span id="spd">0</span><span id="unit">KM/H</span></div>
+  <canvas id="map" width="180" height="180"></canvas>
+  <div id="hint">WASD drive · SPACE drift · SHIFT boost · RMB look · R restart</div>
+</div>
+<div id="title">
+  <div class="panel">
+    <div class="kicker">OPEN DESERT HIGHWAY</div>
+    <h1>DESERT<br>HORIZON</h1>
+    <p>Outrun the pack along the festival highway. Two laps. Finish first.</p>
+    <div class="go">CLICK OR PRESS ENTER</div>
+    <div class="keys">WASD drive · SPACE drift · SHIFT boost · R restart</div>
+  </div>
+</div>
+<div id="result" class="hidden">
+  <div class="card">
+    <div id="resKicker">FESTIVAL SPRINT</div>
+    <div id="resTitle">YOU WIN</div>
+    <div id="resSub"></div>
+    <button id="resBtn" type="button">RACE AGAIN</button>
+  </div>
+</div>
+<script type="module" src="./js/main.js"></script>
+</body>
+</html>

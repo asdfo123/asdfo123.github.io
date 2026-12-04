@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no" />
+<link rel="icon" href="data:," />
+<title>WEBLINE — Dusk City Swing</title>
+<style>
+  :root{
+    --gold:#ffc23a; --gold-soft:#ffe0a0; --cyan:#5fe6ff; --red:#e0243c;
+    --ink:#07090f; --panel:rgba(10,14,22,0.55); --line:rgba(255,194,58,0.35);
+  }
+  *{box-sizing:border-box; margin:0; padding:0}
+  html,body{width:100%;height:100%;overflow:hidden;background:#0a0c14;color:#eef2ff;
+    font-family:"Arial Narrow","Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    -webkit-user-select:none;user-select:none;cursor:crosshair}
+  #app{position:fixed;inset:0}
+  canvas{display:block}
+  #hud{position:fixed;inset:0;pointer-events:none;z-index:10;
+    text-transform:uppercase;letter-spacing:2px}
+  .panel{background:var(--panel);border:1px solid rgba(255,255,255,0.08);
+    backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+
+  /* vignette + tint */
+  #vignette{position:fixed;inset:0;pointer-events:none;z-index:5;
+    background:radial-gradient(ellipse at 50% 42%,rgba(0,0,0,0) 42%,rgba(6,4,10,0.35) 78%,rgba(4,3,8,0.72) 100%);
+    mix-blend-mode:multiply}
+  #flash{position:fixed;inset:0;pointer-events:none;z-index:8;opacity:0;
+    background:radial-gradient(ellipse at center,rgba(255,220,150,0.0) 30%,rgba(255,190,90,0.35) 100%);
+    transition:opacity .12s}
+
+  /* top bar */
+  #topbar{position:absolute;top:0;left:0;right:0;display:flex;justify-content:space-between;
+    align-items:flex-start;padding:18px 24px;gap:16px}
+  .stat{min-width:150px;padding:10px 14px}
+  .label{font-size:10px;color:#9fb0c8;letter-spacing:3px;font-weight:700}
+  .value{font-size:30px;font-weight:800;line-height:1.05;color:#fff;
+    text-shadow:0 0 18px rgba(120,190,255,0.35)}
+  .value small{font-size:13px;color:#9fb0c8;font-weight:700;letter-spacing:1px}
+  #score .value{color:var(--gold-soft);text-shadow:0 0 20px rgba(255,194,58,0.45)}
+  #combo .value{color:var(--cyan)}
+  #center{text-align:center;flex:1;min-width:0}
+  #objective{font-size:12px;color:var(--gold-soft);letter-spacing:4px;
+    text-shadow:0 0 14px rgba(255,194,58,0.5)}
+  #objectivesub{font-size:10px;color:#8fa0bb;letter-spacing:3px;margin-top:3px}
+  #timer{font-size:38px;font-weight:800;color:#fff;margin-top:4px;line-height:1;
+    text-shadow:0 0 22px rgba(255,120,120,0.5)}
+  #timer.low{color:#ff5a5a;animation:pulse .6s infinite alternate}
+  @keyframes pulse{to{text-shadow:0 0 30px rgba(255,60,60,0.95);transform:scale(1.04)}}
+  #speed{text-align:right}
+
+  /* waypoint marker */
+  #marker{position:absolute;transform:translate(-50%,-50%);text-align:center;
+    transition:opacity .2s;filter:drop-shadow(0 0 10px rgba(255,194,58,0.8))}
+  #marker .dia{width:26px;height:26px;margin:0 auto;background:var(--gold);
+    transform:rotate(45deg);border:2px solid #1a1206;
+    box-shadow:inset 0 0 0 3px rgba(0,0,0,0.25),0 0 16px rgba(255,194,58,0.9)}
+  #marker .dia::after{content:"";position:absolute;inset:6px;background:#1a1206;
+    transform:rotate(0deg)}
+  #marker .dist{margin-top:9px;font-size:14px;font-weight:800;color:#fff;
+    background:rgba(10,12,20,0.6);padding:2px 8px;border:1px solid var(--line);
+    white-space:nowrap}
+  #marker.offscreen .dia{background:var(--cyan)}
+
+  /* minimap */
+  #minimap-wrap{position:absolute;right:20px;bottom:20px;width:212px;height:212px;
+    padding:8px;border-radius:6px;box-shadow:0 0 30px rgba(0,0,0,0.5)}
+  #compass{display:flex;justify-content:space-between;font-size:10px;color:#7fd8ff;
+    letter-spacing:2px;padding:2px 6px 5px;font-weight:800}
+  #compass .n{color:var(--red)}
+  #minimap{width:194px;height:172px;display:block;border-radius:3px;
+    background:#0a1428;border:1px solid rgba(95,230,255,0.25)}
+  #district{position:absolute;left:26px;bottom:22px;font-size:10px;color:rgba(220,230,255,0.3);
+    letter-spacing:5px;font-weight:700}
+  #controls{position:absolute;left:24px;bottom:60px;font-size:10px;color:#8ea0bb;
+    letter-spacing:2px;line-height:1.85;text-shadow:0 1px 4px rgba(0,0,0,0.8)}
+  #controls b{color:var(--gold-soft);font-weight:800}
+  #hint{position:absolute;left:50%;bottom:20px;transform:translateX(-50%);
+    font-size:10px;color:rgba(230,238,255,0.42);letter-spacing:3px;white-space:nowrap;
+    text-shadow:0 1px 6px rgba(0,0,0,0.9)}
+  #hint b{color:var(--cyan)}
+
+  /* overlays */
+  .overlay{position:fixed;inset:0;z-index:20;display:flex;flex-direction:column;
+    align-items:center;justify-content:center;text-align:center;pointer-events:auto;
+    background:radial-gradient(ellipse at 50% 40%,rgba(12,16,28,0.55),rgba(4,6,12,0.92));
+    backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px)}
+  .overlay.hidden{display:none}
+  .kicker{font-size:12px;letter-spacing:8px;color:var(--cyan);font-weight:800}
+  .title{font-size:clamp(48px,9vw,120px);font-weight:900;line-height:0.92;
+    letter-spacing:2px;margin:10px 0 6px;color:#ffd77a;
+    text-shadow:0 0 40px rgba(255,180,70,0.45),0 6px 22px rgba(224,36,60,0.55)}
+  .subtitle{font-size:14px;letter-spacing:6px;color:#c7d2e6;margin-bottom:28px}
+  .card{max-width:640px;padding:22px 30px;margin-bottom:26px;line-height:1.9;
+    font-size:12px;letter-spacing:2px;color:#a9b8d0}
+  .card b{color:var(--gold-soft)}
+  .btn{pointer-events:auto;cursor:pointer;padding:14px 42px;font-size:15px;font-weight:800;
+    letter-spacing:4px;text-transform:uppercase;color:#0a0c14;border:none;
+    background:linear-gradient(135deg,#ffd77a,#ff9a3c);border-radius:3px;
+    box-shadow:0 0 32px rgba(255,170,60,0.45);transition:transform .12s,box-shadow .12s}
+  .btn:hover{transform:translateY(-2px) scale(1.03);box-shadow:0 0 48px rgba(255,170,60,0.7)}
+  .btn:active{transform:scale(0.97)}
+  .foot{margin-top:22px;font-size:11px;letter-spacing:3px;color:#6f819c}
+  #win .title{color:#8effc0;text-shadow:0 0 40px rgba(56,232,255,0.6)}
+  #fail .title{color:#ff8a8a;text-shadow:0 0 40px rgba(224,36,60,0.6)}
+  .result{font-size:20px;letter-spacing:3px;color:#fff;margin:6px 0 24px}
+  .result b{color:var(--gold);font-size:28px}
+  #loading{position:fixed;inset:0;z-index:30;display:flex;align-items:center;justify-content:center;
+    background:#07090f;color:#8fa0bb;letter-spacing:6px;font-size:13px}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<div id="vignette"></div>
+<div id="flash"></div>
+
+<div id="hud">
+  <div id="topbar">
+    <div style="display:flex;gap:12px">
+      <div class="stat panel" id="score"><div class="label">SCORE</div><div class="value" id="scoreval">0</div></div>
+      <div class="stat panel" id="combo"><div class="label">COMBO</div><div class="value" id="comboval">x1</div></div>
+    </div>
+    <div id="center">
+      <div id="objective">REACH THE GOLD RINGS</div>
+      <div id="objectivesub">— <span id="wp-progress">0 / 6</span> WAYPOINTS —</div>
+      <div id="timer">60.0</div>
+    </div>
+    <div class="stat panel" id="speed"><div class="label">VELOCITY</div><div class="value" id="speedval">0 <small>KM/H</small></div></div>
+  </div>
+
+  <div id="marker"><div class="dia"></div><div class="dist" id="marker-dist">0m</div></div>
+
+  <div id="minimap-wrap" class="panel">
+    <div id="compass"><span>W</span><span>NW</span><span class="n">N</span><span>NE</span><span>E</span></div>
+    <canvas id="minimap" width="388" height="344"></canvas>
+  </div>
+  <div id="district">中城区 · MIDTOWN</div>
+  <div id="controls">
+    <div><b>W / S</b> &nbsp; DIVE / CLIMB</div>
+    <div><b>A / D</b> &nbsp; STEER &amp; LEAN</div>
+    <div><b>SPACE / CLICK</b> &nbsp; HOLD WEB — RELEASE TO ZIP</div>
+    <div><b>SHIFT</b> &nbsp; DIVE BOOST &nbsp;&nbsp; <b>R</b> &nbsp; RESTART</div>
+  </div>
+  <div id="hint">THREAD THE <b>GOLD RINGS</b> · BEAT THE CLOCK · <b>SWING TO BUILD SPEED</b></div>
+</div>
+
+<div id="title" class="overlay">
+  <div class="kicker">DUSK CITY · FREE ROAM TRAVERSAL</div>
+  <div class="title">WEBLINE</div>
+  <div class="subtitle">SWING THE SKYLINE</div>
+  <div class="card panel">
+    Fire a <b>webline</b> to a rooftop and swing through the canyon at golden hour.
+    Chain swings, dive for speed, and thread every <b>gold ring</b> before the clock dies.
+    <br/>Pass close to towers to build your <b>combo</b> multiplier.
+  </div>
+  <button class="btn" id="startbtn">START SWINGING</button>
+  <div class="foot">CLICK · ENTER · SPACE TO LAUNCH &nbsp;|&nbsp; MOUSE + WASD TO FLY</div>
+</div>
+
+<div id="win" class="overlay hidden">
+  <div class="kicker">ROUTE COMPLETE</div>
+  <div class="title">CITY CLEARED</div>
+  <div class="result">FINAL SCORE <b id="win-score">0</b> &nbsp;·&nbsp; BEST COMBO <b id="win-combo">x1</b></div>
+  <button class="btn" id="winbtn">SWING AGAIN</button>
+  <div class="foot">PRESS R TO RESTART</div>
+</div>
+
+<div id="fail" class="overlay hidden">
+  <div class="kicker" id="fail-reason">TIME EXPIRED</div>
+  <div class="title">WIPEOUT</div>
+  <div class="result">SCORE <b id="fail-score">0</b> &nbsp;·&nbsp; RINGS <b id="fail-wp">0 / 6</b></div>
+  <button class="btn" id="failbtn">TRY AGAIN</button>
+  <div class="foot">PRESS R TO RESTART</div>
+</div>
+
+<div id="loading">BUILDING THE CITY…</div>
+
+<script type="module" src="./game.js"></script>
+</body>
+</html>

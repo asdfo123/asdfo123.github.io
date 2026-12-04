@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#151925">
+  <meta name="description" content="Fly the Northbank rooftops in Afterlight, a standalone 3D harbor relay.">
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="./style.css">
+  <title>Afterlight — Harbor Relay</title>
+</head>
+<body>
+  <main id="game" aria-label="Afterlight Harbor Relay">
+    <div id="viewport"></div>
+    <div id="vignette" aria-hidden="true"></div>
+    <div id="impact" aria-hidden="true"></div>
+    <div id="ui">
+      <header class="mission">
+        <div class="brand">
+          <div class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></div>
+          <div>
+            <h1>Afterlight</h1>
+            <p>Harbor Relay</p>
+          </div>
+        </div>
+        <section class="objective" aria-label="Run information">
+          <div class="readout">
+            <div>
+              <span class="label">Relay gates</span>
+              <strong id="count">00 <span>/ 06</span></strong>
+            </div>
+            <div class="clock">
+              <span class="label">Time left</span>
+              <strong id="clock">01:06</strong>
+            </div>
+          </div>
+          <div id="segments" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+          <div id="objective-text">Fly through the amber gates</div>
+        </section>
+      </header>
+
+      <div class="toolbar">
+        <button type="button" id="sound" title="Toggle sound (M)" aria-label="Toggle sound" aria-pressed="true">
+          <span class="audio-icon" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+          <span id="sound-state">Sound on</span>
+        </button>
+      </div>
+
+      <div id="marker" class="marker" aria-hidden="true">
+        <div class="diamond"><i></i></div>
+        <div class="marker-text"><strong id="distance">138 m</strong><span id="gate-name">Alder Approach</span></div>
+      </div>
+      <div id="toast" class="toast" aria-live="polite"></div>
+
+      <section class="flight-data" aria-label="Flight telemetry">
+        <div class="flight-mode"><i aria-hidden="true"></i><span id="mode">Gliding</span></div>
+        <div class="flight-values">
+          <div><strong id="speed">126</strong><span>KM/H</span></div>
+          <div><strong id="altitude">151</strong><span>M ALT</span></div>
+        </div>
+        <div class="integrity"><span>SUIT</span><div id="integrity" aria-label="Suit integrity 3 of 3"><i></i><i></i><i></i></div></div>
+      </section>
+
+      <aside class="navigation" aria-label="Navigation">
+        <div class="map-title"><span><i></i> Northbank</span><span id="heading">000° N</span></div>
+        <div class="map-box"><canvas id="minimap" width="224" height="158" aria-hidden="true"></canvas></div>
+        <div class="map-scale"><i></i><span>100 m</span></div>
+      </aside>
+
+      <div class="commands">
+        <div class="launch" id="launch"><span></span> Press any flight control to start <span></span></div>
+        <div class="keys" aria-label="Flight controls">
+          <div><kbd>A</kbd><kbd>D</kbd><span>Bank</span></div>
+          <div><kbd>W</kbd><span>Pitch down</span></div>
+          <div><kbd>S</kbd><span>Flare</span></div>
+          <div><kbd>Shift</kbd><span>Dive</span></div>
+          <div title="Hold Space or the left mouse button to tether"><kbd>Space</kbd><span>Hold to swing</span></div>
+          <div><kbd>R</kbd><span>Restart</span></div>
+        </div>
+      </div>
+
+      <div class="touch" aria-label="Touch flight controls">
+        <div><button data-input="left" aria-label="Bank left">◀</button><button data-input="right" aria-label="Bank right">▶</button></div>
+        <div><button data-input="flare">Flare</button><button data-input="dive">Dive</button><button data-input="swing">Swing</button></div>
+      </div>
+    </div>
+    <section id="result" class="result" hidden aria-labelledby="result-title">
+      <div class="result-card">
+        <p class="result-label">Northbank · Harbor Relay</p>
+        <h2 id="result-title">Relay Complete</h2>
+        <p id="result-detail"></p>
+        <div class="result-stats">
+          <div><span>Gates</span><strong id="result-gates"></strong></div>
+          <div><span>Run time</span><strong id="result-time"></strong></div>
+          <div><span>Top speed</span><strong id="result-speed"></strong></div>
+        </div>
+        <button type="button" id="restart">Fly again <kbd>R</kbd></button>
+      </div>
+    </section>
+  </main>
+  <script type="module" src="./game.js"></script>
+</body>
+</html>

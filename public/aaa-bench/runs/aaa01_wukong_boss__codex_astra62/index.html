@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
+<meta name="theme-color" content="#1c231e">
+<link rel="icon" href="data:,">
+<link rel="preload" href="assets/termes.woff" as="font" type="font/woff" crossorigin>
+<title>Forest of Wolves · Wandering Wight</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main id="game" aria-label="Forest of Wolves boss encounter">
+<canvas id="world" aria-label="Third-person combat arena" tabindex="0"></canvas>
+<div id="grade"></div><div id="damage"></div>
+<div id="hud">
+<header class="location"><span class="seal" lang="zh">黑<br>風<br>山</span><div><div class="chapter"><i></i> CHAPTER I <b> / </b> BLACK WIND MOUNTAIN</div><h1>Forest of Wolves</h1></div></header>
+<nav class="tools" aria-label="Game settings"><button id="sound" title="Toggle sound" aria-label="Toggle sound" aria-pressed="true"><canvas data-draw="sound"></canvas></button><b></b><button id="menu" title="Pause and controls (Esc)" aria-label="Pause and controls"><canvas data-draw="menu"></canvas></button></nav>
+<div id="reticle"><i></i></div>
+<div id="message" role="status"></div>
+<section class="player" aria-label="Player status"><div class="gourd"><canvas data-draw="gourd"></canvas><span><kbd>E</kbd><strong id="drinks">2</strong></span></div><div class="resources"><div class="eyebrow">THE DESTINED ONE</div><div class="vital"><i id="hpTrail"></i><i id="hp"></i></div><div class="lesser"><div class="stamina"><i id="stamina"></i></div><div class="focus"><i id="focus"></i></div></div></div></section>
+<section class="boss" aria-label="Wandering Wight status"><div class="rank"><i></i>YAOGUAI CHIEF<i></i></div><div class="bossname">Wandering Wight</div><div class="bossline"><canvas data-draw="scroll" class="endcap left"></canvas><div class="bossrail"><i id="bossTrail"></i><i id="bossHP"></i></div><canvas data-draw="scroll" class="endcap right"></canvas></div><div class="bossseal"><i></i><b></b><i></i></div></section>
+<section id="spell" aria-label="Immobilize spell"><div class="spellcopy"><div class="eyebrow">MYSTICISM</div><div class="spellname">Immobilize</div><div class="ready"><i></i><span id="spellState">Ready</span></div></div><div class="spellmark"><canvas data-draw="bind"></canvas><kbd>Q</kbd></div></section>
+<footer class="controls"><span><kbd>W A S D</kbd> Move</span><i></i><span><kbd>J</kbd> Strike</span><i></i><span><kbd>K</kbd> Heavy</span><i></i><span><kbd>SPACE</kbd> Dodge</span></footer>
+</div>
+<div id="modal" hidden><div class="modalContent"><div class="modalrule"><i></i><span lang="zh" id="modalSeal">山</span><i></i></div><div class="chapter" id="modalTag">BLACK WIND MOUNTAIN</div><h2 id="modalTitle">Paused</h2><p id="modalCopy">Forest of Wolves</p><div id="bindings"><span>Move</span><b>WASD / Arrows</b><span>Staff strike</span><b>Left mouse / J</b><span>Heavy strike</span><b>Right mouse / K</b><span>Dodge</span><b>Space</b><span>Immobilize</span><b>Q</b><span>Drink gourd</span><b>E</b><span>Orbit camera</span><b>Middle drag / Alt + mouse</b><span>Restart duel</span><b>R</b></div><button id="continue">Resume duel</button></div></div>
+<div id="loading"><div class="loadingmark" lang="zh">山</div></div>
+</main>
+<script type="module" src="main.js"></script>
+</body></html>

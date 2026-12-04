@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no">
+<title>HORIZON SPRINT — Desert Festival Run</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230a4f8a'/%3E%3Cpath d='M6 22 L16 8 L26 22 Z' fill='%23b6e21b'/%3E%3C/svg%3E">
+<style>
+  :root{
+    --lime:#c7f23a; --pink:#ff4fae; --cyan:#39d4f0; --amber:#f7c33a;
+    --ink:#0a1018; --glass:rgba(8,16,26,0.55); --edge:rgba(255,255,255,0.14);
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html,body{width:100%;height:100%;overflow:hidden;background:#0a1018;
+    font-family:"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:#fff;
+    -webkit-font-smoothing:antialiased;user-select:none;cursor:crosshair}
+  canvas{display:block}
+  #app{position:fixed;inset:0}
+  /* ---------- HUD ---------- */
+  #hud{position:fixed;inset:0;pointer-events:none;z-index:10;
+    text-shadow:0 2px 8px rgba(0,0,0,.75)}
+  .panel{background:var(--glass);border:1px solid var(--edge);border-radius:10px;
+    backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
+    box-shadow:0 6px 26px rgba(0,0,0,.35)}
+  .lbl{font-size:10px;letter-spacing:2.4px;color:#a9c2d6;font-weight:600;text-transform:uppercase}
+  .big{font-variant-numeric:tabular-nums;font-weight:800;line-height:1}
+
+  /* top-left cluster */
+  #tl{position:absolute;top:18px;left:18px;display:flex;flex-direction:column;gap:8px}
+  #tl .row{display:flex;gap:8px}
+  .stat{padding:8px 12px;min-width:92px}
+  .stat .v{font-size:22px;margin-top:2px}
+  #posCard .v{color:var(--lime)}
+  #lapCard .v{color:#fff}
+  #gateCard .v{color:var(--cyan)}
+
+  /* top-center timer */
+  #tc{position:absolute;top:16px;left:50%;transform:translateX(-50%);text-align:center}
+  #timerCard{padding:8px 26px 10px}
+  #timer{font-size:38px;letter-spacing:1px;color:#fff}
+  #timer.low{color:#ff5b4a;animation:pulse .6s infinite alternate}
+  @keyframes pulse{to{opacity:.55}}
+  #split{margin-top:2px;font-size:11px;letter-spacing:1.5px;color:var(--amber)}
+
+  /* top-right */
+  #tr{position:absolute;top:18px;right:18px;text-align:right;display:flex;flex-direction:column;gap:8px;align-items:flex-end}
+  #eventCard{padding:8px 14px;border-left:3px solid var(--cyan)}
+  #eventCard .v{font-size:15px;letter-spacing:3px;font-weight:800;color:var(--cyan)}
+  #eventCard .s{font-size:9px;letter-spacing:2px;color:#9fb6c9;margin-top:3px}
+  #bestCard{padding:7px 12px}
+  #bestCard .v{font-size:15px;color:var(--amber)}
+
+  /* bottom-left speedometer */
+  #bl{position:absolute;bottom:20px;left:20px;width:190px;height:150px}
+  #speedSvg{position:absolute;inset:0;width:190px;height:150px}
+  #needle{transform-origin:95px 96px;transition:transform .06s linear}
+  #speedTxt{position:absolute;left:0;right:0;top:78px;text-align:center}
+  #speedVal{font-size:46px;color:#fff}
+  #speedUnit{font-size:11px;letter-spacing:2px;color:#9fb6c9;margin-top:-2px}
+  #gear{position:absolute;left:0;right:0;bottom:14px;text-align:center;font-size:12px;letter-spacing:2px;color:var(--lime)}
+
+  /* bottom-right nitro */
+  #br{position:absolute;bottom:24px;right:20px;width:230px}
+  #br .lbl{margin-bottom:6px;text-align:right}
+  #nitroTrack{height:16px;border-radius:9px;background:rgba(0,0,0,.5);border:1px solid var(--edge);overflow:hidden;position:relative}
+  #nitroFill{height:100%;width:100%;border-radius:9px;
+    background:linear-gradient(90deg,#0a6ea8,#39d4f0 55%,#bff6ff);
+    box-shadow:0 0 18px rgba(57,212,240,.8) inset;transition:width .08s linear}
+  #nitroTrack.boosting #nitroFill{background:linear-gradient(90deg,#ff7a1a,#ffd23a,#fff)}
+  #nitroHint{margin-top:6px;text-align:right;font-size:10px;letter-spacing:1.6px;color:#9fb6c9}
+  .key{display:inline-block;padding:1px 6px;border:1px solid var(--edge);border-radius:4px;background:rgba(255,255,255,.08);color:#dbe9f4;font-weight:700}
+
+  /* center messages */
+  #center{position:absolute;left:50%;top:34%;transform:translateX(-50%);text-align:center;width:100%}
+  #toast{display:inline-block;padding:8px 22px;border-radius:30px;font-weight:800;letter-spacing:3px;
+    font-size:18px;opacity:0;transform:scale(.85);transition:opacity .18s,transform .18s;
+    background:rgba(10,20,32,.7);border:1px solid var(--lime);color:var(--lime)}
+  #toast.show{opacity:1;transform:scale(1)}
+  #wrongway{display:none;margin-top:14px;font-weight:900;letter-spacing:5px;font-size:22px;color:#ff4a3a;
+    animation:pulse .4s infinite alternate}
+  #countdown{position:absolute;left:50%;top:40%;transform:translate(-50%,-50%);
+    font-size:140px;font-weight:900;color:#fff;letter-spacing:-4px;display:none;
+    text-shadow:0 0 40px rgba(57,212,240,.9),0 8px 30px rgba(0,0,0,.8)}
+  #countdown.go{color:var(--lime);text-shadow:0 0 50px rgba(199,242,58,.9)}
+
+  /* drift combo badge */
+  #driftBadge{position:absolute;left:50%;bottom:150px;transform:translateX(-50%);
+    padding:4px 16px;border-radius:20px;background:rgba(255,79,174,.18);border:1px solid var(--pink);
+    color:#ffd6ec;font-weight:800;letter-spacing:2px;font-size:13px;opacity:0;transition:opacity .15s}
+
+  /* ---------- Overlays ---------- */
+  .overlay{position:fixed;inset:0;z-index:30;display:flex;align-items:center;justify-content:center;
+    pointer-events:auto;background:radial-gradient(circle at 50% 40%,rgba(6,14,24,.55),rgba(2,6,12,.92));
+    backdrop-filter:blur(3px)}
+  .overlay.hidden{display:none}
+  .card{width:min(640px,92vw);padding:34px 40px 30px;border-radius:18px;text-align:center;
+    background:linear-gradient(160deg,rgba(14,28,46,.94),rgba(6,14,26,.96));
+    border:1px solid rgba(120,200,240,.25);box-shadow:0 20px 80px rgba(0,0,0,.7),0 0 60px rgba(20,120,200,.15) inset}
+  .kicker{font-size:11px;letter-spacing:6px;color:var(--cyan);font-weight:700}
+  h1{font-size:54px;letter-spacing:2px;margin:6px 0 2px;font-weight:900;
+    background:linear-gradient(90deg,#fff,#bff0ff 60%,var(--lime));-webkit-background-clip:text;background-clip:text;color:transparent}
+  .sub{font-size:13px;letter-spacing:3px;color:#9fb6c9;margin-bottom:22px}
+  .controls{display:grid;grid-template-columns:1fr 1fr;gap:10px 22px;text-align:left;margin:0 auto 24px;max-width:460px}
+  .controls div{display:flex;justify-content:space-between;align-items:center;font-size:13px;color:#cfe0ee;
+    border-bottom:1px dashed rgba(255,255,255,.1);padding-bottom:5px}
+  .controls b{color:#fff;font-weight:700}
+  .keys{color:var(--lime);font-weight:800;letter-spacing:1px}
+  .btn{display:inline-block;padding:13px 40px;border-radius:30px;font-size:17px;font-weight:800;letter-spacing:2px;
+    color:#06121e;background:linear-gradient(90deg,var(--lime),#e7ff7a);border:none;cursor:pointer;
+    box-shadow:0 8px 30px rgba(199,242,58,.4);transition:transform .12s}
+  .btn:hover{transform:translateY(-2px)}
+  .hintline{margin-top:16px;font-size:11px;letter-spacing:2px;color:#7f97ab}
+  .results{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:8px 0 22px}
+  .results .r{padding:12px 6px;border-radius:10px;background:rgba(255,255,255,.05);border:1px solid var(--edge)}
+  .results .r .v{font-size:26px;font-weight:900;color:#fff}
+  .results .r .l{font-size:9px;letter-spacing:2px;color:#9fb6c9;margin-top:4px}
+  #resultTitle.fail{background:linear-gradient(90deg,#ff8a6a,#ff4a3a);-webkit-background-clip:text;background-clip:text;color:transparent}
+  #loading{position:fixed;inset:0;z-index:40;display:flex;align-items:center;justify-content:center;
+    background:#0a1018;color:var(--cyan);letter-spacing:4px;font-size:13px;font-weight:700}
+  #loading.hidden{display:none}
+  #vignette{position:fixed;inset:0;z-index:5;pointer-events:none;
+    background:radial-gradient(ellipse at 50% 50%,transparent 55%,rgba(0,0,0,.28) 100%)}
+  #flash{position:fixed;inset:0;z-index:6;pointer-events:none;background:#fff;opacity:0}
+</style>
+<script type="importmap">
+{"imports":{"three":"../../_shared/three.module.js"}}
+</script>
+</head>
+<body>
+<div id="app"></div>
+<div id="vignette"></div>
+<div id="flash"></div>
+
+<div id="hud">
+  <div id="tl">
+    <div class="row">
+      <div class="stat panel" id="posCard"><div class="lbl">Position</div><div class="v big" id="posVal">1st</div></div>
+      <div class="stat panel" id="lapCard"><div class="lbl">Lap</div><div class="v big" id="lapVal">1/2</div></div>
+    </div>
+    <div class="stat panel" id="gateCard"><div class="lbl">Checkpoint</div><div class="v" id="gateVal">0 / 8</div></div>
+  </div>
+
+  <div id="tc">
+    <div class="panel" id="timerCard">
+      <div class="lbl">Time Remaining</div>
+      <div class="big" id="timer">00:42</div>
+      <div id="split">BEST — 00:00.0</div>
+    </div>
+  </div>
+
+  <div id="tr">
+    <div class="panel" id="eventCard"><div class="v">HORIZON SPRINT</div><div class="s">DESERT FESTIVAL · CHECKPOINT RUSH</div></div>
+    <div class="panel" id="bestCard"><div class="lbl">Top Speed</div><div class="v" id="topSpeedVal">0 km/h</div></div>
+  </div>
+
+  <div id="bl">
+    <svg id="speedSvg" viewBox="0 0 190 150">
+      <defs><linearGradient id="gauge" x1="0" y1="0" x2="1" y2="0">
+        <stop offset="0" stop-color="#39d4f0"/><stop offset="0.6" stop-color="#c7f23a"/><stop offset="1" stop-color="#ff4fae"/>
+      </linearGradient></defs>
+      <path d="M22 110 A73 73 0 0 1 168 110" fill="none" stroke="rgba(255,255,255,.12)" stroke-width="12" stroke-linecap="round"/>
+      <path d="M22 110 A73 73 0 0 1 168 110" fill="none" stroke="url(#gauge)" stroke-width="6" stroke-linecap="round" opacity=".85"/>
+      <g id="ticks"></g>
+      <g id="needle"><line x1="95" y1="96" x2="95" y2="40" stroke="#ff5b4a" stroke-width="3.5" stroke-linecap="round"/>
+        <circle cx="95" cy="96" r="7" fill="#fff"/><circle cx="95" cy="96" r="3" fill="#0a1018"/></g>
+    </svg>
+    <div id="speedTxt"><div class="big" id="speedVal">0</div><div id="speedUnit">KM/H</div></div>
+    <div id="gear">GEAR <b>D</b></div>
+  </div>
+
+  <div id="br">
+    <div class="lbl">Nitrous <span style="color:var(--lime)">BOOST</span></div>
+    <div id="nitroTrack"><div id="nitroFill"></div></div>
+    <div id="nitroHint"><span class="key">SHIFT</span> boost &nbsp;·&nbsp; <span class="key">SPACE</span> drift</div>
+  </div>
+
+  <div id="driftBadge">DRIFT + BOOST</div>
+  <div id="center">
+    <div id="toast">CHECKPOINT</div>
+    <div id="wrongway">◄ WRONG WAY ►</div>
+  </div>
+  <div id="countdown">3</div>
+</div>
+
+<!-- TITLE -->
+<div class="overlay" id="title">
+  <div class="card">
+    <div class="kicker">FORZA · DESERT FESTIVAL</div>
+    <h1>HORIZON SPRINT</h1>
+    <div class="sub">CHECKPOINT RUSH · TWO LAPS · BEAT THE CLOCK</div>
+    <div class="controls">
+      <div><b>Accelerate</b><span class="keys">W / ↑</span></div>
+      <div><b>Brake · Reverse</b><span class="keys">S / ↓</span></div>
+      <div><b>Steer</b><span class="keys">A D / ← →</span></div>
+      <div><b>Handbrake Drift</b><span class="keys">SPACE</span></div>
+      <div><b>Nitro Boost</b><span class="keys">SHIFT</span></div>
+      <div><b>Camera</b><span class="keys">C</span></div>
+      <div><b>Restart</b><span class="keys">R</span></div>
+      <div><b>Start</b><span class="keys">ENTER / SPACE</span></div>
+    </div>
+    <button class="btn" id="startBtn">DRIVE NOW</button>
+    <div class="hintline">Pass every pink CHECKPOINT gate before time runs out. Overtake the rivals. Stay on the tarmac.</div>
+  </div>
+</div>
+
+<!-- RESULT -->
+<div class="overlay hidden" id="result">
+  <div class="card">
+    <div class="kicker" id="resultKicker">RACE COMPLETE</div>
+    <h1 id="resultTitle">FINISH!</h1>
+    <div class="sub" id="resultSub">You conquered the Horizon Sprint</div>
+    <div class="results">
+      <div class="r"><div class="v" id="rTime">0:00</div><div class="l">RACE TIME</div></div>
+      <div class="r"><div class="v" id="rPos">1st</div><div class="l">POSITION</div></div>
+      <div class="r"><div class="v" id="rTop">0</div><div class="l">TOP KM/H</div></div>
+      <div class="r"><div class="v" id="rGates">0</div><div class="l">GATES</div></div>
+    </div>
+    <button class="btn" id="againBtn">RACE AGAIN</button>
+    <div class="hintline">Press <b>R</b> or click to restart instantly</div>
+  </div>
+</div>
+
+<div id="loading">BUILDING THE DESERT…</div>
+
+<script type="module" src="./game.js"></script>
+</body>
+</html>

@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Stone Wight</title>
+<style>
+  :root {
+    --ink: #efe6d2;
+    --gold: #d7b56a;
+    --gold-dim: #8c7040;
+    --blood: #c6453a;
+    --amber: #e2a84a;
+  }
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0; height: 100%; background: #0c100e; overflow: hidden;
+    font-family: Palatino, "Palatino Linotype", "Songti SC", "Noto Serif SC", "Times New Roman", serif;
+    color: var(--ink); user-select: none;
+  }
+  canvas { display: block; width: 100%; height: 100%; }
+  #vignette {
+    position: fixed; inset: 0; pointer-events: none;
+    box-shadow: inset 0 0 140px 30px rgba(0, 0, 0, 0.55);
+    transition: box-shadow 0.15s linear;
+  }
+  #vignette.hurt {
+    box-shadow: inset 0 0 160px 40px rgba(120, 16, 8, 0.55), inset 0 0 80px 10px rgba(0, 0, 0, 0.4);
+  }
+  #hud { position: fixed; inset: 0; pointer-events: none; }
+  .gourd-wrap {
+    position: absolute; left: 28px; bottom: 28px;
+    display: flex; align-items: flex-end; gap: 12px;
+  }
+  .gourd { width: 46px; height: 64px; filter: drop-shadow(0 2px 2px rgba(0,0,0,0.6)); }
+  .bars { width: 240px; padding-bottom: 6px; }
+  .bar {
+    position: relative; height: 12px; margin-top: 6px;
+    background: linear-gradient(#1a1612, #0c0b09);
+    border: 1px solid rgba(215, 181, 106, 0.55);
+    box-shadow: 0 0 0 1px #000;
+  }
+  .bar > span {
+    display: block; height: 100%; width: 100%;
+    transform-origin: left center;
+  }
+  #hpFill { background: linear-gradient(180deg, #f7f1e4, #d9d0bc); }
+  #hpFill.low { background: linear-gradient(180deg, #ffb0a4, #c6453a); }
+  #stamFill { background: linear-gradient(180deg, #f0c98a, #c4842e); height: 100%; }
+  .bar.thin { height: 7px; width: 78%; }
+  .pips { display: flex; gap: 6px; margin-top: 7px; }
+  .pip {
+    width: 14px; height: 14px; transform: rotate(45deg);
+    border: 1px solid var(--gold);
+    background: rgba(0,0,0,0.45);
+    box-shadow: inset 0 0 0 1px #000;
+  }
+  .pip.on { background: radial-gradient(circle at 40% 40%, #fff4d2, #e2b14a 60%, #8a5a18); }
+  .sips { display: flex; gap: 4px; margin-bottom: 2px; }
+  .sip { width: 7px; height: 7px; border-radius: 50%; background: #3a342c; border: 1px solid var(--gold-dim); }
+  .sip.on { background: #d7c4a2; }
+  .hexes {
+    position: absolute; left: 22px; bottom: 118px;
+    width: 132px; height: 92px;
+  }
+  .hex {
+    position: absolute; width: 42px; height: 48px;
+    clip-path: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%);
+    background: rgba(10, 12, 10, 0.72);
+    box-shadow: inset 0 0 0 1px rgba(215,181,106,0.4);
+    display: flex; align-items: center; justify-content: center;
+    color: var(--gold); font-size: 11px; letter-spacing: 0.04em;
+  }
+  .hex span.key { position: absolute; bottom: 6px; font-size: 9px; opacity: 0.8; }
+  .hex.dim { opacity: 0.38; }
+  .hex.ready { background: rgba(40, 32, 16, 0.8); filter: drop-shadow(0 0 4px rgba(215,181,106,0.45)); }
+  .hex svg { width: 18px; height: 18px; }
+  #spellHex { left: 44px; top: 0; }
+  #gourdHex { left: 8px; top: 26px; }
+  #hex3 { left: 80px; top: 26px; }
+  #hex4 { left: 26px; top: 52px; }
+  #hex5 { left: 62px; top: 52px; }
+  .boss-wrap {
+    position: absolute; left: 50%; bottom: 36px; transform: translateX(-50%);
+    width: min(520px, 46vw); text-align: center;
+  }
+  #bossName {
+    font-size: 15px; letter-spacing: 0.42em; color: #f3efe4;
+    text-shadow: 0 1px 2px #000, 0 0 12px rgba(0,0,0,0.8);
+    margin-bottom: 4px;
+  }
+  .bossbar {
+    position: relative; height: 16px;
+    background: linear-gradient(#241c16, #0c0a08);
+    border: 1px solid #c6a56a;
+    box-shadow: 0 0 0 1px #000, 0 6px 18px rgba(0,0,0,0.45);
+  }
+  .bossbar:before, .bossbar:after {
+    content: ""; position: absolute; top: 50%; width: 14px; height: 14px;
+    border: 1px solid #c6a56a; background: #1a140e;
+    transform: translateY(-50%) rotate(45deg);
+  }
+  .bossbar:before { left: -10px; }
+  .bossbar:after { right: -10px; }
+  #bossFill {
+    height: 100%; width: 100%;
+    background: linear-gradient(180deg, #ffffff, #d9d4cc 55%, #b7b1a6);
+    box-shadow: inset 0 -2px 0 rgba(0,0,0,0.25);
+  }
+  #bossFill.flash { filter: brightness(1.6); }
+  .compass-wrap {
+    position: absolute; right: 28px; bottom: 26px;
+    width: 86px; height: 86px;
+  }
+  .compass {
+    width: 86px; height: 86px; border-radius: 50%;
+    border: 1px solid rgba(215,181,106,0.7);
+    background:
+      radial-gradient(circle at 50% 50%, rgba(20,18,14,0.2), rgba(8,8,6,0.72));
+    box-shadow: 0 0 0 4px rgba(0,0,0,0.35), inset 0 0 12px rgba(0,0,0,0.65);
+    position: relative;
+  }
+  .compass:before {
+    content: ""; position: absolute; inset: 8px; border-radius: 50%;
+    border: 1px solid rgba(215,181,106,0.25);
+  }
+  #needle {
+    position: absolute; left: 50%; top: 50%; width: 6px; height: 28px;
+    margin: -28px 0 0 -3px;
+    background: linear-gradient(#f2e2b8, #a07838);
+    clip-path: polygon(50% 0, 100% 100%, 0 100%);
+    transform-origin: 50% 100%;
+  }
+  .slots {
+    position: absolute; right: 28px; bottom: 122px;
+    display: flex; gap: 8px; opacity: 0.85;
+  }
+  .slot {
+    width: 36px; height: 36px; border: 1px solid rgba(215,181,106,0.45);
+    border-radius: 4px; background: rgba(0,0,0,0.4);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 10px; color: var(--gold);
+  }
+  #hint {
+    position: absolute; left: 50%; bottom: 78px; transform: translateX(-50%);
+    font-size: 12px; letter-spacing: 0.08em; color: rgba(239,230,210,0.72);
+    text-shadow: 0 1px 2px #000; white-space: nowrap;
+    transition: opacity 1s ease;
+  }
+  body[data-fadehint="1"] #hint { opacity: 0.28; }
+  #callout {
+    position: absolute; left: 50%; top: 18%; transform: translateX(-50%);
+    font-size: 42px; letter-spacing: 0.6em; color: #f6edd8;
+    text-shadow: 0 0 24px rgba(255, 190, 90, 0.45), 0 2px 4px #000;
+    opacity: 0; transition: opacity 0.4s ease;
+  }
+  #callout.show { opacity: 1; }
+  #title, #end {
+    position: fixed; inset: 0; display: flex; align-items: flex-end; justify-content: center;
+    background: linear-gradient(to top, rgba(6,8,6,0.88) 0%, rgba(6,8,6,0.28) 46%, rgba(6,8,6,0.18) 100%);
+    pointer-events: auto;
+  }
+  #end { display: none; align-items: center; background: rgba(4,6,4,0.45); }
+  .panel { text-align: center; padding: 28px 36px 48px; max-width: 720px; }
+  .eyebrow { letter-spacing: 0.46em; font-size: 12px; color: var(--gold); margin: 0 0 8px; }
+  h1 { font-weight: 500; font-size: 64px; margin: 0; letter-spacing: 0.18em; text-shadow: 0 8px 30px rgba(0,0,0,0.6); }
+  .lede { color: rgba(239,230,210,0.82); font-size: 16px; line-height: 1.5; margin: 12px auto 18px; max-width: 460px; }
+  .begin {
+    display: inline-block; margin-top: 6px; padding: 10px 22px;
+    border: 1px solid var(--gold); color: var(--ink); letter-spacing: 0.22em;
+    background: rgba(0,0,0,0.35); font: inherit; cursor: pointer;
+  }
+  .begin:hover { background: rgba(215,181,106,0.15); }
+  .keys { font-size: 13px; letter-spacing: 0.06em; color: rgba(239,230,210,0.7); margin-top: 14px; }
+  #floaters { position: fixed; inset: 0; pointer-events: none; overflow: hidden; }
+  .floater {
+    position: absolute; left: 0; top: 0;
+    font-size: 18px; color: #ffe7b0; text-shadow: 0 1px 2px #000;
+    will-change: transform;
+  }
+  @media (max-width: 720px) {
+    h1 { font-size: 40px; }
+    .boss-wrap { width: 70vw; }
+    #hint { display: none; }
+    .gourd-wrap { left: 12px; bottom: 16px; }
+    .bars { width: 46vw; }
+  }
+</style>
+</head>
+<body data-mode="title">
+<canvas id="c"></canvas>
+<div id="vignette"></div>
+<div id="hud">
+  <div id="callout">石魄</div>
+  <div class="hexes">
+    <div class="hex ready" id="spellHex"><span id="spellIco">印</span><span class="key">Q</span></div>
+    <div class="hex" id="gourdHex"><span>葫</span><span class="key">F</span></div>
+    <div class="hex dim" id="hex3">锁</div>
+    <div class="hex dim" id="hex4">棍</div>
+    <div class="hex dim" id="hex5">定</div>
+  </div>
+  <div class="gourd-wrap">
+    <svg class="gourd" viewBox="0 0 64 88" aria-hidden="true">
+      <path d="M32 6c2 0 3 2 3 4 4 1 8 6 8 12 0 6-3 10-7 12 6 3 12 10 12 18 0 12-8 22-16 22S16 64 16 52c0-8 6-15 12-18-4-2-7-6-7-12 0-6 4-11 8-12 0-2 1-4 3-4z" fill="#e7dcc4" stroke="#8c7040" stroke-width="2"/>
+      <path d="M28 10h8" stroke="#8c7040" stroke-width="2"/>
+      <circle cx="32" cy="22" r="3" fill="#9d2434"/>
+    </svg>
+    <div class="bars">
+      <div class="sips" id="sips">
+        <i class="sip on"></i><i class="sip on"></i><i class="sip on"></i>
+      </div>
+      <div class="bar"><span id="hpFill"></span></div>
+      <div class="bar thin"><span id="stamFill"></span></div>
+      <div class="pips" id="pips">
+        <i class="pip"></i><i class="pip"></i><i class="pip"></i>
+      </div>
+    </div>
+  </div>
+  <div class="boss-wrap">
+    <div id="bossName">石魄</div>
+    <div class="bossbar"><div id="bossFill"></div></div>
+  </div>
+  <div id="hint">LMB / J light · RMB / K heavy · Space dodge · Shift sprint · Q seal · F gourd · R restart</div>
+  <div class="slots">
+    <div class="slot">Q</div>
+    <div class="slot">F</div>
+  </div>
+  <div class="compass-wrap">
+    <div class="compass"><div id="needle"></div></div>
+  </div>
+</div>
+<div id="floaters"></div>
+<div id="title">
+  <div class="panel">
+    <p class="eyebrow">MOSSWOOD</p>
+    <h1>STONE WIGHT</h1>
+    <p class="lede">A giant of cracked gold has risen in the clearing. Break its poise, drink when you must, and do not stand in the slam.</p>
+    <button class="begin" id="begin" type="button">ENTER THE CLEARING</button>
+    <p class="keys">WASD move · mouse looks · click to strike</p>
+  </div>
+</div>
+<div id="end">
+  <div class="panel">
+    <p class="eyebrow" id="endEye">MOSSWOOD</p>
+    <h1 id="endTitle">THE WIGHT CRUMBLES</h1>
+    <p class="lede" id="endSub">The clearing is quiet again.</p>
+    <button class="begin" id="again" type="button">R · AGAIN</button>
+  </div>
+</div>
+<script type="module" src="./js/main.js"></script>
+</body>
+</html>

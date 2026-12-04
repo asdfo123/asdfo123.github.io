@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#303a31">
+  <title>Mesa Sprint</title>
+  <meta name="description" content="A seven-car desert road sprint. Race through the gates at Sierra del Sol.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='4' fill='%23273331'/%3E%3Cpath d='m3 23 8-14 5 8 5-8 8 14h-5l-3-6-5 8-5-8-3 6Z' fill='%23dff582'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <main id="game" aria-label="Mesa Sprint racing game">
+    <div id="view" aria-label="Third-person view from behind the race car"></div>
+    <div class="edge-shade" aria-hidden="true"></div>
+    <div id="flash" aria-hidden="true"></div>
+    <div id="hud">
+      <header class="identity">
+        <div class="brand">
+          <svg viewBox="0 0 42 42" width="40" height="40" aria-hidden="true"><path d="M2 34 13 11l8 12 8-12 11 23h-7l-5-12-7 11-8-11-5 12z" fill="currentColor"/><path d="M22 7h7l-4 5z" fill="currentColor"/></svg>
+          <div><h1>MESA <i>SPRINT</i></h1><div class="eyebrow locale">SIERRA DEL SOL</div></div>
+        </div>
+        <section class="standings" aria-label="Race position">
+          <div class="rank-row"><span class="eyebrow">POSITION</span><div><b id="position">6</b><span class="field-count"> / 7</span></div></div>
+          <div id="leaders" class="leaders"></div>
+        </section>
+      </header>
+      <section class="gate-hud" aria-label="Next checkpoint">
+        <div class="turn" aria-hidden="true">
+          <svg viewBox="0 0 28 28" width="25" height="25" fill="none" stroke="currentColor" stroke-width="2.15" stroke-linecap="square" stroke-linejoin="miter"><path id="turn-mark" d="M14 23V5m-6 6 6-6 6 6"/></svg>
+        </div>
+        <div class="gate-copy"><div id="gate-label" class="eyebrow">CHECKPOINT <span>01 / 07</span></div><div id="gate-distance">163 <small>M</small></div></div>
+      </section>
+      <section class="race-clock" aria-label="Race progress">
+        <div class="clock-heading"><span class="eyebrow">RACE TIME</span><span id="clock">00:00.<i>000</i></span></div>
+        <div class="progress-track"><div id="progress-fill"></div><div id="progress-marks"></div></div>
+        <div class="clock-footer"><span id="time-limit">LIMIT 1:23</span><span id="progress-label">0% COMPLETE</span></div>
+      </section>
+      <section class="course-ui" aria-label="Course map">
+        <div class="map-top"><div class="eyebrow"><span class="map-icon">◇</span> COURSE</div><span id="surface">TARMAC</span></div>
+        <svg id="map" viewBox="0 0 193 122" role="img" aria-label="Course overview and race positions"></svg>
+      </section>
+      <div id="notice" class="notice" aria-live="polite"></div>
+      <section class="instruments" aria-label="Speed and gear">
+        <svg id="gauge" viewBox="0 0 246 182" aria-hidden="true">
+          <defs>
+            <linearGradient id="speed-paint" x1="0%" x2="100%" y1="80%" y2="12%"><stop offset="0%" stop-color="#b7dc72"/><stop offset="64%" stop-color="#e4fa8a"/><stop offset="100%" stop-color="#f8e9a8"/></linearGradient>
+          </defs>
+          <path id="speed-rail" fill="none" stroke="#f1f3e9" stroke-opacity=".24" stroke-width="3" pathLength="100"/>
+          <path id="speed-arc" fill="none" stroke="url(#speed-paint)" stroke-width="4" pathLength="100" stroke-dasharray="0 100"/>
+          <g id="speed-ticks"></g>
+        </svg>
+        <div class="speed-readout"><strong id="speed">91</strong><span>KM/H</span></div>
+        <div class="gear-readout"><span>GEAR</span><b id="gear">3</b></div>
+        <div id="rev-lights" class="rev-lights" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+      </section>
+      <div id="drive-hint" class="drive-hint"><span>TOP 3 TO PODIUM</span><strong>Press W or ↑ to drive</strong></div>
+      <nav class="controls" aria-label="Game controls">
+        <span><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> Drive</span>
+        <span><kbd>Space</kbd> Handbrake</span>
+        <button id="camera" type="button" title="Switch chase camera"><kbd>C</kbd> Camera</button>
+        <button id="restart" type="button" title="Restart race"><kbd>R</kbd> Restart</button>
+        <button id="sound" type="button" title="Toggle engine audio" aria-pressed="true"><kbd>M</kbd> <span>Sound</span></button>
+      </nav>
+      <div class="touch-controls" aria-label="Touch driving controls">
+        <div><button type="button" data-drive="left" aria-label="Steer left">‹</button><button type="button" data-drive="right" aria-label="Steer right">›</button></div>
+        <div><button type="button" data-drive="brake">Brake</button><button type="button" data-drive="gas">Gas</button></div>
+      </div>
+    </div>
+    <div id="result" class="result" hidden>
+      <section class="result-card" aria-labelledby="result-title">
+        <span id="result-kicker" class="eyebrow">MESA SPRINT</span>
+        <h2 id="result-title">PODIUM</h2>
+        <p id="result-detail"></p>
+        <dl><div><dt>POSITION</dt><dd id="result-place">—</dd></div><div><dt>TIME</dt><dd id="result-time">—</dd></div><div><dt>BEST</dt><dd id="result-best">—</dd></div></dl>
+        <button id="retry" type="button">Race again <kbd>R</kbd></button>
+      </section>
+    </div>
+    <div id="unavailable" class="result" hidden><section class="result-card"><h2>WebGL unavailable</h2><p>Mesa Sprint needs a browser with WebGL 2 enabled.</p></section></div>
+  </main>
+  <script type="module" src="./src/game.js"></script>
+</body>
+</html>

@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#17211c">
+  <meta name="description" content="A third-person staff duel in an ancient woodland shrine.">
+  <title>Gloamwood</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <main id="game" aria-label="Gloamwood game">
+    <canvas id="view" tabindex="0" aria-label="The woodland shrine arena"></canvas>
+    <div class="vignette" aria-hidden="true"></div>
+    <div id="damage" aria-hidden="true"></div>
+    <header class="top">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true"></span>
+        <div><h1>Gloamwood</h1><p>THE FORGOTTEN SHRINE</p></div>
+      </div>
+      <nav aria-label="Game settings">
+        <button id="sound" type="button" aria-pressed="false"><span class="sound-icon" aria-hidden="true">◖))</span> Sound</button>
+        <button id="help" type="button" aria-expanded="false"><span class="key-mark" aria-hidden="true">?</span> Controls</button>
+      </nav>
+    </header>
+
+    <div id="announcement" class="announcement" role="status" aria-live="polite"></div>
+    <div id="target" class="target" aria-hidden="true"><span></span></div>
+
+    <div class="hud">
+      <section class="player" aria-label="Pilgrim resources">
+        <div class="meters">
+          <div class="meter-line"><span>VITALITY</span><strong id="hp-text">100 / 100</strong></div>
+          <div class="meter vitality" id="hero-health" role="progressbar" aria-label="Vitality"><i></i><b></b></div>
+          <div class="meter stamina" id="hero-stamina" role="progressbar" aria-label="Stamina"><i></i><b></b></div>
+        </div>
+        <div class="draughts">
+          <span class="bottle" aria-hidden="true"><i></i></span>
+          <span class="consumable"><strong id="draught-count">3</strong> draughts</span>
+          <kbd>E</kbd>
+        </div>
+      </section>
+
+      <section class="boss" aria-label="Warden vitality">
+        <div id="cue" role="status"></div>
+        <div class="boss-name"><span></span><p>The Hollow Warden</p><span></span></div>
+        <div id="boss-health" class="meter boss-meter" role="progressbar" aria-label="Hollow Warden vitality"><i></i><b></b><em></em></div>
+      </section>
+
+      <section class="abilities" aria-label="Focus and binding">
+        <div class="focus-label"><span>FOCUS</span><span id="focus-pips" aria-label="Focus pips"><i></i><i></i><i></i></span></div>
+        <div class="meter focus" id="hero-focus" role="progressbar" aria-label="Focus"><i></i><b></b></div>
+        <div class="binding" id="binding"><span class="seal" aria-hidden="true">✧</span><span>Binding seal</span><kbd>F</kbd></div>
+      </section>
+    </div>
+
+    <footer class="controls" aria-label="Keyboard and mouse shortcuts">
+      <span><kbd>W A S D</kbd> Move</span>
+      <span><kbd>Mouse</kbd> Orbit</span>
+      <span><kbd>LMB</kbd> Strike</span>
+      <span><kbd>RMB</kbd> Heavy</span>
+      <span><kbd>Space</kbd> Dodge</span>
+      <span class="restart-tip"><kbd>R</kbd> Restart</span>
+    </footer>
+
+    <section class="overlay" id="help-layer" hidden aria-labelledby="help-title">
+      <div class="panel help-panel">
+        <div class="overline">GLOAMWOOD</div>
+        <h2 id="help-title">Controls</h2>
+        <dl class="key-list">
+          <div><dt>Move</dt><dd>W A S D / Arrow keys</dd></div>
+          <div><dt>Orbit</dt><dd>Mouse</dd></div>
+          <div><dt>Staff combo</dt><dd>Left click / J</dd></div>
+          <div><dt>Heavy strike</dt><dd>Right click / K</dd></div>
+          <div><dt>Dodge</dt><dd>Space / Shift</dd></div>
+          <div><dt>Binding seal</dt><dd>F</dd></div>
+          <div><dt>Drink draught</dt><dd>E</dd></div>
+          <div><dt>Restart / Toggle sound</dt><dd>R / M</dd></div>
+        </dl>
+        <p>Strike during the Warden’s recovery. Close dodges and staff hits build focus. Bind the Warden for one pip, or fill all three to empower your next heavy strike.</p>
+        <button class="action-button" id="resume" type="button">Resume <kbd>Esc</kbd></button>
+      </div>
+    </section>
+    <section class="overlay" id="end-layer" hidden aria-labelledby="end-title">
+      <div class="panel finish-panel">
+        <span class="end-mark" aria-hidden="true">◇</span>
+        <div class="overline" id="end-kicker">THE FORGOTTEN SHRINE</div>
+        <h2 id="end-title"></h2>
+        <p id="end-note"></p>
+        <div class="summary" id="end-summary"></div>
+        <button class="action-button" id="retry" type="button">Fight again <kbd>R</kbd></button>
+      </div>
+    </section>
+    <div id="fatal" hidden>Gloamwood requires a browser with WebGL 2 enabled.</div>
+    <script type="module" src="./game.js"></script>
+  </main>
+</body>
+</html>

@@ -1,0 +1,512 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>HELLFRONT</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect fill='%23140604' width='16' height='16'/%3E%3Cpath fill='%23ff3b1f' d='M8 1l1.6 4.6H14l-3.8 2.8 1.5 4.6L8 10.4 4.3 13l1.5-4.6L2 5.6h4.4z'/%3E%3C/svg%3E">
+<script>
+  if (location.search.indexOf("autostart") !== -1) document.documentElement.classList.add("autostart");
+</script>
+<style>
+@font-face {
+  font-family: "Hell";
+  src: url("./fonts/Inter-Black.otf") format("opentype");
+  font-weight: 900;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Hell";
+  src: url("./fonts/Inter-SemiBold.otf") format("opentype");
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Hell";
+  src: url("./fonts/Inter-Medium.otf") format("opentype");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+html, body {
+  margin: 0;
+  height: 100%;
+  background: #140604;
+  overflow: hidden;
+  color: #f4e6d4;
+  font-family: Hell, Inter, "DejaVu Sans", sans-serif;
+}
+canvas { display: block; width: 100%; height: 100%; }
+#hud, #title, #end, #pause {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  user-select: none;
+}
+#hud { display: none; }
+html.autostart #hud { display: block; }
+body.playing #hud { display: block; }
+body.playing { cursor: none; }
+
+#vignette {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at center, transparent 52%, rgba(0,0,0,0.45) 100%);
+}
+#hurt {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at center, transparent 35%, rgba(160,0,0,0.82) 100%);
+  opacity: 0;
+}
+#lowhealth {
+  position: absolute;
+  left: 50%;
+  bottom: 18%;
+  transform: translateX(-50%);
+  font-weight: 900;
+  letter-spacing: 0.42em;
+  font-size: 18px;
+  color: #ff2a22;
+  text-shadow: 0 0 16px rgba(255,30,20,0.8);
+  display: none;
+}
+#lowhealth.show { display: block; animation: blink 0.45s steps(2) infinite; }
+@keyframes blink { 50% { opacity: 0.25; } }
+
+.top-left {
+  position: absolute;
+  top: 22px;
+  left: 26px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.life-badge {
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 40% 35%, #ffe56a, #e2a20a 55%, #7a4a00);
+  color: #2a1600;
+  font-weight: 900;
+  font-size: 26px;
+  display: grid;
+  place-items: center;
+  box-shadow: 0 0 0 3px #2a1600, 0 0 18px rgba(255,190,40,0.45);
+}
+.life-label {
+  font-size: 11px;
+  letter-spacing: 0.28em;
+  color: #e7c56a;
+  font-weight: 600;
+}
+.top-right {
+  position: absolute;
+  top: 22px;
+  right: 26px;
+  width: 180px;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+.bar {
+  height: 7px;
+  background: rgba(0,0,0,0.55);
+  border: 1px solid rgba(255,255,255,0.15);
+  overflow: hidden;
+}
+.bar i { display: block; height: 100%; width: 0; }
+.bar.health i { background: linear-gradient(90deg, #6f8f12, #d6ff4a); }
+.bar.armor i { background: linear-gradient(90deg, #1a6a8a, #7aefff); }
+.bar.fury i { background: linear-gradient(90deg, #8a1a6a, #ff4ad0); }
+
+#cross {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 26px;
+  height: 26px;
+  transform: translate(-50%, -50%);
+}
+#cross span {
+  position: absolute;
+  background: #ffe14a;
+  box-shadow: 0 0 4px rgba(0,0,0,0.85);
+}
+#cross .t { left: 12px; top: 0; width: 2px; height: 7px; }
+#cross .b { left: 12px; bottom: 0; width: 2px; height: 7px; }
+#cross .l { left: 0; top: 12px; width: 7px; height: 2px; }
+#cross .r { right: 0; top: 12px; width: 7px; height: 2px; }
+#cross i {
+  position: absolute;
+  left: 11px; top: 11px; width: 4px; height: 4px;
+  background: #ffe14a;
+  border-radius: 50%;
+}
+#cross.lock { filter: saturate(1.4); }
+#cross.hot span, #cross.hot i { background: #ff3a2a; }
+#hitmarker {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 16px;
+  height: 16px;
+  margin: -8px 0 0 -8px;
+  border: 2px solid #fff;
+  transform: rotate(45deg) scale(0.4);
+  opacity: 0;
+}
+#hitmarker.on { opacity: 0.95; transform: rotate(45deg) scale(1); }
+
+#dashpip {
+  position: absolute;
+  left: 50%;
+  top: calc(50% + 22px);
+  width: 46px;
+  height: 3px;
+  transform: translateX(-50%);
+  background: rgba(0,0,0,0.45);
+}
+#dashpip i { display: block; height: 100%; width: 100%; background: #9ad7ff; }
+
+#marker {
+  position: absolute;
+  left: 0; top: 0;
+  transform: translate(-50%, -50%);
+  display: none;
+  text-align: center;
+  filter: drop-shadow(0 2px 2px rgba(0,0,0,0.8));
+}
+#marker.show { display: block; }
+#marker .diamond {
+  width: 14px; height: 14px;
+  margin: 0 auto;
+  background: #ffe14a;
+  transform: rotate(45deg);
+  box-shadow: 0 0 10px rgba(255,210,40,0.8);
+}
+#marker .mdist {
+  margin-top: 8px;
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  font-weight: 600;
+  color: #ffe14a;
+}
+
+#boss-wrap {
+  position: absolute;
+  left: 50%;
+  bottom: 21%;
+  transform: translateX(-50%);
+  display: none;
+  text-align: center;
+}
+#boss-wrap.show { display: block; }
+.boss-name {
+  font-size: 11px;
+  letter-spacing: 0.46em;
+  font-weight: 600;
+  color: #ffb0a4;
+  margin-bottom: 5px;
+}
+.boss-bar {
+  width: min(540px, 48vw);
+  height: 12px;
+  background: #1a0505;
+  border: 1px solid #ff3a2e;
+  box-shadow: 0 0 18px rgba(255,40,20,0.35), inset 0 0 8px rgba(0,0,0,0.6);
+}
+.boss-bar i {
+  display: block;
+  height: 100%;
+  width: 100%;
+  background: linear-gradient(90deg, #6a0000, #ff2c18 72%, #ffd2cc);
+}
+
+#prompt {
+  position: absolute;
+  left: 50%;
+  bottom: 30%;
+  transform: translateX(-50%);
+  display: none;
+  align-items: center;
+  gap: 10px;
+  font-weight: 900;
+  letter-spacing: 0.22em;
+  color: #ffe14a;
+  text-shadow: 0 2px 0 #3a2800, 0 0 12px rgba(255,200,40,0.45);
+}
+#prompt.show { display: flex; }
+#prompt kbd {
+  border: 2px solid #ffe14a;
+  padding: 2px 8px 1px;
+  font-family: inherit;
+  font-weight: 900;
+  background: rgba(0,0,0,0.35);
+}
+
+.bl {
+  position: absolute;
+  left: 28px;
+  bottom: 22px;
+  display: flex;
+  align-items: flex-end;
+  gap: 16px;
+}
+#hpnum {
+  font-weight: 900;
+  font-size: clamp(68px, 8.4vw, 112px);
+  line-height: 0.78;
+  letter-spacing: -0.04em;
+  color: #c8ff3a;
+  text-shadow: 0 5px 0 #1a1400, 0 0 22px rgba(180,255,50,0.2);
+}
+#hpnum.mid { color: #ffe14a; text-shadow: 0 5px 0 #2a1c00, 0 0 22px rgba(255,200,40,0.25); }
+#hpnum.low { color: #ff3a2a; text-shadow: 0 5px 0 #2a0000, 0 0 22px rgba(255,40,30,0.35); }
+#armnum {
+  font-weight: 900;
+  font-size: clamp(28px, 3vw, 40px);
+  color: #7ae7ff;
+  letter-spacing: -0.03em;
+  text-shadow: 0 3px 0 #001820;
+  margin-top: 2px;
+}
+.arm-row { display: flex; align-items: baseline; gap: 8px; }
+.arm-row small, .gren-row small {
+  font-size: 11px;
+  letter-spacing: 0.2em;
+  font-weight: 600;
+  color: rgba(255,255,255,0.55);
+}
+.gren-row {
+  margin-top: 8px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+#grennum {
+  font-weight: 900;
+  font-size: 28px;
+  color: #ffb15a;
+  text-shadow: 0 2px 0 #2a1400;
+}
+
+.br {
+  position: absolute;
+  right: 28px;
+  bottom: 22px;
+  text-align: right;
+}
+#ammonum {
+  font-weight: 900;
+  font-size: clamp(64px, 7.6vw, 104px);
+  line-height: 0.78;
+  letter-spacing: -0.04em;
+  color: #ffe14a;
+  text-shadow: 0 5px 0 #241800, 0 0 18px rgba(255,200,40,0.2);
+}
+#ammolabel {
+  letter-spacing: 0.28em;
+  font-size: 12px;
+  font-weight: 600;
+  color: rgba(255,225,140,0.8);
+  margin: 4px 0 8px;
+}
+.weps { display: flex; gap: 6px; justify-content: flex-end; }
+.weps .w {
+  min-width: 36px;
+  padding: 4px 6px 3px;
+  font-size: 12px;
+  font-weight: 900;
+  letter-spacing: 0.06em;
+  color: #8a8070;
+  border: 1px solid rgba(255,255,255,0.15);
+  background: rgba(0,0,0,0.4);
+}
+.weps .w.on {
+  color: #1a1200;
+  background: #ffe14a;
+  border-color: #ffe14a;
+  box-shadow: 0 0 12px rgba(255,210,40,0.45);
+}
+
+#toast {
+  position: absolute;
+  left: 50%;
+  top: 18%;
+  transform: translateX(-50%);
+  font-weight: 900;
+  letter-spacing: 0.28em;
+  font-size: 15px;
+  color: #ffe7c2;
+  text-shadow: 0 2px 8px rgba(0,0,0,0.8);
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+#toast.show { opacity: 1; }
+#banner {
+  position: absolute;
+  left: 50%;
+  top: 38%;
+  transform: translate(-50%, -50%) scale(0.92);
+  font-weight: 900;
+  font-size: clamp(28px, 4vw, 54px);
+  letter-spacing: 0.18em;
+  color: #ffe14a;
+  text-shadow: 0 4px 0 #3a2200, 0 0 24px rgba(255,180,40,0.45);
+  opacity: 0;
+  pointer-events: none;
+}
+#banner.pop { animation: pop 0.7s ease forwards; }
+@keyframes pop {
+  0% { opacity: 0; transform: translate(-50%, -40%) scale(0.8); }
+  20% { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+  75% { opacity: 1; }
+  100% { opacity: 0; transform: translate(-50%, -62%) scale(1.04); }
+}
+
+#title, #end, #pause {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  pointer-events: auto;
+}
+#title {
+  background: radial-gradient(ellipse at center, rgba(20,4,2,0.25) 0%, rgba(8,0,0,0.72) 70%);
+}
+html.autostart #title { display: none; }
+#title .panel, #end .panel, #pause .panel { max-width: 760px; padding: 24px; }
+.kicker {
+  letter-spacing: 0.62em;
+  font-size: 13px;
+  font-weight: 600;
+  color: #ff5a3a;
+  margin-bottom: 8px;
+}
+h1 {
+  font-weight: 900;
+  font-size: clamp(64px, 10vw, 120px);
+  line-height: 0.84;
+  margin: 0 0 12px;
+  letter-spacing: -0.03em;
+  background: linear-gradient(180deg, #fff1d2 10%, #ff7a3a 55%, #9a1a10 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 6px 0 rgba(40,0,0,0.45));
+}
+.tag {
+  font-weight: 500;
+  font-size: 16px;
+  letter-spacing: 0.04em;
+  color: #f0d2c0;
+  margin-bottom: 28px;
+}
+.cta {
+  display: inline-block;
+  pointer-events: none;
+  border: 1px solid rgba(255,210,120,0.7);
+  padding: 12px 22px;
+  letter-spacing: 0.28em;
+  font-weight: 900;
+  color: #ffe7b0;
+  background: rgba(40,8,0,0.45);
+  box-shadow: 0 0 24px rgba(255,80,20,0.25);
+}
+.hints {
+  margin-top: 26px;
+  font-size: 13px;
+  line-height: 1.7;
+  letter-spacing: 0.08em;
+  color: rgba(255,230,210,0.78);
+  font-weight: 500;
+}
+#end { display: none; background: radial-gradient(ellipse at center, rgba(40,0,0,0.2), rgba(0,0,0,0.78)); }
+#end.show { display: flex; }
+#end h2 {
+  font-size: clamp(48px, 8vw, 92px);
+  margin: 0 0 8px;
+  font-weight: 900;
+  letter-spacing: -0.03em;
+}
+#end.win h2 { color: #ffe14a; }
+#end.dead h2 { color: #ff3a2a; }
+#end .stats { font-size: 16px; letter-spacing: 0.16em; font-weight: 600; color: #f0d8c8; margin: 12px 0 22px; }
+#pause { display: none; background: rgba(0,0,0,0.45); }
+#pause.show { display: flex; }
+#pause h2 { font-weight: 900; letter-spacing: 0.4em; font-size: 28px; margin: 0; }
+</style>
+</head>
+<body>
+<canvas id="c"></canvas>
+<div id="hud">
+  <div id="vignette"></div>
+  <div id="hurt"></div>
+  <div class="top-left">
+    <div class="life-badge" id="lives">2</div>
+    <div class="life-label">EXTRA<br>LIVES</div>
+  </div>
+  <div class="top-right">
+    <div class="bar health"><i id="hpbar"></i></div>
+    <div class="bar armor"><i id="arbar"></i></div>
+    <div class="bar fury"><i id="furybar"></i></div>
+  </div>
+  <div id="cross"><span class="t"></span><span class="b"></span><span class="l"></span><span class="r"></span><i></i></div>
+  <div id="hitmarker"></div>
+  <div id="dashpip"><i id="dashfill"></i></div>
+  <div id="marker"><div class="diamond"></div><div class="mdist" id="mdist">0m</div></div>
+  <div id="boss-wrap">
+    <div class="boss-name">THE MAW TITAN</div>
+    <div class="boss-bar"><i id="bossbar"></i></div>
+  </div>
+  <div id="lowhealth">LOW HEALTH</div>
+  <div id="prompt"><kbd>F</kbd><span>GLORY KILL</span></div>
+  <div class="bl">
+    <div>
+      <div id="hpnum">100</div>
+      <div class="arm-row"><div id="armnum">50</div><small>ARMOR</small></div>
+      <div class="gren-row"><div id="grennum">3</div><small>GRENADES</small></div>
+    </div>
+  </div>
+  <div class="br">
+    <div id="ammonum">32</div>
+    <div id="ammolabel">SHELLS</div>
+    <div class="weps">
+      <div class="w on" data-w="1">1 SG</div>
+      <div class="w" data-w="2">2 PL</div>
+      <div class="w" data-w="3">3 CG</div>
+      <div class="w" data-w="4">4 RK</div>
+    </div>
+  </div>
+  <div id="toast">SLAY THE MAW TITAN</div>
+  <div id="banner"></div>
+</div>
+<div id="title">
+  <div class="panel">
+    <div class="kicker">RIFT ARENA</div>
+    <h1>HELLFRONT</h1>
+    <div class="tag">A titan climbed through the rift. Rip it back out.</div>
+    <div class="cta">CLICK · ENTER · SPACE</div>
+    <div class="hints">
+      WASD move · mouse look · Shift dash · Space double-jump<br>
+      LMB fire · 1 shotgun · 2 plasma · 3 chaingun · 4 rocket<br>
+      F or RMB glory kill · G grenade · R restart
+    </div>
+  </div>
+</div>
+<div id="end">
+  <div class="panel">
+    <div class="kicker" id="endkicker">RIFT</div>
+    <h2 id="endtitle">TITAN SLAIN</h2>
+    <div class="tag" id="endsub"></div>
+    <div class="stats" id="endstats"></div>
+    <div class="cta">R TO DESCEND AGAIN</div>
+  </div>
+</div>
+<div id="pause"><div class="panel"><h2>PAUSED</h2><div class="tag">Click to resume</div></div></div>
+<script type="module" src="./js/main.js"></script>
+</body>
+</html>

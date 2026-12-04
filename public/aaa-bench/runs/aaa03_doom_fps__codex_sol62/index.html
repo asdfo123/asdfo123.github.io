@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#10191b">
+  <meta name="description" content="Fight through three assaults and seal the breach in Cinder Vault, a standalone first-person arena shooter.">
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="./style.css">
+  <title>Cinder Vault</title>
+</head>
+<body>
+  <main id="game" aria-label="Cinder Vault first-person arena">
+    <div id="view"></div>
+    <div id="effects" aria-hidden="true">
+      <div id="damage"></div><div id="flash"></div><div id="dash-fx"></div><div id="grain"></div>
+    </div>
+    <div id="hud">
+      <header class="hud-top">
+        <div class="sector">
+          <span class="sector-symbol" aria-hidden="true"><i></i></span>
+          <div><div class="eyebrow">SECTOR 09 <span>/</span> CONTAINMENT</div><h1>CINDER VAULT</h1></div>
+        </div>
+        <div class="objective">
+          <div class="objective-top"><span><i class="status-dot"></i><b id="objective-label">BREACH ACTIVE</b></span><span id="wave">01 / 03</span></div>
+          <div id="wave-bars" aria-hidden="true"><i></i><i></i><i></i></div>
+          <div id="objective-text">Repel the assault <span id="remaining">04 HOSTILES</span></div>
+        </div>
+      </header>
+      <div id="reticle" aria-hidden="true"><i></i><i></i><i></i><i></i><b></b></div>
+      <div id="hit-marker" aria-hidden="true">×</div>
+      <div id="target" hidden></div>
+      <div id="notice" aria-live="polite"></div>
+      <div id="interact" hidden><kbd>E</kbd><span></span></div>
+      <div id="warning" hidden>◆ &nbsp; INTEGRITY CRITICAL</div>
+      <div class="bottom">
+        <div class="readout player">
+          <div class="readout-rule"></div>
+          <div class="metric"><span class="metric-icon shield" aria-hidden="true"></span><div class="readout-data"><div class="eyebrow">SHIELD</div><strong id="armor">025</strong><div class="meter"><i id="armor-bar"></i></div></div></div>
+          <div class="metric"><span class="metric-icon cross" aria-hidden="true"></span><div class="readout-data"><div class="eyebrow">INTEGRITY</div><strong id="health">100</strong><div class="meter"><i id="health-bar"></i></div></div></div>
+        </div>
+        <div class="abilities">
+          <div><div class="ability dash"><kbd>SHIFT</kbd><span><i id="dash-one"></i><i id="dash-two"></i></span></div><small>DASH</small></div>
+          <div><div class="ability pulse"><kbd>Q</kbd><span><i id="pulse-bar"></i></span></div><small>SHOCK PULSE</small></div>
+        </div>
+        <div class="readout weapon">
+          <div class="readout-rule"></div>
+          <div class="eyebrow">VX–12 <span>/</span> SCATTERGUN</div>
+          <div class="ammo-count"><strong id="ammo">28</strong><span> / 48</span></div>
+          <div class="meter"><i id="ammo-bar"></i></div>
+        </div>
+      </div>
+      <footer class="controls">
+        <div class="aim"><i></i><span id="aim-label">CLICK TO AIM</span></div>
+        <div><kbd>WASD</kbd> MOVE <kbd>SPACE</kbd> JUMP <kbd>LMB</kbd> FIRE <kbd>RMB</kbd> SLUG <kbd>E</kbd> FINISH</div>
+        <div class="restart"><kbd>R</kbd> RESTART</div>
+      </footer>
+    </div>
+    <section id="end" class="end" aria-labelledby="end-title" hidden>
+      <div class="end-card">
+        <span class="eyebrow" id="end-kicker"></span>
+        <h2 id="end-title"></h2>
+        <p id="end-copy"></p>
+        <div id="end-stats"></div>
+        <button id="restart-button" type="button">RESTART RUN <kbd>R</kbd></button>
+      </div>
+    </section>
+    <noscript>This game needs JavaScript and WebGL 2.</noscript>
+  </main>
+  <script type="module" src="./game.js"></script>
+</body>
+</html>

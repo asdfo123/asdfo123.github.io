@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"><meta name="theme-color" content="#151a26"><link rel="icon" href="data:,"><title>Webline — Midtown Run</title><link rel="stylesheet" href="./style.css"></head>
+<body>
+<main id="game" aria-label="Webline, Midtown rooftop flight time trial">
+<canvas id="view" aria-label="Third-person 3D flight over Midtown"></canvas><div class="shade"></div>
+<div class="hud">
+<header class="identity"><div class="logo"><svg viewBox="0 0 50 48" aria-hidden="true"><path fill="currentColor" d="M4 8 17 19 14 5 23 16 26 28 31 14 41 4 34 21 48 12 36 29 29 32 25 43 20 32 12 29z"/><path fill="#f34c4f" d="m10 15 11 12 3 7-8-9zm31 1-9 11-4 7 7-9z"/></svg></div><div class="wordmark">WEBLINE</div><div class="header-rule"></div></header>
+<section class="mission glass"><div class="mission-top"><span class="flag-icon">⚑</span><span>TIME TRIAL</span><span class="run-code">NYC / 01</span></div><h1>Midtown Run</h1><div class="progress-row"><span>RELAYS</span><b id="passed">00 <i>/ 06</i></b></div><div id="progress"><b></b><b></b><b></b><b></b><b></b><b></b></div></section>
+<div id="compass" aria-label="Flight heading"><div class="compass-tape" id="compassTape"></div><i></i></div>
+<div class="upper-right"><div class="timer glass"><div class="eyebrow"><i class="dot"></i> RUN TIMER <small>/ 90 S</small></div><strong id="clock">00:00<span>.00</span></strong></div><div class="buttons"><button id="sound" title="Toggle sound (M)" aria-label="Toggle sound"><svg viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3z"/><path id="waves" d="M15 8q4 4 0 8m3-11q7 7 0 14"/></svg></button><button id="pause" title="Pause (P)" aria-label="Pause game"><svg viewBox="0 0 24 24"><path d="M8 5v14m8-14v14" stroke-width="3.2"/></svg></button></div></div>
+<div id="marker"><div class="mark-diamond"><i></i></div><div id="markName">RELAY 01</div><strong id="distance">225<span> M</span></strong></div>
+<div id="feedback" role="status"></div><div id="damage"></div>
+<section class="flight"><div class="flight-mode"><svg viewBox="0 0 26 14"><path d="m1 2 9 4 3 5 3-5 9-4-6 7-4 1-2 3-2-3-4-1z"/></svg><span id="mode">WEB WINGS</span></div><div class="readout"><strong id="speed">108</strong><span>KM/H</span></div><div class="tach" id="tach"></div><div class="alt"><span>ALT</span><b id="altitude">143 M</b><i></i><span id="flightState">GLIDE</span></div></section>
+<section class="mapbox glass"><header><svg class="maploc" viewBox="0 0 20 20" aria-hidden="true"><path d="m10 2 6 5-6 11L4 7z" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="10" cy="7.4" r="1.8" fill="currentColor"/></svg> MIDTOWN <span class="maplive"><i></i> GPS</span></header><canvas id="map" width="408" height="248" aria-label="Moving street map with the route and next relay"></canvas><div class="mapbottom"><span>MANHATTAN, NY</span><b>100 M <i></i></b></div></section>
+<div class="keys"><div><kbd>A</kbd><kbd>D</kbd><span>Steer</span></div><div><kbd>SPACE</kbd><span id="swingKey">Hold to swing</span></div><div><kbd>SHIFT</kbd><span>Dive</span></div><button id="help" title="Flight controls (H)" aria-label="Show flight controls"><kbd>H</kbd><span>Controls</span></button></div>
+<div id="touch"><button data-act="left" aria-label="Steer left">‹</button><button data-act="right" aria-label="Steer right">›</button><button data-act="climb">Climb</button><button data-act="dive">Dive</button><button data-act="swing">Swing</button></div>
+</div>
+<section id="overlay" hidden aria-modal="true" role="dialog" aria-labelledby="dialog-title"><div class="dialog"><div class="modal-kicker"><i></i> WEBLINE <span>/</span> MIDTOWN</div><h2 id="dialog-title"></h2><p id="dialog-text"></p><div id="dialog-body"></div><button id="primary"></button><button id="secondary" class="secondary">Restart run <kbd>R</kbd></button></div></section>
+</main><script type="module" src="./game.js"></script>
+</body></html>
